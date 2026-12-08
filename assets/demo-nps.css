@@ -1,0 +1,73 @@
+/* NPS e avaliação para mexer: complementa demo-financeiro.css (mesma moldura da Retaguarda) */
+.np-abas{display:inline-flex;gap:4px;margin:0 0 16px;padding:4px;border-radius:99px;background:#ececef;max-width:100%}
+.np-abas button{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:99px;background:none;font:inherit;font-size:14px !important;font-weight:600;color:#55555c;cursor:pointer;white-space:nowrap}
+.np-abas button .ms{font-size:18px !important}
+.np-abas button.on{background:linear-gradient(160deg,#2a2a2e,#0b0b0d);color:#fff}
+/* pesquisa no celular do cliente */
+.np-fd{position:absolute;inset:0;display:grid;place-items:center;background:#8a8a8a}
+@media (max-width:1000px){.np-fd{justify-items:start;padding-left:32px}}
+.np-cd{width:330px;padding:16px;border-radius:14px;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.np-tp{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.np-tp>i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e11d2e;color:#fff;font-style:normal;font-weight:900;font-size:7px !important;line-height:.95;text-align:center}
+.np-tp span{flex:1}
+.fi-tela .np-tp b{display:block;font-size:11px !important;font-weight:800;color:#111}
+.fi-tela .np-tp small{font-size:8px !important;color:#777}
+.fi-tela .np-tp button{width:22px;height:22px;border-radius:50% !important;background:#f1f1f1 !important;font-size:12px !important;color:#555}
+.np-pt{display:flex;justify-content:space-between;position:relative;margin-bottom:14px}
+.np-pt:before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:1px dashed #d5d5d5}
+.np-pt i{position:relative;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #ddd;background:#fff;font-style:normal;font-size:7px !important;color:#777}
+.np-pt i.on{border:2px solid #e11d2e;color:#e11d2e;font-weight:800}
+.np-pt i.ok{background:#e11d2e;border-color:#e11d2e;color:#fff;font-weight:700;font-size:6.5px !important}
+.fi-tela .np-k{display:block;text-align:center;font-size:7px !important;font-weight:700;letter-spacing:.08em;color:#888}
+.np-cd h5{margin:4px 0 12px !important;text-align:center;font-size:17px !important;font-weight:800;color:#111}
+.np-es{display:flex;justify-content:center;gap:6px}
+.fi-tela .np-es button .ms{font-size:38px !important;color:#e2e2e2}
+.fi-tela .np-es button.on .ms{color:#fbbf24}
+.fi-tela .np-so{display:block;margin:6px 0 14px;text-align:center;font-size:9px !important;font-weight:600;color:#555}
+.np-bt{display:flex;gap:8px}
+.fi-tela .np-cd .pr,.fi-tela .np-cd .sc{height:38px;border-radius:99px !important;font-size:11px !important;font-weight:700}
+.fi-tela .np-cd .pr{flex:1;background:#f43f3f !important;color:#fff !important}
+.fi-tela .np-cd .pr.ro{opacity:.4}
+.fi-tela .np-cd .sc{padding:0 16px !important;background:#f1f1f1 !important;color:#333 !important}
+.np-cm{display:grid;gap:6px}
+.fi-tela .np-cm button{padding:10px 12px !important;border:1px solid #e2e2e2 !important;border-radius:9px !important;text-align:left;font-size:10px !important;color:#333}
+.fi-tela .np-cm button.on{border-color:#e11d2e !important;background:#fff1f1 !important;color:#111;font-weight:600}
+.np-fim{text-align:center;padding:8px 0 0}
+.np-fim>.ms{font-size:44px !important;color:#16a34a}
+.fi-tela .np-fim p{margin:0 0 14px !important;font-size:10px !important;line-height:1.5;color:#555}
+.np-fim p b{color:#111}
+.np-fim button{display:block;width:100%;margin-top:8px}
+/* relatório */
+.fi-tela .np-sc{overflow-y:auto;padding-bottom:16px;scrollbar-width:thin}
+.np-tb{display:flex;gap:9px;margin-bottom:8px;border-bottom:1px solid #dcdcdc;width:max-content}
+.fi-tela .np-tb button{padding:5px 1px !important;font-size:5.8px !important;font-weight:700;color:#333;border-bottom:1.5px solid transparent !important}
+.fi-tela .np-tb button.on{color:var(--a);border-bottom-color:var(--a) !important}
+.fi-fil.np-f>div{grid-template-columns:repeat(4,1fr)}
+.fi-fil.np-f label.g2{grid-column:span 2}
+.fi-fil.np-f label>span.op{border:0;padding:0;gap:0;background:none}
+.fi-fil.np-f .op button{height:16px;padding:0 8px !important;border:1px solid #cfcfcf !important;background:#fff !important;font-size:5.6px !important;margin-left:-1px;white-space:nowrap}
+.fi-fil.np-f .op button.on{background:#222 !important;color:#fff !important;border-color:#222 !important}
+.fi-bx.np-bx{height:auto;padding:8px 10px;overflow:visible}
+.np-l{display:grid;align-items:center;gap:5px;min-height:27px;padding:2px 6px;font-size:5.8px !important;grid-template-columns:.6fr 1.7fr .7fr .5fr .6fr .7fr .8fr .5fr .7fr .6fr .8fr .4fr 22px}
+.np-l.h{min-height:22px;border-bottom:1px solid #999;font-size:4.8px !important;color:#888}
+.np-l:not(.h):nth-child(even){background:#f7f7f7}
+.np-l.nv{box-shadow:inset 2px 0 0 #e11d2e;background:#fff7ed !important}
+.np-l b{font-weight:700}
+.np-l small{display:block;font-size:5px !important;color:#777}
+.np-l .lj{color:#ea580c}
+.np-l u{display:inline-block;padding:1px 5px;border-radius:3px;font-weight:700;text-decoration:none}
+.np-l u.aP{background:#bbf7d0;color:#166534}.np-l u.aN{background:#fef08a;color:#854d0e}.np-l u.aD{background:#fecaca;color:#991b1b}
+.np-l .ob .ms{font-size:9px !important;color:#f59e0b}
+.np-lp{display:grid;place-items:center;width:17px;height:17px;border:1px solid #d9d9d9 !important;border-radius:3px !important;background:#fff !important}
+.np-vz{margin:0 !important;padding:16px 8px;text-align:center;color:#777;font-size:6.6px !important}
+.fi-jn.np-jn{width:400px;background:#fff}
+.np-rs{display:flex;flex-wrap:wrap;gap:4px;margin:10px 12px 8px !important}
+.np-rs span{padding:3px 7px;border-radius:3px;background:#f1f1f1;font-size:6px !important}
+.np-ts{margin:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.np-ts div{display:flex;justify-content:space-between;align-items:center;min-height:17px;border-bottom:1px solid #f0f0f0;font-size:6.4px !important}
+.np-ts i{font-style:normal;color:#fbbf24;font-size:8px !important;letter-spacing:1px}
+.np-ts i.bx{color:#dc2626}
+.np-ts i em{font-style:normal;color:#e2e2e2}
+.np-ob{display:flex;gap:6px;align-items:flex-start;margin:10px 12px 0 !important;padding:7px 9px;border-radius:4px;background:#fff7ed;font-size:6.6px !important;line-height:1.5;color:#333}
+.np-ob .ms{font-size:10px !important;color:#f59e0b}
+.np-ok{display:flex;align-items:center;gap:4px;margin-right:auto;color:#15803d;font-size:6.6px !important;font-weight:700}

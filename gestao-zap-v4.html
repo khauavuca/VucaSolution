@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VUCA Zap: O cliente sabe antes de perguntar. | VUCA Solution</title>
+<meta name="description" content="Avisos automáticos pelo WhatsApp da casa: boas-vindas, mesa pronta para quem está na fila, pedido pronto no balcão e cada etapa do delivery.">
+<link rel="canonical" href="https://vucasolution.com.br/gestao-zap">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="VUCA Solution">
+<meta property="og:title" content="VUCA Zap: O cliente sabe antes de perguntar. | VUCA Solution">
+<meta property="og:description" content="Avisos automáticos pelo WhatsApp da casa: boas-vindas, mesa pronta para quem está na fila, pedido pronto no balcão e cada etapa do delivery.">
+<meta property="og:url" content="https://vucasolution.com.br/gestao-zap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/apps.css">
+<link rel="stylesheet" href="assets/onepage.css">
+<link rel="stylesheet" href="assets/v51.css">
+<link rel="stylesheet" href="assets/v52.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "VUCA Solution", "url": "https://vucasolution.com.br/", "logo": "https://vucasolution.com.br/images/logo-vuca-2.webp", "telephone": "+55 62 99802-1164", "address": {"@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/vuca.solution/", "https://youtube.com/@vucasolution", "https://linkedin.com/company/vucasolution"]}]}</script>
+<style id="v59-ampliar">
+/* v59: a tela de cada aparelho abre em tamanho grande */
+.dv-s:has(img,video){cursor:zoom-in;pointer-events:auto}
+.dv-s:has(img,video)::after{content:"open_in_full";position:absolute;right:6px;bottom:6px;z-index:3;display:grid;place-items:center;width:30px;height:30px;border-radius:999px;background:rgba(11,11,13,.78);color:#fff;font:400 18px/1 "Material Symbols Rounded";box-shadow:0 6px 16px -6px rgba(0,0,0,.6);opacity:0;scale:.8;transition:opacity .25s,scale .25s;pointer-events:none}
+.dv-s:has(img,video):hover::after,.dv-s:has(img,video):focus-visible::after{opacity:1;scale:1}
+@media (hover:none){.dv-s:has(img,video)::after{opacity:.9;scale:1;width:26px;height:26px;font-size:16px}}
+.dv-s:has(img,video):focus-visible{outline:2px solid #EF4444;outline-offset:2px}
+.v59-cx{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:clamp(14px,3vw,40px);background:rgba(6,6,8,.92);backdrop-filter:blur(6px);animation:v59in .25s ease both}
+.v59-cx[hidden]{display:none}
+@keyframes v59in{from{opacity:0}}
+.v59-f{margin:0;display:grid;justify-items:center;gap:12px;max-width:100%;max-height:100%}
+.v59-f img,.v59-f video{display:block;max-width:min(96vw,1600px);max-height:calc(100svh - 110px);width:auto;height:auto;border-radius:14px;background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.v59-f video{background:#000}
+.v59-f figcaption{color:rgba(255,255,255,.8);font-size:15px;text-align:center;max-width:60ch}
+.v59-x{position:fixed;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,24px);z-index:2;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:999px;background:#fff;color:#111114;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+.v59-x .ms{font-size:24px}
+.v59-x:hover{background:#EF4444;color:#fff}
+html.v59-on{overflow:hidden}
+</style>
+<style id="v66-barra">
+/* v66: barra do topo no visual v4: vidro escuro, logo VUCA com Solution embaixo e o botão em vermelho */
+.nav .pill.glass{background:rgba(16,16,19,.74);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.08),0 12px 34px rgba(0,0,0,.45)}
+.nav .pill.glass .shine{background:radial-gradient(closest-side,rgba(239,68,68,.22),rgba(239,68,68,0))}
+.nav .logo{flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;margin-right:14px}
+.nav .logo svg{height:16px}
+.nav .logo .v66-sol{display:block!important;border:0;margin:0;padding:0 0 0 .34em;font-size:8.5px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.62);line-height:1}
+.nav ul a{color:rgba(255,255,255,.74)}
+.nav ul a:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav ul a.on{background:rgba(255,255,255,.1);color:#fff;box-shadow:none}
+.nav .btn,.nav .btn.red{background:linear-gradient(180deg,#EF4444,#B91C1C);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.nav .btn:hover,.nav .btn.red:hover{background:linear-gradient(180deg,#F05252,#C81E1E)}
+.nav .menu{background:rgba(255,255,255,.08);color:#fff}
+.sheet{background:rgba(11,11,13,.9)}
+.sheet a{color:#fff}
+.sheet a.on{color:#EF4444}
+</style>
+<style id="v67-produto">
+/* v67: página de cada produto, no padrão Apple com o visual v4: foco no produto, a dor, como funciona, diferenciais e detalhes */
+body{background:#0B0B0D}
+.p67{background:#0B0B0D;color:#fff;overflow:clip}
+.p67 .tile{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#4b4b4b,#000);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#fff}
+.p67 .tile .ms{font-size:22px}
+.p67 .tile img{width:58%;height:58%;object-fit:contain}
+.p67-in{max-width:1200px;margin:0 auto}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* aparelhos */
+.p67-d{position:relative;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+.p67-d .dv-f{position:relative;z-index:1;display:block;width:100%;height:100%;pointer-events:none}
+.p67-d .dv-s{position:absolute;z-index:2;overflow:hidden;background:#0B0B0D}
+.p67-d .dv-s>img,.p67-d .dv-s>video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.p67-mac{aspect-ratio:3006/1766}.p67-mac .dv-s{border-radius:1.2% 1.2% 0 0}
+.p67-pho{aspect-ratio:1534/3004}.p67-pho .dv-s{border-radius:15%/7.4%}
+.p67-kds{aspect-ratio:2736/1944}
+.p67-pos{aspect-ratio:1464/2956}.p67-pos .dv-s{border-radius:2%}
+.p67-tot{aspect-ratio:1098/2822}
+.p67-tab{aspect-ratio:2828/1994}.p67-tab .dv-s{border-radius:1.6%}
+/* palco genérico: aparelho alto pela altura, largo pela largura; o segundo vai à esquerda */
+:where(.p67-stage) .p67-d:is(.p67-mac,.p67-kds,.p67-tab).d0{width:min(860px,84%)}
+:where(.p67-stage) .p67-d:is(.p67-pho,.p67-pos).d0{height:min(640px,72svh)}
+:where(.p67-stage) .p67-d.p67-tot.d0{height:min(720px,80svh)}
+:where(.p67-stage) .p67-d.d1{position:absolute;left:3%;bottom:0;z-index:3}
+:where(.p67-stage) .p67-d:is(.p67-pho,.p67-pos,.p67-tot).d1{height:62%}
+:where(.p67-stage) .p67-d:is(.p67-mac,.p67-kds,.p67-tab).d1{width:34%}
+.p67-cv .p67-tab,.p67-cap-v :is(.p67-mac,.p67-kds,.p67-tab),.p67-end-v .p67-tab{width:100%}
+.p67-cv :is(.p67-pos,.p67-tot){height:min(600px,70svh)}
+.p67-cap-v :is(.p67-pos,.p67-tot){height:min(560px,66svh)}
+.p67-end-v :is(.p67-pos,.p67-tot){height:min(540px,64svh)}
+
+/* abertura */
+.p67-hero{position:relative;padding:calc(var(--nav) + 64px) var(--gut) 40px;text-align:center;isolation:isolate}
+.p67-glow{position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 50% at 50% 70%,rgba(220,38,38,.38),rgba(220,38,38,0) 70%),radial-gradient(40% 30% at 50% 0%,rgba(255,255,255,.06),rgba(255,255,255,0))}
+.p67-flo{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.p67-fl{position:absolute;animation:p67f 7s ease-in-out infinite;opacity:.55}
+.p67-fl .tile{width:52px;height:52px;border-radius:15px}
+.p67-fl.f0{left:6%;top:24%}.p67-fl.f1{right:7%;top:20%;animation-delay:-2s}.p67-fl.f2{left:10%;top:64%;animation-delay:-4s}.p67-fl.f3{right:9%;top:60%;animation-delay:-1s}.p67-fl.f4{left:22%;top:12%;animation-delay:-3s;opacity:.35}.p67-fl.f5{right:22%;top:10%;animation-delay:-5s;opacity:.35}
+@keyframes p67f{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.p67-top{max-width:880px;margin:0 auto;display:grid;justify-items:center;gap:14px}
+.p67-crumb{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:14px;color:rgba(255,255,255,.55)}
+.p67-crumb a{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.75)}
+.p67-crumb a:hover{color:#fff}.p67-crumb img{width:16px;height:16px}.p67-crumb .ms{font-size:18px}
+.p67-eb{display:inline-flex;align-items:center;gap:10px;margin:0;font-weight:600;font-size:17px}
+.p67-eb .tile{width:34px;height:34px;border-radius:10px}.p67-eb .tile .ms{font-size:19px}
+.p67-h1{font-size:clamp(42px,6vw,88px);line-height:.98;letter-spacing:-.04em;font-weight:700;margin:0;text-wrap:balance}
+.p67-h1 span,.p67-h2 span{color:#EF4444}
+.p67-line{font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:rgba(255,255,255,.7);max-width:40em;margin:0;text-wrap:pretty}
+.p67-cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.p67-cta .lnk{display:inline-flex;align-items:center;gap:2px;color:#fff;font-weight:600}
+.p67-stage{position:relative;margin:clamp(30px,4vw,54px) auto 0;max-width:1100px;display:flex;justify-content:center;align-items:flex-end}
+.st-mac .p67-d.d0{width:min(880px,86%)}
+.st-mac-kds .p67-d.d0{width:min(820px,76%);margin-left:14%}
+.st-mac-kds .p67-d.d1{position:absolute;left:2%;bottom:0;width:34%;z-index:3}
+.st-pho .p67-d.d0{height:min(640px,72svh)}
+.st-pho-pho .p67-d.d0{height:min(620px,70svh);z-index:2}
+.st-pho-pho .p67-d.d1{height:min(520px,59svh);margin-left:-6%;z-index:1;opacity:.92}
+.p67-nota{margin:18px 0 0;font-size:13px;color:rgba(255,255,255,.45)}
+.p67-feed{position:absolute;inset:0;z-index:5;pointer-events:none}
+.p67-fd{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:18px;background:rgba(255,255,255,.96);color:#111;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.45);min-width:250px;animation:p67in .7s cubic-bezier(.2,.8,.2,1) both,p67f 6s ease-in-out infinite}
+.p67-fd .tile{width:38px;height:38px;border-radius:11px;background:linear-gradient(180deg,#EF4444,#B91C1C);box-shadow:none}
+.p67-fd b{display:block;font-size:15px}.p67-fd small{display:block;font-size:13px;color:#666}
+.p67-fd .ok{color:#16A34A;font-size:22px;margin-left:auto}
+.p67-fd.q0{left:-2%;top:14%;animation-delay:.3s,0s}.p67-fd.q1{right:-2%;top:30%;animation-delay:.9s,-1.5s}.p67-fd.q2{left:4%;bottom:26%;animation-delay:1.5s,-3s}.p67-fd.q3{right:3%;bottom:8%;animation-delay:2.1s,-4.5s}
+.st-mac-kds .p67-fd.q2{left:auto;right:-2%;bottom:44%}
+@keyframes p67in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+
+/* barra das seções */
+.p67-sub{position:sticky;top:0;z-index:40;background:rgba(11,11,13,.86);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.08)}
+.p67-sub-in{max-width:1200px;margin:0 auto;padding:8px var(--gut);display:flex;align-items:center;gap:16px}
+.p67-sn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#fff;white-space:nowrap}
+.p67-sn .tile{width:30px;height:30px;border-radius:9px}.p67-sn .tile .ms{font-size:17px}
+.p67-sub ul{display:flex;gap:2px;margin:0 0 0 auto;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.p67-sub ul::-webkit-scrollbar{display:none}
+.p67-sub ul a{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:999px;font-size:14px;color:rgba(255,255,255,.66);white-space:nowrap}
+.p67-sub ul a:hover,.p67-sub ul a.on{color:#fff;background:rgba(255,255,255,.08)}
+.p67-sub .btn{height:36px;padding:0 16px;font-size:14px;background:linear-gradient(180deg,#EF4444,#B91C1C);flex:none}
+
+/* seções */
+.p67-sec{padding:clamp(72px,10vw,140px) var(--gut);scroll-margin-top:52px}
+.p67-sec:nth-of-type(even){background:#0E0E11}
+.p67-k{margin:0 0 10px;text-align:center;color:#EF4444;font-weight:700;font-size:15px;letter-spacing:.01em}
+.p67-h2{margin:0 0 clamp(30px,4vw,56px);text-align:center;font-size:clamp(36px,4.8vw,68px);line-height:1;letter-spacing:-.04em;font-weight:700}
+.p67-sub2{margin:-30px 0 40px;text-align:center;color:rgba(255,255,255,.55);font-size:17px}
+
+.p67-ad{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,2vw,28px);max-width:1000px;margin:0 auto}
+.p67-antes,.p67-depois{padding:clamp(22px,2.6vw,34px);border-radius:28px;background:#141417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.p67-depois{background:radial-gradient(100% 120% at 100% 0%,rgba(220,38,38,.3),rgba(220,38,38,0) 60%),#17171A;box-shadow:inset 0 0 0 1px rgba(239,68,68,.35)}
+.p67-ad small{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.45)}
+.p67-depois small{color:#EF4444}.p67-depois small .ms{font-size:18px}
+.p67-ad p{margin:10px 0 0;font-size:clamp(19px,1.8vw,25px);line-height:1.3;letter-spacing:-.01em;font-weight:600}
+.p67-antes p{color:rgba(255,255,255,.5);text-decoration:line-through;text-decoration-color:rgba(239,68,68,.7);text-decoration-thickness:2px}
+.p67-seta{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,#EF4444,#B91C1C)}
+.p67-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1000px;margin:24px auto 0}
+.p67-fact{padding:26px 28px;border-radius:26px;background:#141417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.p67-fact b{display:block;font-size:clamp(46px,5vw,72px);line-height:1;letter-spacing:-.04em;color:#EF4444}
+.p67-fact span{display:block;margin-top:8px;color:rgba(255,255,255,.7);font-size:16px}
+.p67-fonte{max-width:1000px;margin:14px auto 0;font-size:13px;color:rgba(255,255,255,.4);text-align:center}
+
+.p67-cg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,60px);align-items:center}
+.p67-cv{display:grid;place-items:center}
+.p67-cv .p67-mac,.p67-cv .p67-kds{width:100%}
+.p67-cv .p67-pho{height:min(600px,70svh)}
+.p67-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.p67-steps li{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-radius:20px;background:#141417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);cursor:pointer;transition:background .35s,box-shadow .35s}
+.p67-steps li b{font-size:30px;line-height:1;letter-spacing:-.04em;color:rgba(255,255,255,.28);font-variant-numeric:tabular-nums;transition:color .35s}
+.p67-steps li strong{display:block;font-size:18px}
+.p67-steps li small{display:block;margin-top:3px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.6)}
+.p67-steps li.on{background:radial-gradient(120% 140% at 0% 0%,rgba(220,38,38,.3),rgba(220,38,38,0) 60%),#18181B;box-shadow:inset 0 0 0 1px rgba(239,68,68,.4)}
+.p67-steps li.on b{color:#EF4444}
+
+.p67-cap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1000px;margin:0 auto clamp(50px,7vw,100px)}
+.p67-cap.inv .p67-cap-v{order:2}
+.p67-cap-v{display:grid;place-items:center}.p67-cap-v .p67-pho{height:min(560px,66svh)}
+.p67-cap .p67-k{text-align:left}
+.p67-cap h3{margin:0;font-size:clamp(30px,3.4vw,46px);line-height:1.04;letter-spacing:-.03em}
+.p67-cap-t>p{color:rgba(255,255,255,.65);font-size:18px;line-height:1.45;margin:14px 0 18px}
+.p67-cap ul,.p67-rows ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.p67-cap li{display:flex;gap:12px}.p67-cap li .ms{color:#EF4444;font-size:22px}
+.p67-cap li b{display:block;font-size:16px}.p67-cap li small{display:block;color:rgba(255,255,255,.58);font-size:15px}
+
+.p67-dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.p67-dif{position:relative;padding:28px;border-radius:28px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:radial-gradient(90% 80% at 100% 0%,rgba(220,38,38,.24),rgba(220,38,38,0) 60%),#141417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+.p67-dif .tile{position:absolute;left:28px;top:28px;width:46px;height:46px;border-radius:13px}
+.p67-dif h3{margin:0;font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.p67-dif p{margin:0;color:rgba(255,255,255,.62);font-size:15.5px;line-height:1.45}
+
+.p67-rows{max-width:1000px;margin:0 auto}
+.p67-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid rgba(255,255,255,.1)}
+.p67-row h3{margin:0;font-size:20px}
+.p67-row ul{grid-template-columns:1fr 1fr;gap:10px 28px}
+.p67-row li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:rgba(255,255,255,.8);line-height:1.4}
+.p67-row li .ms{color:#EF4444;font-size:19px;margin-top:1px}
+
+.p67-lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.p67-lk{display:grid;justify-items:center;gap:8px;text-align:center;padding:26px 20px;border-radius:26px;background:#141417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:#fff;transition:transform .3s,box-shadow .3s}
+.p67-lk:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(239,68,68,.5)}
+.p67-lk-i{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.p67-lk-i i{width:34px;border-top:2px dashed rgba(239,68,68,.8)}
+.p67-lk b{font-size:18px}.p67-lk small{color:rgba(255,255,255,.6);font-size:14.5px;line-height:1.4}
+.p67-lk em{font-style:normal;color:#EF4444;font-weight:600;font-size:14.5px;display:inline-flex;align-items:center}
+.p67-lk em .ms{font-size:18px}
+
+.p67-end{position:relative;background:radial-gradient(70% 90% at 80% 50%,#EF4444,#B91C1C 55%,#7F1414);padding:clamp(70px,9vw,120px) var(--gut);overflow:hidden;scroll-margin-top:52px}
+.p67-end-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.p67-end .p67-eb .tile{background:linear-gradient(180deg,#2a2a2a,#000)}
+.p67-end h2{margin:14px 0 18px;font-size:clamp(40px,5vw,72px);line-height:.98;letter-spacing:-.04em}
+.p67-pr{margin:0;font-size:clamp(28px,2.8vw,40px);font-weight:800;letter-spacing:-.03em}
+.p67-ps{margin:4px 0 22px;color:rgba(255,255,255,.82);font-size:17px}
+.p67-end .p67-cta{justify-content:flex-start}
+.p67-wa{display:inline-flex;align-items:center;gap:10px;background:#0B0B0D;color:#fff}
+.p67-wa img{width:20px;height:20px}
+.p67-end-v{display:grid;place-items:center}
+.p67-end-v .p67-mac{width:100%}.p67-end-v .p67-pho{height:min(540px,64svh)}.p67-end-v .p67-kds{width:100%}
+
+.p67-mais{padding:56px var(--gut) 70px;background:#0B0B0D}
+.p67-pn{display:flex;justify-content:space-between;gap:12px;margin-bottom:34px}
+.p67-pn a{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border-radius:18px;background:#141417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;font-weight:600}
+.p67-pn a:hover{box-shadow:inset 0 0 0 1px rgba(239,68,68,.5)}
+.p67-pn small{display:block;font-size:12px;color:rgba(255,255,255,.5);font-weight:500}
+.p67-pn a:last-child{text-align:right}
+.p67-mais .p67-k{text-align:left}
+.p67-chips{display:flex;flex-wrap:wrap;gap:8px}
+.p67-chips a{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:#141417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:rgba(255,255,255,.8);font-size:14.5px;font-weight:500}
+.p67-chips a .tile{width:28px;height:28px;border-radius:50%}.p67-chips a .tile .ms{font-size:16px}
+.p67-chips a.on{background:#fff;color:#111}.p67-chips a:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(239,68,68,.5)}.p67-chips a.on:hover{color:#111}
+
+/* conversa de exemplo do Atendente */
+.p67-chat{display:flex;flex-direction:column;gap:8px;height:100%;padding:11% 5% 6%;background:#0B141A;font-size:clamp(10px,1.1vw,13px);text-align:left;overflow:hidden}
+.p67-ch-hd{display:flex;align-items:center;gap:8px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.p67-ch-hd i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#DC2626;font-style:normal;font-weight:700;font-size:11px}
+.p67-ch-hd b{display:block;font-size:1.05em}.p67-ch-hd small{display:block;color:rgba(255,255,255,.55);font-size:.85em}
+.p67-chat .b{max-width:82%;padding:7px 9px 5px;border-radius:10px;line-height:1.35;color:#E9EDEF}
+.p67-chat .b small{display:block;text-align:right;font-size:.75em;color:rgba(255,255,255,.5);margin-top:2px}
+.p67-chat .in{background:#202C33;align-self:flex-start;border-top-left-radius:3px}
+.p67-chat .out{background:#005C4B;align-self:flex-end;border-top-right-radius:3px}
+.p67-chat .lk{display:block;margin-top:6px;padding:6px;border-radius:7px;background:rgba(255,255,255,.08);text-align:center;color:#53BDEB;font-weight:600}
+
+/* v68: versão clara (fundo branco, estilo Apple); a versão escura fica em prod67-escuro.css */
+body{background:#fff}
+.p67{background:#fff;color:#1D1D1F}
+.p67-d{filter:drop-shadow(0 24px 34px rgba(0,0,0,.18))}
+.p67-glow{background:radial-gradient(60% 45% at 50% 78%,rgba(239,68,68,.14),rgba(239,68,68,0) 70%),linear-gradient(180deg,#F5F5F7,#fff 60%)}
+.p67-fl{opacity:.9}.p67-fl.f4,.p67-fl.f5{opacity:.6}
+.p67-crumb{color:#86868B}.p67-crumb a{color:#6E6E73}.p67-crumb a:hover{color:#1D1D1F}
+.p67-crumb img{filter:invert(1)}
+.p67-h1 span,.p67-h2 span,.p67-k{color:#DC2626}
+.p67-line{color:#6E6E73}
+.p67-cta .lnk{color:#DC2626}
+.p67-nota,.p67-fonte{color:#86868B}
+.p67-fd{background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.05)}
+.p67-sub{background:rgba(255,255,255,.82);border-top:1px solid rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.08)}
+.p67-sn{color:#1D1D1F}
+.p67-sub ul a{color:#6E6E73}
+.p67-sub ul a:hover,.p67-sub ul a.on{color:#1D1D1F;background:rgba(0,0,0,.05)}
+.p67-sec:nth-of-type(even){background:#F5F5F7}
+.p67-sub2{color:#6E6E73}
+.p67-antes,.p67-fact,.p67-steps li,.p67-lk,.p67-pn a,.p67-chips a{background:#F5F5F7;box-shadow:none}
+.p67-sec:nth-of-type(even) :is(.p67-antes,.p67-fact,.p67-steps li,.p67-lk){background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.p67-depois{background:radial-gradient(100% 120% at 100% 0%,rgba(239,68,68,.12),rgba(239,68,68,0) 60%),#fff;box-shadow:inset 0 0 0 1.5px rgba(220,38,38,.45)}
+.p67-ad small{color:#86868B}.p67-depois small{color:#DC2626}
+.p67-seta{color:#fff}
+.p67-antes p{color:#86868B}
+.p67-fact b{color:#DC2626}.p67-fact span{color:#6E6E73}
+.p67-steps li b{color:#C7C7CC}
+.p67-steps li small{color:#6E6E73}
+.p67-steps li.on,.p67-sec:nth-of-type(even) .p67-steps li.on{background:#fff;box-shadow:inset 0 0 0 1.5px rgba(220,38,38,.5),0 10px 24px rgba(220,38,38,.1)}
+.p67-steps li.on b{color:#DC2626}
+.p67-cap-t>p{color:#6E6E73}.p67-cap li .ms{color:#DC2626}.p67-cap li small{color:#6E6E73}
+.p67-dif{background:radial-gradient(90% 80% at 100% 0%,rgba(239,68,68,.1),rgba(239,68,68,0) 60%),#F5F5F7;box-shadow:none}
+.p67-sec:nth-of-type(even) .p67-dif{background:radial-gradient(90% 80% at 100% 0%,rgba(239,68,68,.1),rgba(239,68,68,0) 60%),#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.p67-dif p{color:#6E6E73}
+.p67-row{border-top:1px solid rgba(0,0,0,.1)}
+.p67-row li{color:#424245}.p67-row li .ms{color:#DC2626}
+.p67-lk{color:#1D1D1F}
+.p67-lk:hover,.p67-pn a:hover{box-shadow:inset 0 0 0 1.5px rgba(220,38,38,.45)}
+.p67-lk-i i{border-top-color:rgba(220,38,38,.7)}
+.p67-lk small{color:#6E6E73}.p67-lk em{color:#DC2626}
+.p67-end{color:#fff}.p67-end .p67-cta .lnk{color:#fff}
+.p67-mais{background:#fff}
+.p67-pn a{color:#1D1D1F}.p67-pn small{color:#86868B}
+.p67-chips a{color:#424245}
+.p67-chips a.on{background:#1D1D1F;color:#fff}
+.p67-chips a:hover{color:#1D1D1F;box-shadow:inset 0 0 0 1.5px rgba(220,38,38,.45)}.p67-chips a.on:hover{color:#fff}
+.p67-chat{color:#E9EDEF}
+
+@media (max-width:1000px){
+  .p67-fd{min-width:0;max-width:300px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;animation:none}
+  .p67-fd.on{opacity:1;transform:none}
+  .p67-fd.q0,.p67-fd.q1,.p67-fd.q2,.p67-fd.q3{left:50%;right:auto;top:auto;bottom:-10px;translate:-50% 0}
+  .p67-fl{display:none}
+  .p67-cg,.p67-cap,.p67-end-in{grid-template-columns:minmax(0,1fr)}
+  .p67-cap.inv .p67-cap-v{order:0}
+  .p67-dg{grid-template-columns:1fr 1fr}
+  .p67-sub ul{display:none}
+  .p67-sub .btn{margin-left:auto}
+}
+@media (max-width:700px){
+  .p67-hero{padding-top:calc(var(--nav) + 34px)}
+  .st-mac .p67-d.d0{width:100%}
+  .st-mac-kds .p67-d.d0{width:100%;margin-left:0}
+  .st-mac-kds .p67-d.d1{display:none}
+  .st-pho .p67-d.d0,.st-pho-pho .p67-d.d0{height:min(560px,128vw)}
+  .st-pho-pho .p67-d.d1{display:none}
+  .p67-stage{padding-bottom:70px}
+  .p67-ad{grid-template-columns:1fr}
+  .p67-seta{justify-self:center;rotate:90deg}
+  .p67-dg{grid-template-columns:1fr}
+  .p67-dif{min-height:0;padding-top:92px}
+  .p67-row{grid-template-columns:1fr;gap:12px}
+  .p67-row ul{grid-template-columns:1fr}
+  .p67-cv .p67-pho,.p67-cap-v .p67-pho,.p67-cv :is(.p67-pos,.p67-tot),.p67-cap-v :is(.p67-pos,.p67-tot){height:min(520px,120vw)}
+  :where(.p67-stage) .p67-d:is(.p67-pho,.p67-pos,.p67-tot).d0{height:min(560px,128vw)}
+  :where(.p67-stage) .p67-d.p67-tot.d0{height:min(600px,140vw)}
+  :where(.p67-stage) .p67-d:is(.p67-mac,.p67-kds,.p67-tab).d0{width:100%}
+  :where(.p67-stage) .p67-d.d1{display:none}
+  .p67-end-v .p67-pho,.p67-end-v :is(.p67-pos,.p67-tot){height:min(480px,110vw)}
+  .p67-pn a{padding:10px 12px;font-size:14px}
+  .p67-chat{font-size:11px}
+}
+</style>
+<link rel="stylesheet" href="assets/v68-claro.css?v=109" id="v68-claro">
+<style id="v67-icones">
+/* v67: no tema claro, ícone continua branco no quadrado preto (sem fundo claro por cima) e o botão do WhatsApp volta a ser preto */
+.v40-ic .ms,.v40-ic img{background:none!important;color:#fff!important;box-shadow:none!important}
+.cta-fim a.btn.c52-wa,a.btn.c52-wa{background:#0B0B0D!important;color:#fff!important}
+</style>
+<style id="v94-titulo">
+/* v94: título que descreve a ferramenta, uma frase por linha */
+:root .p67-h1{font-size:clamp(34px,3.1vw,56px);line-height:1.1;text-wrap:balance}
+@media (min-width:901px){:root .p67-h1{width:min(1280px,92vw);max-width:none;margin-inline:calc(50% - min(640px,46vw))}}
+@media (max-width:900px){:root .p67-h1{font-size:clamp(30px,8.4vw,40px)}}
+</style>
+<link rel="stylesheet" href="assets/demo-totem.css">
+<link rel="stylesheet" href="assets/demo-zap.css">
+<style id="v96-produto">
+/* v96: página de produto com a dor do mercado e a tela para mexer */
+:root .t96-mk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;margin:28px auto 26px;text-align:left}
+:root .t96-mk>div{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 14px 34px -26px rgba(0,0,0,.35)}
+:root .t96-mk b{flex:none;font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#DC2626}
+:root .t96-mk span{font-size:15px;line-height:1.38;color:#1D1D1F}
+:root .t96-mk small{display:block;margin-top:4px;font-size:12px;color:rgba(29,29,31,.5)}
+:root .t96-lead{max-width:760px;margin:14px auto 0;font-size:18px;line-height:1.5;color:rgba(29,29,31,.72);text-align:center}
+:root .t96-aj{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1160px;margin:30px auto 0;text-align:left}
+:root .t96-aj>div{padding:22px 20px;border-radius:20px;background:#fff;border:1px solid rgba(0,0,0,.08)}
+:root .t96-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#2a2a2e,#0b0b0d)}
+:root .t96-ic .ms{font-size:23px;color:#fff}
+:root .t96-aj h3{margin:14px 0 6px;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:#1D1D1F}
+:root .t96-aj p{margin:0;font-size:15px;line-height:1.5;color:rgba(29,29,31,.72)}
+@media (max-width:1000px){:root .t96-aj{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){:root .t96-mk{grid-template-columns:1fr}:root .t96-aj{grid-template-columns:1fr}:root .t96-lead{font-size:16px}}
+:root .t96-mk.t96-2{grid-template-columns:repeat(2,1fr);max-width:820px}
+@media (max-width:760px){:root .t96-mk.t96-2{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="assets/v120-barra-solta.css" id="v120-barra">
+<script src="assets/v120-barra-solta.js" defer></script>
+</head>
+<body data-page="gestao-zap" style="--c:#DC2626">
+<nav class="nav" aria-label="Principal">
+  <div class="pill glass"><span class="shine"></span>
+    <a class="logo" href="index-v4.html" aria-label="VUCA Solution, início"><svg viewBox="0 0 105 24" aria-hidden="true"><g fill="currentColor"><polygon points="85.959 .301 78.296 23.892 86.324 23.892 91.646 7.737 96.968 23.892 104.995 23.892 104.995 23.891 97.332 .301"/><polygon points="45.354 .301 45.354 16.865 35.962 16.865 35.962 .301 28.871 .301 28.871 23.892 52.339 23.892 52.339 .301"/><polygon points="18.672 .301 13.349 16.456 8.027 .301 0 .301 7.663 23.892 19.035 23.892 26.698 .301"/><polygon points="55.798 .301 55.798 23.892 76.382 23.892 76.382 16.976 62.824 16.976 62.824 7.534 76.382 7.534 76.382 .301"/></g></svg><span class="v66-sol">Solution</span></a>
+    <ul id="navlist"><li><a href="pdv-v4.html" data-s="pdv">PDV</a></li><li><a href="gestao-v4.html" data-s="gestao">Retaguarda</a></li><li><a href="delivery-v4.html" data-s="delivery">Delivery</a></li><li><a href="vuca-food-v4.html" data-s="vuca-food">VUCA Food</a></li><li><a href="crm-v4.html" data-s="crm">CRM</a></li><li><a href="precos-v4.html" data-s="precos">Preços</a></li></ul>
+    <a class="btn" id="navBtn" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20VUCA." target="_blank" rel="noopener"><span class="ms">calendar_month</span><span class="t">Agendar demonstração</span><span class="s">Agendar</span></a>
+    <button class="menu" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="sheet"><span class="ms">menu</span></button>
+  </div>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <a href="pdv-v4.html" data-s="pdv">PDV</a><a href="gestao-v4.html" data-s="gestao">Retaguarda</a><a href="delivery-v4.html" data-s="delivery">Delivery</a><a href="vuca-food-v4.html" data-s="vuca-food">VUCA Food</a><a href="crm-v4.html" data-s="crm">CRM</a><a href="precos-v4.html" data-s="precos">Preços</a><a href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20VUCA." target="_blank" rel="noopener" data-s="contato">Contato</a>
+  <a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20VUCA." target="_blank" rel="noopener">Agendar demonstração</a>
+</div>
+
+<main class="p67" id="top">
+<section class="p67-hero" id="visao">
+  <span class="p67-glow" aria-hidden="true"></span>
+  <div class="p67-flo" aria-hidden="true"><span class="p67-fl f0"><span class="tile"><img src="media/vuca-icones/whatsapp-w.svg" alt=""></span></span><span class="p67-fl f1"><span class="tile"><span class="ms f">event_seat</span></span></span><span class="p67-fl f2"><span class="tile"><span class="ms f">hub</span></span></span><span class="p67-fl f3"><span class="tile"><span class="ms f">support_agent</span></span></span><span class="p67-fl f4"><span class="tile"><span class="ms f">star</span></span></span><span class="p67-fl f5"><span class="tile"><img src="media/vuca-icones/amb-retaguarda-w.svg" alt=""></span></span></div>
+  <div class="p67-top">
+    <p class="p67-crumb"><a href="gestao-v4.html"><img src="media/vuca-icones/amb-retaguarda-w.svg" alt="">VUCA Retaguarda</a><span class="ms">chevron_right</span>VUCA Zap</p>
+    <p class="p67-eb"><span class="tile"><img src="media/vuca-icones/whatsapp-w.svg" alt=""></span>VUCA Zap</p>
+    <h1 class="p67-h1">O WhatsApp da casa avisa:<br><span>mesa pronta, pedido pronto e entrega em rota.</span></h1>
+    <p class="p67-line">Avisos automáticos pelo WhatsApp da casa: boas-vindas, mesa pronta para quem está na fila, pedido pronto no balcão e cada etapa do delivery.</p>
+    <div class="p67-cta"><a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20VUCA%20Zap." target="_blank" rel="noopener">Quero esse produto</a><a class="lnk" href="#mexa">Mexer na tela<span class="ms">keyboard_arrow_down</span></a></div>
+  </div>
+  <div class="p67-stage st-mac"><span class="p67-d p67-mac d0"><img class="dv-f" src="media/devs22/dev-macbook.webp" alt=""><span class="dv-s" style="left:5.85%;top:3.62%;width:88.22%;height:88.96%"><video muted loop playsinline autoplay preload="metadata" poster="media/p/delivery-pedido.jpg" aria-label="Quadro do Delivery: cada etapa do pedido"><source src="media/p/delivery-pedido.mp4" type="video/mp4"></video></span></span><div class="p67-feed" aria-hidden="true"><span class="p67-fd q0"><span class="tile"><span class="ms f">chat</span></span><span><b>Pedido confirmado</b><small>fica pronto em 35 min</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q1"><span class="tile"><span class="ms f">skillet</span></span><span><b>Saiu da cozinha</b><small>está com o entregador</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q2"><span class="tile"><span class="ms f">moped</span></span><span><b>Saiu para entrega</b><small>chega em uns 12 min</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q3"><span class="tile"><span class="ms f">star</span></span><span><b>Chegou?</b><small>conta pra gente como foi</small></span><span class="ms ok">check_circle</span></span></div></div>
+  <p class="p67-nota">Tela real do sistema</p>
+</section>
+<nav class="p67-sub" aria-label="Seções do VUCA Zap"><div class="p67-sub-in">
+  <a class="p67-sn" href="#visao"><span class="tile"><img src="media/vuca-icones/whatsapp-w.svg" alt=""></span>VUCA Zap</a>
+  <ul><li><a href="#dor">A dor</a></li><li><a href="#mexa">Mexa na tela</a></li><li><a href="#como">Como ajuda</a></li><li><a href="#dif">Vantagens</a></li><li><a href="#detalhes">Em detalhes</a></li><li><a href="#preco">Preço</a></li></ul>
+  <a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20VUCA%20Zap." target="_blank" rel="noopener">Quero</a>
+</div></nav>
+<section class="p67-sec p67-dor" id="dor"><div class="p67-in">
+  <p class="p67-k rv">A dor que resolve</p>
+  <h2 class="p67-h2 rv">O telefone toca para perguntar da mesa.<br><span>E toca de novo para perguntar do pedido.</span></h2>
+  <div class="p67-ad rv"><div class="p67-antes"><small>Antes</small><p>Cliente ligando para saber se a mesa já está pronta ou se o pedido já saiu.</p></div><span class="p67-seta"><span class="ms">arrow_forward</span></span><div class="p67-depois"><small><span class="ms f">check_circle</span>Com o VUCA</small><p>Um aviso automático em cada etapa, no WhatsApp da casa.</p></div></div>
+  
+</div></section>
+<section class="p67-sec t96-mexa" id="mexa"><div class="p67-in">
+  <p class="p67-k rv">Mexa na tela</p>
+  <h2 class="p67-h2 rv">Cada etapa da casa vira um aviso.<br><span>Dispare e veja o que o cliente recebe.</span></h2>
+  <p class="t96-lead rv">O celular abaixo é o do cliente. Os botões simulam o que acontece na casa: ele chega, é chamado da fila, fecha a mesa, pede no delivery. Cada etapa dispara a mensagem dela.</p>
+  <div class="dt" data-demo="zap"></div>
+</div></section>
+<section class="p67-sec t96-como" id="como"><div class="p67-in">
+  <p class="p67-k rv">Como ele ajuda</p>
+  <h2 class="p67-h2 rv">O que muda quando o cliente<br><span>é avisado antes de perguntar.</span></h2>
+  <div class="t96-aj">
+    <div class="rv"><span class="t96-ic"><span class="ms f">hourglass_top</span></span><h3>A fila anda sem ligação</h3><p>Uma mensagem avisa que a mesa está sendo preparada e outra chama o próximo da fila. Ninguém precisa gritar nome na porta.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">star</span></span><h3>O fechamento pede a avaliação</h3><p>Ao fechar a mesa, o cliente recebe o número de visitas dele e o link para avaliar a casa.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">moped</span></span><h3>Delivery avisado em três etapas</h3><p>Pedido aceito, com o resumo do que foi pedido, depois produzido e despachado. O cliente sabe onde o pedido está sem ligar.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">edit_note</span></span><h3>Você escreve e liga só o que quiser</h3><p>Cada mensagem tem a chave Ativar, o texto editável com palavras-chave e a prévia em balão, como ela chega no celular.</p></div>
+  </div>
+</div></section>
+<section class="p67-sec p67-difs" id="dif"><div class="p67-in">
+  <p class="p67-k rv">Vantagens</p>
+  <h2 class="p67-h2 rv">O que faz a diferença.</h2>
+  <div class="p67-dg"><article class="p67-dif rv"><span class="tile"><span class="ms f">waving_hand</span></span><h3>Boas-vindas e fechamento</h3><p>Com o link do cardápio, o número de visitas e o link de avaliação.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">hourglass_top</span></span><h3>Fila de espera</h3><p>Avisa quando a mesa está sendo preparada e chama o próximo da fila.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">lunch_dining</span></span><h3>Balcão pronto</h3><p>Avisa que o pedido pode ser retirado e convida para pedir pelo VUCA Food.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">moped</span></span><h3>Delivery</h3><p>Pedido aceito com o resumo, produzido e em rota de entrega.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">smart_toy</span></span><h3>Robô de menu</h3><p>O Vucabot responde com o cardápio, o link do delivery e o da fila, e pergunta a unidade.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">summarize</span></span><h3>Caixa no WhatsApp</h3><p>O relatório de fechamento de caixa chega no celular de quem a casa escolher.</p></article></div>
+</div></section>
+<section class="p67-sec p67-det" id="detalhes"><div class="p67-in">
+  <p class="p67-k rv">Em detalhes</p>
+  <h2 class="p67-h2 rv">Tudo o que ele faz.</h2>
+  <p class="p67-sub2 rv">16 funções, do jeito que aparecem no sistema.</p>
+  <div class="p67-rows"><div class="p67-row rv"><h3>Salão e balcão</h3><ul><li><span class="ms">check</span>Boas-vindas com link do cardápio</li><li><span class="ms">check</span>Fechamento de mesa com número de visitas e avaliação</li><li><span class="ms">check</span>Chamar cliente da fila</li><li><span class="ms">check</span>Chamar o próximo da fila</li><li><span class="ms">check</span>Avisar que o pedido do balcão está pronto</li></ul></div><div class="p67-row rv"><h3>Delivery</h3><ul><li><span class="ms">check</span>Pedido aceito com o resumo</li><li><span class="ms">check</span>Pedido produzido</li><li><span class="ms">check</span>Pedido em rota de entrega</li><li><span class="ms">check</span>Pedido de avaliação logo após a entrega</li><li><span class="ms">check</span>Entregador recebe os dados do pedido no WhatsApp</li></ul></div><div class="p67-row rv"><h3>Robô e gestão</h3><ul><li><span class="ms">check</span>Vucabot com menu, cardápio, delivery e fila</li><li><span class="ms">check</span>Escolha da unidade quando o número atende várias</li><li><span class="ms">check</span>Relatório de fechamento de caixa no WhatsApp</li><li><span class="ms">check</span>Palavras-chave como nome, visitas e link de avaliação</li><li><span class="ms">check</span>Textos editáveis por unidade</li><li><span class="ms">check</span>Prévia de cada mensagem</li></ul></div></div>
+</div></section>
+<section class="p67-sec p67-links"><div class="p67-in">
+  <p class="p67-k rv">Onde ele se encaixa</p>
+  <h2 class="p67-h2 rv">O aviso dentro<br><span>da operação da casa.</span></h2>
+  <div class="p67-lg q4"><a class="p67-lk rv" href="pdv-fila-v4.html"><span class="p67-lk-i"><span class="tile"><img src="media/vuca-icones/whatsapp-w.svg" alt=""></span><i></i><span class="tile"><span class="ms f">event_seat</span></span></span><b>Fila e reserva</b><small>a fila dispara as mensagens</small><em>Saiba mais<span class="ms">chevron_right</span></em></a><a class="p67-lk rv" href="delivery-integracoes-v4.html"><span class="p67-lk-i"><span class="tile"><img src="media/vuca-icones/whatsapp-w.svg" alt=""></span><i></i><span class="tile"><span class="ms f">hub</span></span></span><b>Integrações</b><small>cada etapa do pedido vira mensagem</small><em>Saiba mais<span class="ms">chevron_right</span></em></a><a class="p67-lk rv" href="delivery-atendente-v4.html"><span class="p67-lk-i"><span class="tile"><img src="media/vuca-icones/whatsapp-w.svg" alt=""></span><i></i><span class="tile"><span class="ms f">support_agent</span></span></span><b>VUCA Atendente</b><small>o atendente com IA usa o mesmo WhatsApp</small><em>Saiba mais<span class="ms">chevron_right</span></em></a><a class="p67-lk rv" href="gestao-nps-v4.html"><span class="p67-lk-i"><span class="tile"><img src="media/vuca-icones/whatsapp-w.svg" alt=""></span><i></i><span class="tile"><span class="ms f">star</span></span></span><b>NPS</b><small>o link de avaliação vai no fechamento</small><em>Saiba mais<span class="ms">chevron_right</span></em></a></div>
+</div></section>
+<section class="p67-end" id="preco"><div class="p67-end-in">
+  <div class="p67-end-t">
+    <p class="p67-eb"><span class="tile"><img src="media/vuca-icones/whatsapp-w.svg" alt=""></span>VUCA Zap</p>
+    <h2>Leve o VUCA Zap<br>para a sua casa.</h2>
+    <p class="p67-pr">R$ 113 por mês</p><p class="p67-ps">todas as unidades</p>
+    <div class="p67-cta"><a class="btn p67-wa" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20VUCA%20Zap." target="_blank" rel="noopener"><img src="media/vuca-icones/whatsapp-w.svg" alt="">Falar no WhatsApp</a><a class="lnk" href="precos-v4.html">Ver todos os preços<span class="ms">chevron_right</span></a></div>
+  </div>
+  <div class="p67-end-v" aria-hidden="true"><span class="p67-d p67-mac "><img class="dv-f" src="media/devs22/dev-macbook.webp" alt=""><span class="dv-s" style="left:5.85%;top:3.62%;width:88.22%;height:88.96%"><video muted loop playsinline autoplay preload="metadata" poster="media/p/delivery-pedido.jpg" aria-label="Quadro do Delivery: cada etapa do pedido"><source src="media/p/delivery-pedido.mp4" type="video/mp4"></video></span></span></div>
+</div></section>
+<section class="p67-mais"><div class="p67-in">
+  <div class="p67-pn"><a href="gestao-nps-v4.html"><span class="ms">arrow_back</span><span><small>Anterior</small>NPS</span></a><a href="gestao-relatorios-v4.html"><span><small>Próximo</small>Relatórios</span><span class="ms">arrow_forward</span></a></div>
+  <p class="p67-k">Também no VUCA Retaguarda</p>
+  <div class="p67-chips"><a class="" href="gestao-ao-vivo-v4.html"><span class="tile"><span class="ms f">monitoring</span></span>Gestão ao vivo</a><a class="" href="gestao-financeiro-v4.html"><span class="tile"><span class="ms f">account_balance_wallet</span></span>Financeiro</a><a class="" href="gestao-fiscal-v4.html"><span class="tile"><span class="ms f">receipt_long</span></span>Fiscal</a><a class="" href="gestao-estoque-v4.html"><span class="tile"><span class="ms f">inventory_2</span></span>Estoque e etiqueta</a><a class="" href="gestao-compras-v4.html"><span class="tile"><span class="ms f">shopping_cart</span></span>Compras</a><a class="" href="gestao-producao-v4.html"><span class="tile"><span class="ms f">soup_kitchen</span></span>Produção</a><a class="" href="gestao-rh-v4.html"><span class="tile"><span class="ms f">groups</span></span>RH</a><a class="" href="gestao-gorjeta-v4.html"><span class="tile"><span class="ms f">volunteer_activism</span></span>Gorjeta</a><a class="" href="gestao-api-v4.html"><span class="tile"><span class="ms f">hub</span></span>VUCA API e MCP</a><a class="" href="gestao-nps-v4.html"><span class="tile"><span class="ms f">star</span></span>NPS</a><a class="on" href="gestao-zap-v4.html"><span class="tile"><img src="media/vuca-icones/whatsapp-w.svg" alt=""></span>VUCA Zap</a><a class="" href="gestao-relatorios-v4.html"><span class="tile"><span class="ms f">bar_chart</span></span>Relatórios</a><a href="gestao-v4.html"><span class="tile"><img src="media/vuca-icones/amb-retaguarda-w.svg" alt=""></span>Ver tudo do VUCA Retaguarda</a></div>
+</div></section>
+<script type="application/json" id="mapaData">{"cats": [{"id": "pdv", "n": 1, "name": "VUCA PDV", "tag": "Salão, balcão e autoatendimento", "c": "#E8590C", "ic": "media/icones/vucapos.png", "page": "pdv.html", "h": "O caixa que roda o salão, o balcão e o autoatendimento.", "p": "Na maquininha, no app e no navegador, do jeito que a sua casa atende."}, {"id": "gestao", "n": 2, "name": "VUCA Gestão", "tag": "Financeiro, estoque e relatórios", "c": "#2563EB", "ic": "media/icones/vuquinha.png", "page": "gestao.html", "h": "A retaguarda inteira, do caixa ao DRE.", "p": "Gestão ao vivo, financeiro, fiscal, estoque, equipe e relatórios no mesmo sistema."}, {"id": "delivery", "n": 3, "name": "Delivery", "tag": "Marketplace, rota e WhatsApp", "c": "#7C3AED", "ic": "media/icones/roteirizacao.svg", "page": "delivery.html", "h": "Delivery próprio, da conversa à entrega.", "p": "Marketplace e canal próprio no mesmo caixa, rota pronta e um atendente no WhatsApp."}, {"id": "food", "n": 4, "name": "VUCA Food", "tag": "Cardápio, vitrine e pedidos", "c": "#CA8A04", "ic": "ms:restaurant_menu", "page": "vuca-food.html", "h": "Seu cardápio, sua vitrine e seu canal de venda.", "p": "Cardápio com foto e vídeo, vitrine em 8 moldes, delivery, salão e marketplace."}, {"id": "crm", "n": 5, "name": "CRM", "tag": "Campanhas, pontos e clientes", "c": "#DC2626", "ic": "media/icones/campanhas.svg", "page": "crm.html", "h": "O cliente volta porque tem motivo.", "p": "Campanhas, programa de pontos e a ficha de cada cliente."}], "tree": {"pdv": [{"g": "POS, app e web", "page": "pdv-pos", "note": "Por tipo de restaurante: self service, hamburgueria, pizzaria, sushi, padaria, boate e mais", "items": [["Fila e reserva de mesa", "pdv-fila", ""], ["Mesa", "pdv-mesa", ""], ["Balcão", "pdv-balcao", ""], ["Comanda individual", "pdv-comanda", "pulseira e cartão consumo"], ["Pedir na mesa", "pdv-pedir-mesa", ""]]}, {"g": "Autoatendimento", "page": null, "note": "", "items": [["Totem", "pdv-totem", ""], ["Tablet", "pdv-tablet", ""], ["Pedir na mesa", "pdv-pedir-mesa", ""], ["Papa-fila", "pdv-papa-fila", ""]]}, {"g": "KDS", "page": "pdv-kds", "note": "", "items": []}, {"g": "Balança por quilo", "page": "pdv-balanca", "note": "", "items": []}, {"g": "Offline", "page": "pdv-offline", "note": "", "items": []}], "gestao": [{"g": "VUCA Gestão", "page": "gestao-ao-vivo", "note": "", "items": [["Ao vivo", "gestao-ao-vivo", ""]]}, {"g": "Financeiro", "page": "gestao-financeiro", "note": "", "items": [["Entrada de nota por IA", "gestao-financeiro", ""]]}, {"g": "Fiscal", "page": "gestao-fiscal", "note": "", "items": [["SPED fiscal", "gestao-fiscal", ""]]}, {"g": "Estoque", "page": "gestao-estoque", "note": "", "items": [["Etiqueta", "gestao-estoque", ""]]}, {"g": "Compras", "page": "gestao-compras", "note": "", "items": []}, {"g": "Produção", "page": "gestao-producao", "note": "", "items": []}, {"g": "RH", "page": "gestao-rh", "note": "", "items": []}, {"g": "Gestão de gorjeta", "page": "gestao-gorjeta", "note": "", "items": []}, {"g": "VUCA API e MCP", "page": "gestao-api", "note": "", "items": []}, {"g": "NPS e avaliação", "page": "gestao-nps", "note": "", "items": []}, {"g": "VUCA Zap", "page": "gestao-zap", "note": "", "items": []}, {"g": "Relatórios", "page": "gestao-relatorios", "note": "", "items": [["Vendas", "gestao-relatorios", ""], ["DRE", "gestao-relatorios", ""], ["Produtos", "gestao-relatorios", ""], ["CMV", "gestao-relatorios", ""], ["CRM", "gestao-relatorios", ""], ["RH", "gestao-relatorios", ""]]}], "delivery": [{"g": "Integrações", "page": "delivery-integracoes", "note": "", "items": []}, {"g": "Roteirização", "page": "delivery-roteirizacao", "note": "", "items": [["App do entregador", "delivery-roteirizacao", ""]]}, {"g": "VUCA Food", "page": "food-delivery", "note": "", "items": []}, {"g": "CRM", "page": null, "note": "", "items": [["Campanhas", "crm-campanhas", ""], ["Programa de pontos", "crm-pontos", ""]]}, {"g": "VUCA Atendente", "page": "delivery-atendente", "note": "", "items": []}], "food": [{"g": "Cardápio digital", "page": "food-cardapio", "note": "", "items": [["Foto", "food-cardapio", ""], ["Vídeo", "food-cardapio", ""]]}, {"g": "Vitrine em 8 moldes", "page": "food-vitrine", "note": "", "items": [["Restaurante", "food-vitrine", ""], ["Teatro", "food-vitrine", ""], ["Cinema", "food-vitrine", ""], ["e mais 5", "food-vitrine", ""]]}, {"g": "Delivery", "page": "food-delivery", "note": "", "items": []}, {"g": "Salão", "page": "food-salao", "note": "", "items": []}, {"g": "Marketplace", "page": "food-marketplace", "note": "", "items": []}], "crm": [{"g": "Campanhas", "page": "crm-campanhas", "note": "", "items": [["Vouchers", "crm-campanhas", ""], ["Produtos", "crm-campanhas", ""]]}, {"g": "Programa de pontos", "page": "crm-pontos", "note": "", "items": [["Fidelidade", "crm-pontos", ""], ["Recorrência", "crm-pontos", ""], ["Resgate", "crm-pontos", ""]]}, {"g": "Clientes", "page": "crm-clientes", "note": "", "items": []}]}, "pages": {"pdv-pos": {"cat": "pdv", "path": "POS, app e web", "name": "POS, app e web", "ic": "media/icones/vucapos.png", "short": "O mesmo PDV na maquininha, no app e no navegador", "file": "pdv-pos.html"}, "pdv-fila": {"cat": "pdv", "path": "POS, app e web", "name": "Fila e reserva de mesa", "ic": "ms:event_seat", "short": "Fila de espera e reserva sem prancheta", "file": "pdv-fila.html"}, "pdv-mesa": {"cat": "pdv", "path": "POS, app e web", "name": "Mesa", "ic": "ms:table_restaurant", "short": "O salão inteiro no mapa de mesas", "file": "pdv-mesa.html"}, "pdv-balcao": {"cat": "pdv", "path": "POS, app e web", "name": "Balcão", "ic": "ms:storefront", "short": "Venda rápida no balcão, sem fila no caixa", "file": "pdv-balcao.html"}, "pdv-comanda": {"cat": "pdv", "path": "POS, app e web", "name": "Comanda individual", "ic": "ms:badge", "short": "Pulseira ou cartão consumo para cada cliente", "file": "pdv-comanda.html"}, "pdv-pedir-mesa": {"cat": "pdv", "path": "Autoatendimento", "name": "Pedir na mesa", "ic": "ms:qr_code_2", "short": "O cliente pede pelo celular, pelo QR da mesa", "file": "pdv-pedir-mesa.html"}, "pdv-totem": {"cat": "pdv", "path": "Autoatendimento", "name": "Totem", "ic": "media/icones/vucatotem.png", "short": "O cliente escolhe, personaliza e paga sozinho", "file": "pdv-totem.html"}, "pdv-tablet": {"cat": "pdv", "path": "Autoatendimento", "name": "Tablet", "ic": "media/icones/vucatablet.png", "short": "O cardápio na mesa e o pedido na cozinha", "file": "pdv-tablet.html"}, "pdv-papa-fila": {"cat": "pdv", "path": "Autoatendimento", "name": "Papa-fila", "ic": "ms:directions_walk", "short": "O pedido anotado na fila, antes do caixa", "file": "pdv-papa-fila.html"}, "pdv-kds": {"cat": "pdv", "path": "KDS", "name": "KDS", "ic": "media/icones/kds.svg", "short": "Todo pedido, de todo canal, na tela da cozinha", "file": "pdv-kds.html"}, "pdv-balanca": {"cat": "pdv", "path": "Balança por quilo", "name": "Balança por quilo", "ic": "ms:scale", "short": "Peso dentro da venda, sem redigitar", "file": "pdv-balanca.html"}, "pdv-offline": {"cat": "pdv", "path": "Offline", "name": "Modo offline", "ic": "ms:cloud_off", "short": "Caiu a internet, a casa continua vendendo", "file": "pdv-offline.html"}, "gestao-ao-vivo": {"cat": "gestao", "path": "VUCA Gestão", "name": "Gestão ao vivo", "ic": "media/icones/vuquinha.png", "short": "Vendas, mesas e caixa ao vivo no celular", "file": "gestao-ao-vivo.html"}, "gestao-financeiro": {"cat": "gestao", "path": "Financeiro", "name": "Financeiro e entrada de nota por IA", "ic": "media/icones/notas_ia.svg", "short": "Contas a pagar e receber, e a nota lida pela IA", "file": "gestao-financeiro.html"}, "gestao-fiscal": {"cat": "gestao", "path": "Fiscal", "name": "Fiscal e SPED", "ic": "media/icones/spedfiscal.svg", "short": "NFC-e, NF-e e o SPED pronto para o contador", "file": "gestao-fiscal.html"}, "gestao-estoque": {"cat": "gestao", "path": "Estoque", "name": "Estoque e etiqueta", "ic": "media/icones/vucaetiquetas.svg", "short": "Ficha técnica, CMV e validade de cada produto", "file": "gestao-estoque.html"}, "gestao-compras": {"cat": "gestao", "path": "Compras", "name": "Compras", "ic": "ms:shopping_cart", "short": "Da contagem à lista de compras", "file": "gestao-compras.html"}, "gestao-producao": {"cat": "gestao", "path": "Produção", "name": "Produção", "ic": "ms:soup_kitchen", "short": "Cozinha central abastecendo as lojas", "file": "gestao-producao.html"}, "gestao-rh": {"cat": "gestao", "path": "RH", "name": "RH", "ic": "ms:groups", "short": "Equipe, documentos e treinamentos em dia", "file": "gestao-rh.html"}, "gestao-gorjeta": {"cat": "gestao", "path": "Gestão de gorjeta", "name": "Gestão de gorjeta", "ic": "ms:volunteer_activism", "short": "Taxa de serviço transparente para a equipe", "file": "gestao-gorjeta.html"}, "gestao-api": {"cat": "gestao", "path": "VUCA API e MCP", "name": "VUCA API e MCP", "ic": "media/icones/vucaapi.svg", "short": "Os dados do VUCA no seu BI e no assistente", "file": "gestao-api.html"}, "gestao-nps": {"cat": "gestao", "path": "NPS e avaliação", "name": "NPS e avaliação", "ic": "ms:star", "short": "A nota de cada mesa e de cada entrega", "file": "gestao-nps.html"}, "gestao-zap": {"cat": "gestao", "path": "VUCA Zap", "name": "VUCA Zap", "ic": "media/icones/vucazap.png", "short": "Avisos automáticos no WhatsApp da casa", "file": "gestao-zap.html"}, "gestao-relatorios": {"cat": "gestao", "path": "Relatórios", "name": "Relatórios", "ic": "media/icones/spedfiscal.svg", "short": "Vendas, DRE, produtos, CMV, CRM e RH", "file": "gestao-relatorios.html"}, "delivery-integracoes": {"cat": "delivery", "path": "Integrações", "name": "Integrações", "ic": "ms:hub", "short": "Marketplace e canal próprio no mesmo caixa", "file": "delivery-integracoes.html"}, "delivery-roteirizacao": {"cat": "delivery", "path": "Roteirização", "name": "Roteirização e app do entregador", "ic": "media/icones/roteirizacao.svg", "short": "A rota se monta sozinha e vai para o entregador", "file": "delivery-roteirizacao.html"}, "delivery-atendente": {"cat": "delivery", "path": "VUCA Atendente", "name": "VUCA Atendente", "ic": "media/icones/vucaatendente.png", "short": "Um atendente com IA no WhatsApp da casa", "file": "delivery-atendente.html"}, "food-cardapio": {"cat": "food", "path": "Cardápio digital", "name": "Cardápio digital com foto e vídeo", "ic": "ms:restaurant_menu", "short": "Cada prato com foto e vídeo", "file": "food-cardapio.html"}, "food-vitrine": {"cat": "food", "path": "Vitrine em 8 moldes", "name": "Vitrine em 8 moldes", "ic": "ms:storefront", "short": "A página certa para cada tipo de casa", "file": "food-vitrine.html"}, "food-delivery": {"cat": "food", "path": "Delivery", "name": "Delivery pelo VUCA Food", "ic": "ms:delivery_dining", "short": "Pedido pelo seu link e pelo seu WhatsApp", "file": "food-delivery.html"}, "food-salao": {"cat": "food", "path": "Salão", "name": "VUCA Food no salão", "ic": "ms:restaurant", "short": "Pedido e pontos na mesa pelo celular", "file": "food-salao.html"}, "food-marketplace": {"cat": "food", "path": "Marketplace", "name": "Marketplace VUCA Food", "ic": "ms:travel_explore", "short": "A casa no app com mais de 17 milhões de acessos", "file": "food-marketplace.html"}, "crm-campanhas": {"cat": "crm", "path": "Campanhas", "name": "Campanhas", "ic": "media/icones/campanhas.svg", "short": "Voucher ou produto para o público certo", "file": "crm-campanhas.html"}, "crm-pontos": {"cat": "crm", "path": "Programa de pontos", "name": "Programa de pontos", "ic": "ms:stars", "short": "Fidelidade, recorrência e resgate", "file": "crm-pontos.html"}, "crm-clientes": {"cat": "crm", "path": "Clientes", "name": "Clientes", "ic": "ms:person_search", "short": "A ficha de cada cliente da casa", "file": "crm-clientes.html"}}, "mexa": {"pdv": [{"id": "pdv-mesa", "app": "pos", "set": {}}, {"id": "pdv-totem", "app": "totem", "set": {}}, {"id": "pdv-tablet", "app": "tab", "set": {}}, {"id": "pdv-pedir-mesa", "app": "cdp", "set": {"modo": "mesa"}}, {"id": "pdv-kds", "app": "kds", "set": {"f": "Todos"}}], "gestao": [{"id": "gestao-ao-vivo", "app": "ges", "set": {"tab": 0}}, {"id": "gestao-financeiro", "app": "ges", "set": {"tab": 1}}, {"id": "gestao-gorjeta", "app": "ges", "set": {"tab": 3}}, {"id": "gestao-relatorios", "app": "ges", "set": {"tab": 4}}], "delivery": [{"id": "delivery-atendente", "app": "wa", "set": {}}, {"id": "food-delivery", "app": "cdp", "set": {"modo": "delivery"}}, {"id": "delivery-integracoes", "app": "kds", "set": {"f": "Delivery"}}], "food": [{"id": "food-cardapio", "app": "cdp", "set": {"modo": "mesa"}}, {"id": "food-salao", "app": "cdp", "set": {"modo": "mesa"}}, {"id": "food-delivery", "app": "cdp", "set": {"modo": "delivery"}}], "crm": [{"id": "crm-campanhas", "app": "crm", "set": {"seg": "r", "inc": "voucher"}}, {"id": "crm-pontos", "app": "crm", "set": {"seg": "f", "inc": "pts"}}, {"id": "crm-clientes", "app": "crm", "set": {"seg": "all", "inc": "voucher"}}]}}</script>
+</main>
+<footer>
+  <div class="wrap wide">
+    <div class="cols">
+      <div>
+        <div class="logo"><svg viewBox="0 0 105 24" role="img" aria-label="VUCA Solution"><g fill="currentColor"><polygon points="85.959 .301 78.296 23.892 86.324 23.892 91.646 7.737 96.968 23.892 104.995 23.892 104.995 23.891 97.332 .301"/><polygon points="45.354 .301 45.354 16.865 35.962 16.865 35.962 .301 28.871 .301 28.871 23.892 52.339 23.892 52.339 .301"/><polygon points="18.672 .301 13.349 16.456 8.027 .301 0 .301 7.663 23.892 19.035 23.892 26.698 .301"/><polygon points="55.798 .301 55.798 23.892 76.382 23.892 76.382 16.976 62.824 16.976 62.824 7.534 76.382 7.534 76.382 .301"/></g></svg></div>
+        <p>Sistema de gestão para restaurantes. Goiânia, GO.</p>
+        <p style="margin-top:8px">(62) 99802-1164<br>contato@vucasolution.com.br</p>
+      </div>
+      <div><h4>Plataforma</h4><ul><li><a href="pdv-v4.html" data-s="pdv">VUCA PDV</a></li><li><a href="gestao-v4.html" data-s="gestao">VUCA Retaguarda</a></li><li><a href="delivery-v4.html" data-s="delivery">Delivery</a></li><li><a href="vuca-food-v4.html" data-s="vuca-food">VUCA Food</a></li><li><a href="crm-v4.html" data-s="crm">CRM e pontos</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="precos-v4.html" data-s="precos">Preços</a></li><li><a href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20VUCA." target="_blank" rel="noopener" data-s="contato">Agendar demonstração</a></li><li><a href="https://central-vuca.vercel.app/" target="_blank" rel="noopener">Central de Ajuda</a></li></ul></div>
+      
+      <div><h4>Redes</h4><ul><li><a href="https://www.instagram.com/vuca.solution/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://youtube.com/@vucasolution" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://linkedin.com/company/vucasolution" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="bot"><span>© 2026 VUCA Solution</span><span class="ft-leg"><a href="https://vucasolution.com.br/termos-de-uso" target="_blank" rel="noopener">Termos de uso</a><a href="https://vucasolution.com.br/politica-privacidade" target="_blank" rel="noopener">Privacidade</a></span></div>
+  </div>
+</footer>
+<script>
+/* v67: aparece ao rolar, avisos revezando, passo a passo andando sozinho e a barra das seções */
+(() => {
+  const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+  const fd = [...document.querySelectorAll(".p67-fd")]; let k = 0;
+  if (fd.length) { fd[0].classList.add("on"); if (!rm) setInterval(() => { fd[k].classList.remove("on"); k = (k + 1) % fd.length; fd[k].classList.add("on"); }, 2600); }
+  const st = [...document.querySelectorAll(".p67-steps li")]; let s = 0, parado = false;
+  const marca = i => { st.forEach((x, j) => x.classList.toggle("on", j === i)); s = i; };
+  st.forEach((li, i) => li.addEventListener("click", () => { parado = true; marca(i); }));
+  if (st.length && !rm) setInterval(() => { if (!parado) marca((s + 1) % st.length); }, 2800);
+  const sub = document.querySelector(".p67-sub"), links = [...document.querySelectorAll(".p67-sub ul a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const onScroll = () => {
+    if (!sub) return;
+    document.documentElement.classList.toggle("sub-on", sub.getBoundingClientRect().top <= 1);
+    let at = -1; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) at = i; });
+    links.forEach((a, i) => a.classList.toggle("on", i === at));
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="assets/v59-ampliar.js" defer></script>
+<script src="assets/site.js"></script>
+<script src="assets/apps.js"></script>
+<script id="v106-titulo">
+/* v106: título do cartão numa linha só, ao lado do ícone. Se não couber, a letra diminui até caber (mínimo 13px); só então quebra */
+(() => {
+  const hs = [...document.querySelectorAll(".p67-dif h3, .t96-aj h3")]; if (!hs.length) return;
+  const fit = () => hs.forEach(h => { h.classList.remove("q"); h.style.fontSize = ""; let f = parseFloat(getComputedStyle(h).fontSize);
+    while (h.scrollWidth > h.clientWidth + .5 && f > 13) { f -= .5; h.style.fontSize = f + "px"; }
+    if (h.scrollWidth > h.clientWidth + .5) h.classList.add("q"); });
+  let w = 0; const go = () => { if (innerWidth !== w) { w = innerWidth; fit(); } };
+  go(); addEventListener("resize", go); addEventListener("load", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+<script src="assets/demo-zap.js"></script>
+</body>
+</html>

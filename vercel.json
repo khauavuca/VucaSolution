@@ -1,0 +1,5 @@
+{
+  "cleanUrls": false,
+  "rewrites": [{ "source": "/", "destination": "/index-v4.html" }],
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+}

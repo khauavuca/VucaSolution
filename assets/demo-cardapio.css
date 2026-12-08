@@ -1,0 +1,67 @@
+/* Cardápio digital para mexer. Usa demo-papafila.css (celular do VUCA Food) */
+.cdp .pf-top button:first-child{margin-right:40px}
+.cdp .cd-md{display:flex;gap:4px;width:max-content;margin:0 auto;padding:4px;border-radius:99px;background:#fff;box-shadow:0 2px 10px -4px rgba(0,0,0,.25)}
+.cdp .pf-tela .cd-md button{display:flex;align-items:center;gap:5px;height:32px;padding:0 13px;border-radius:99px;font-size:12.5px !important;font-weight:700}
+.cdp .pf-tela .cd-md button.on{background:var(--c);color:#fff}
+.cdp .cd-md .ms{font-size:16px !important}
+.cdp .cd-in{margin:9px 14px 0 !important;text-align:center;font-size:11px !important;color:#6b6b72}
+.cdp .cd-fer{gap:6px}
+.cdp .pf-tela .cd-lc{flex:1;display:flex;align-items:center;gap:7px;height:34px;font-size:12.5px !important;color:#33333a;text-align:left}
+.cdp .cd-lc .ms{font-size:17px !important;color:#8a8a91}
+.cdp .cd-lc .ms:last-child{margin-left:auto}
+.cdp .cd-vw{display:flex;padding:3px;border-radius:9px;background:#ececef}
+.cdp .pf-tela .cd-vw button{width:30px;height:28px;border-radius:7px;display:grid;place-items:center}
+.cdp .pf-tela .cd-vw button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.cdp .cd-vw .ms{font-size:17px !important}
+.cdp .cd-bu{display:flex;align-items:center;gap:6px;padding:8px 14px 0}
+.cdp .cd-bu .pf-bi{display:block}
+.cdp .pf-tela .cd-bu button{width:30px;height:30px;display:grid;place-items:center;color:#6b6b72}
+.cdp .cd-ls{padding:8px 14px 2px;display:flex;flex-direction:column;gap:8px}
+.cdp .pf-tela .cd-ls button{position:relative;display:flex;gap:10px;align-items:stretch;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.1);overflow:hidden;text-align:left}
+.cdp .cd-ls img,.cdp .cd-ls .dx-ic{width:84px;height:84px;flex:none}
+.cdp .cd-ls .dx-ic .ms{font-size:30px !important}
+.cdp .cd-ls button>span:not(.dx-ic){flex:1;min-width:0;padding:8px 10px 8px 0}
+.cdp .cd-ls b{display:block;font-size:12.5px !important;font-weight:700}
+.cdp .cd-ls small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:10.5px !important;line-height:1.35;color:#6b6b72}
+.cdp .cd-ls em{display:block;margin-top:5px;font-style:normal;font-size:12.5px !important;font-weight:700;color:var(--c)}
+.cdp .cd-ls u{position:absolute;right:7px;top:7px;min-width:20px;height:20px;border-radius:10px;background:var(--c);color:#fff;font-size:11px !important;font-weight:700;text-decoration:none;display:grid;place-items:center}
+.cdp .cd-gr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 14px 2px}
+.cdp .pf-tela .cd-gr button{position:relative;height:200px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#2a2a2e,#0b0b0d);text-align:left}
+.cdp .cd-gr img,.cdp .cd-gr .dx-ic{position:absolute;inset:0;width:100%;height:100%}
+.cdp .cd-gr .dx-ic .ms{font-size:46px !important}
+.cdp .cd-gr button>span:not(.dx-ic){position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
+.cdp .cd-gr b{display:block;font-size:12px !important;font-weight:700;line-height:1.25}
+.cdp .cd-gr em{display:block;margin-top:2px;font-style:normal;font-size:12px !important;font-weight:700}
+.cdp .pf-sh.cd-sh{height:auto;padding-bottom:22px}
+.cdp .pf-tela .cd-ct{display:flex;justify-content:space-between;align-items:center;width:100%;height:46px;border-bottom:1px solid rgba(0,0,0,.07);font-size:14px !important;text-align:left}
+.cdp .pf-sh .cd-ct small{display:inline;margin:0;font-size:12px !important;font-weight:400;letter-spacing:0;color:#8a8a91}
+.cdp .cd-sh h5{margin-bottom:8px}
+.cdp .cd-bn,.cdp .cd-vi{position:absolute;inset:0;background:#0b0b0d;color:#fff}
+.cdp .cd-bn>img,.cdp .cd-vi>img{position:absolute;inset:0;width:100%;height:100%}
+.cdp .cd-bn .g,.cdp .cd-vi .g{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 30%,transparent 45%,rgba(0,0,0,.88))}
+.cdp .cd-bn .pf-lg{position:absolute;left:18px;top:22px;width:52px;height:52px;font-size:9.5px !important;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.cdp .cd-bn .t,.cdp .cd-vi .t{position:absolute;left:18px;right:18px;bottom:22px}
+.cdp .cd-bn small,.cdp .cd-vi .t small{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--c);font-size:10.5px !important;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.cdp .cd-bn b,.cdp .cd-vi .t b{display:block;margin-top:9px;font-size:25px !important;font-weight:800;line-height:1.12}
+.cdp .cd-bn .t span{display:flex;gap:5px;margin-top:14px}
+.cdp .pf-tela .cd-bn .t span button{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
+.cdp .pf-tela .cd-bn .t span button.on{background:#fff}
+.cdp .pf-tela .cd-bn .ir{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:16px;border-radius:13px;background:var(--c);font-size:14.5px !important;font-weight:800}
+.cdp .pf-tela .cd-vi .x{position:absolute;left:14px;top:16px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center}
+.cdp .cd-vi .n{position:absolute;right:16px;top:24px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.5);font-size:11.5px !important;font-weight:700}
+.cdp .cd-vi .dm{position:absolute;left:50%;top:66px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;white-space:nowrap;padding:4px 10px;border:1px dashed rgba(255,255,255,.6);border-radius:99px;background:rgba(0,0,0,.45);font-size:10.5px !important;font-weight:600}
+.cdp .cd-vi .dm .ms{font-size:14px !important}
+.cdp .cd-vi .sw{position:absolute;right:12px;top:42%;display:flex;flex-direction:column;gap:8px}
+.cdp .pf-tela .cd-vi .sw button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);color:#17171a;display:grid;place-items:center}
+.cdp .pf-tela .cd-vi .sw button[disabled]{opacity:.35;cursor:default}
+.cdp .cd-vi .t p{margin-top:6px !important;font-size:12.5px !important;line-height:1.4;opacity:.9}
+.cdp .pf-tela .cd-vi .t button{display:flex;justify-content:space-between;align-items:center;width:100%;height:46px;margin-top:14px;padding:0 16px;border-radius:13px;background:var(--c);font-size:14px !important;font-weight:800}
+.cdp .cd-vi .t em{font-style:normal}
+.cdp .pf-tela .cd-ft .zm{position:static;width:100%;height:auto;border-radius:0;background:none !important;box-shadow:none;display:block}
+.cdp .pf-pd h5{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cdp .cd-tg{display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;background:var(--c);color:#fff;font-size:11px !important;font-weight:700;white-space:nowrap}
+.cdp .cd-tg .ms{font-size:14px !important}
+.cdp .pf-tela .cd-zo{position:absolute;inset:0;background:#000;display:grid;place-items:center;z-index:5}
+.cdp .cd-zo img{width:100%;height:auto;max-height:100%;object-fit:contain}
+.cdp .cd-av{position:absolute;left:18px;right:18px;top:60px;padding:10px 13px;border-radius:12px;background:#17171a;color:#fff;font-size:11.5px !important;line-height:1.4;text-align:center;opacity:0;transform:translateY(-6px);transition:.25s;pointer-events:none;z-index:6}
+.cdp .cd-av.on{opacity:1;transform:none}

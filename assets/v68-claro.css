@@ -1,0 +1,867 @@
+/* v68: versão clara das páginas v4. Gerado por claro68.py a partir das regras de cor das próprias páginas: fundo preto vira branco/cinza claro, texto branco vira grafite; vermelho, telas do sistema, barra do topo e botões ficam como estão. */
+html,body{background:#fff}
+:root :is([class$="-ti"],[class*="-ti "],[class$="-ic"],[class*="-ic "],.tile) :is(.ms,.ms *){color:#fff}
+:root .chip{color:rgb(29,29,31)}
+:root .chip.soft{background-color:rgba(255,255,255,0.06)}
+:root .hero-ph::after{background-image:linear-gradient(rgba(255,255,255,0.0) 40%, rgba(255,255,255,0.35) 100%)}
+:root .wdg .av{color:rgb(29,29,31);box-shadow:rgba(0,0,0,0.6) 0px 0px 0px 2px inset}
+:root .wdg.dark small{color:rgb(110,110,115)}
+:root .bars s{background-color:rgba(220,38,38,0.203)}
+:root .st-dots button{background-color:rgba(255,255,255,0.04)}
+:root .st-dots button.on{background-color:rgba(255,255,255,0.1)}
+:root .st-bar{background-color:rgba(255,255,255,0.08)}
+:root .pts3 li{background-color:rgba(255,255,255,0.05)}
+:root .glare{background-image:linear-gradient(108deg, rgba(0,0,0,0.112) 0%, rgba(0,0,0,0.035) 22%, rgba(0,0,0,0.0) 40%)}
+:root .dk .sb, :root .sb.dk{color:rgb(29,29,31)}
+:root .card-row div span{color:rgb(29,29,31)}
+:root .item{border-bottom-color:rgba(0,0,0,0.018)}
+:root .tabbar{border-top-color:rgba(0,0,0,0.018)}
+:root .badge{color:rgb(29,29,31)}
+:root .bub{color:rgb(29,29,31);background-color:rgb(229,229,234)}
+:root .bub small{color:rgb(110,110,115)}
+:root .notif{background-color:rgb(255,255,255)}
+:root .notif::before{background-color:rgba(255,255,255,0.45)}
+:root .notif .clock{color:rgb(29,29,31)}
+:root .notif .n .av{color:rgb(29,29,31)}
+:root .pts .wallet{color:rgb(29,29,31)}
+:root .pts .wallet .bar{background-color:rgba(0,0,0,0.21)}
+:root .win .side{border-right-color:rgba(0,0,0,0.018)}
+:root .win .side div.on{background-color:rgba(220,38,38,0.045)}
+:root .win th{border-bottom-color:rgba(0,0,0,0.018)}
+:root .win td{border-bottom-color:rgba(0,0,0,0.012)}
+:root .win td .tag{background-color:rgba(255,255,255,0.06)}
+:root .win td .tag.r{background-color:rgba(220,38,38,0.054)}
+:root .win td .tag.g{background-color:rgba(52,199,123,0.072)}
+:root .win td .tag.y{background-color:rgba(255,176,32,0.09)}
+:root .faz{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .faz h2{color:rgb(29,29,31)}
+:root .faz .sub{color:rgba(29,29,31,0.7)}
+:root .fz p{color:rgba(29,29,31,0.72)}
+:root .poster{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .poster .ban::before{background-image:radial-gradient(rgba(0,0,0,0.112) 1.2px, transparent 1.3px)}
+:root .poster .halo{background-image:radial-gradient(circle, rgba(255, 255, 255, 0.5), rgba(0,0,0,0.0) 68%)}
+:root .poster .shade{background-image:linear-gradient(0deg, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0.3) 40%, rgba(255,255,255,0.0) 62%)}
+:root .poster b{color:rgb(29,29,31)}
+:root .poster small{color:rgba(29,29,31,0.78)}
+:root .poster .price{color:rgb(29,29,31)}
+:root .poster .price i{color:rgba(29,29,31,0.7)}
+:root .tipo{background-color:rgb(245,245,247)}
+:root .tipo::after{background-image:linear-gradient(rgba(255,255,255,0.0) 45%, rgba(255,255,255,0.62) 100%)}
+:root .tipo b{color:rgb(29,29,31)}
+:root .tipo small{color:rgb(29,29,31)}
+:root .rail-bar{background-color:rgba(255,255,255,0.14)}
+:root .seg{background-color:rgba(255,255,255,0.06)}
+:root footer{color:rgba(29,29,31,0.82);background-color:rgb(255,255,255)}
+:root footer h4{color:rgb(29,29,31)}
+:root footer a.on{color:rgb(29,29,31)}
+:root footer .logo svg{color:rgb(29,29,31)}
+:root footer .bot{border-top-color:rgba(0,0,0,0.18)}
+:root .form input, :root .form select{border-top-color:rgba(0,0,0,0.042);border-bottom-color:rgba(0,0,0,0.042);border-left-color:rgba(0,0,0,0.042);border-right-color:rgba(0,0,0,0.042)}
+:root .ft-map a{color:rgb(29,29,31)}
+:root .h4{background-color:rgb(245,245,247)}
+:root .h4::before{background-image:linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.72) 38%, rgba(255,255,255,0.25) 68%, rgba(255,255,255,0.1) 100%)}
+:root .h4-tx{color:rgb(29,29,31)}
+:root .h4-tx h1{color:rgb(29,29,31)}
+:root .h4-tx p{color:rgba(29,29,31,0.86)}
+:root .h4-tx .note{color:rgba(29,29,31,0.66)}
+:root .h4-tx .alt{color:rgba(29,29,31,0.82)}
+:root .h4-tx .alt b{color:rgb(29,29,31)}
+:root .bn{color:rgb(29,29,31)}
+:root .bn::before{background-image:radial-gradient(rgba(0,0,0,0.112) 1.2px, transparent 1.3px)}
+:root .bn .halo{background-image:radial-gradient(circle, rgba(0,0,0,0.266), rgba(0,0,0,0.0) 66%)}
+:root .bn.photo::after{background-image:linear-gradient(100deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.55) 45%, rgba(255,255,255,0.05) 80%)}
+:root .bn .nm{color:rgba(29,29,31,0.9)}
+:root .bn h3{color:rgb(29,29,31)}
+:root .bn .go{color:rgb(29,29,31);background-color:rgba(0,0,0,0.126);box-shadow:rgba(0,0,0,0.28) 0px 0px 0px 1px inset}
+:root .bn.light::before{background-image:radial-gradient(rgba(255,255,255,0.08) 1.2px, transparent 1.3px)}
+:root .bn.light .go{box-shadow:rgba(0,0,0,0.024) 0px 0px 0px 1px inset}
+:root .demo2{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .demo2 .sec-h h2{color:rgb(29,29,31)}
+:root .demo2 .sec-h p{color:rgba(29,29,31,0.74)}
+:root .perfil{background-color:rgba(0,0,0,0.042);box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .perfil label{color:rgba(29,29,31,0.62)}
+:root .perfil input, :root .perfil select{color:rgb(29,29,31);background-color:rgba(0,0,0,0.07)}
+:root .perfil input:focus, :root .perfil select:focus{background-color:rgba(0,0,0,0.112)}
+:root .perfil .f-cor{color:rgba(29,29,31,0.62)}
+:root .sw7 button{box-shadow:rgba(0,0,0,0.18) 0px 0px 0px 2px inset}
+:root .dm-tabs2 button{color:rgba(29,29,31,0.78);background-color:rgba(0,0,0,0.056)}
+:root .dm-tabs2 button.done::after{color:rgb(29,29,31)}
+:root .dm-stage{background-color:rgba(0,0,0,0.021);background-image:radial-gradient(60% 55% at 50% 45%, rgba(0,0,0,0.07), rgba(0,0,0,0.0) 70%), initial}
+:root .dm-h{color:rgb(29,29,31)}
+:root .dm-p{color:rgba(29,29,31,0.74)}
+:root .dm-tasks li{color:rgba(29,29,31,0.72)}
+:root .dm-tasks li.ok{color:rgb(29,29,31)}
+:root .adj-row{color:rgba(29,29,31,0.82);background-color:rgba(0,0,0,0.049)}
+:root .adj-row input{color:rgb(29,29,31);background-color:rgba(0,0,0,0.084)}
+:root .adj-row .lnk{color:rgb(29,29,31)}
+:root .dm-feed{background-color:rgba(0,0,0,0.042)}
+:root .dm-feed .hd{color:rgba(29,29,31,0.6)}
+:root .dm-sum{color:rgba(29,29,31,0.6)}
+:root .dm-sum b{color:rgb(29,29,31)}
+:root .dm-sum span{color:rgba(29,29,31,0.5)}
+:root .dm-feed li{color:rgba(29,29,31,0.88)}
+:root .dm-feed li.mt{color:rgba(29,29,31,0.55)}
+:root .dm-l{color:rgb(29,29,31) !important}
+:root .msheet{background-color:rgba(255,255,255,0.5)}
+:root .ask-nums input{border-top-color:rgba(0,0,0,0.036);border-bottom-color:rgba(0,0,0,0.036);border-left-color:rgba(0,0,0,0.036);border-right-color:rgba(0,0,0,0.036)}
+:root .cloud button.on{color:rgb(29,29,31)}
+:root .tc-card{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .tc-card::after{background-image:linear-gradient(rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.0) 26%, rgba(255,255,255,0.0) 42%, rgba(255,255,255,0.82) 100%)}
+:root .tc-card .who{background-color:rgba(0,0,0,0.14);box-shadow:rgba(0,0,0,0.3) 0px 0px 0px 1px inset}
+:root .tc-card .in small{color:rgba(29,29,31,0.86)}
+:root .tc-dots button{background-color:rgba(255,255,255,0.18)}
+:root .claims li{color:rgb(29,29,31)}
+:root .claims li::after{background-image:radial-gradient(circle, rgba(0,0,0,0.154), rgba(0,0,0,0.0) 70%)}
+:root .claims .ci{background-color:rgba(0,0,0,0.126);box-shadow:rgba(0,0,0,0.25) 0px 0px 0px 1px inset}
+:root .claims p{color:rgba(29,29,31,0.85)}
+:root .plan .qty button{background-color:rgba(255,255,255,0.06)}
+:root .pm .sw{background-color:rgba(255,255,255,0.14)}
+:root .rcpt .rh{border-bottom-color:rgba(0,0,0,0.042)}
+:root .rcpt ul{border-bottom-color:rgba(0,0,0,0.042)}
+:root .rcpt li i{border-bottom-color:rgba(0,0,0,0.075)}
+:root .rcpt .stamp{background-color:rgba(52,199,123,0.063)}
+:root .pm .ict{color:rgb(29,29,31)}
+:root .h4 > video.bg{background-color:rgb(245,245,247)}
+:root .cb{color:rgb(29,29,31)}
+:root .cb-num{color:rgba(29,29,31,0.05)}
+:root .cb .nm{color:rgba(29,29,31,0.9)}
+:root .cb h3{color:rgb(29,29,31)}
+:root .cb p{color:rgba(29,29,31,0.78)}
+:root .cb-tree li{color:rgb(29,29,31);background-color:rgba(0,0,0,0.07);box-shadow:rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .mpanel{background-color:rgba(255,255,255,0.45)}
+:root .mp-h{color:rgb(29,29,31)}
+:root .mp-h .x{color:rgb(29,29,31);background-color:rgba(0,0,0,0.098)}
+:root .mp-h .nm{color:rgba(29,29,31,0.85)}
+:root .mp-h h3{color:rgb(29,29,31)}
+:root .mp-h p{color:rgba(29,29,31,0.78)}
+:root .mx-cats button{color:rgba(29,29,31,0.8);background-color:rgba(0,0,0,0.049);box-shadow:rgba(0,0,0,0.06) 0px 0px 0px 1px inset}
+:root .mx-cats button .n{color:rgba(29,29,31,0.45)}
+:root .mx-cats button.on{color:rgb(29,29,31)}
+:root .mx-cats button.on .n{color:rgba(29,29,31,0.75)}
+:root .mx-subs button{color:rgba(29,29,31,0.85);background-color:rgba(0,0,0,0.049)}
+:root .mx-subs button small{color:rgba(29,29,31,0.5)}
+:root .mx-subs button.done::after{color:rgb(29,29,31)}
+:root .mx-where .crumb{color:rgb(29,29,31)}
+:root .mx-where .crumb em{color:rgba(29,29,31,0.7)}
+:root .dm-path{color:rgba(29,29,31,0.55)}
+:root .dm-links .lnk{color:rgb(29,29,31)}
+:root .lsc{background-color:rgb(245,245,247)}
+:root .mx-cats button{background-color:rgba(0,0,0,0.042);box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .mx-cats button .t b{color:rgb(29,29,31)}
+:root .mx-cats button .t small{color:rgba(29,29,31,0.58)}
+:root .mx-cats button .ct{color:rgba(29,29,31,0.42)}
+:root .mx-cats button.on .t small, :root .mx-cats button.on .ct{color:rgba(29,29,31,0.82)}
+:root .mx-g .gl{color:rgba(29,29,31,0.55)}
+:root .prova-ph.vid{background-color:rgb(255,255,255)}
+:root .pf-d > summary{color:rgba(29,29,31,0.75);background-color:rgba(0,0,0,0.049);box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .pf-d > summary b{color:rgb(29,29,31)}
+:root .mx-cats button{color:rgba(29,29,31,0.75);background-color:rgba(0,0,0,0.042);box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .mx-t .crumb{color:rgba(29,29,31,0.65)}
+:root .mx-h{color:rgb(29,29,31)}
+:root .mx-scn{color:rgba(29,29,31,0.82)}
+:root .mx-ctx .mx-subs .gl{color:rgba(29,29,31,0.5)}
+:root .dm-side .dm-k{color:rgba(29,29,31,0.55)}
+:root .lsc::after{background-image:linear-gradient(118deg, rgba(0,0,0,0.112) 0%, rgba(0,0,0,0.035) 22%, rgba(0,0,0,0.0) 38%, rgba(0,0,0,0.0) 72%, rgba(0,0,0,0.042) 100%);box-shadow:rgba(0,0,0,0.114) 0px 0px 22px inset}
+:root .mx8 .mx-cats{background-color:rgba(0,0,0,0.056);box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .mx8 .mx-cats button{color:rgba(29,29,31,0.7)}
+:root .mx8 .mx-cats button.on{color:rgb(29,29,31)}
+:root .mx8 .mx-t .crumb{color:color-mix(in srgb,var(--c,#DC2626) 55%,rgb(29,29,31))}
+:root .mx8 .mx-scn{color:rgba(29,29,31,0.66)}
+:root .mx8 .mx-subs{background-color:rgba(0,0,0,0.049)}
+:root .mx8 .mx-subs button{color:rgba(29,29,31,0.7)}
+:root .mx-hint{color:rgb(29,29,31)}
+:root .mx-foot .mx-page{color:rgb(29,29,31)}
+:root .mx-eb{color:rgb(29,29,31)}
+:root .mx9 .mx-subs .mx-it{color:rgb(29,29,31);background-color:rgba(0,0,0,0.056)}
+:root .mx9 .mx-subs .pl{background-color:rgba(0,0,0,0.084)}
+:root .mx9 .mx-subs .mx-it.on{background-color:rgba(0,0,0,0.07)}
+:root .mx9 .mx-it .crumb{color:color-mix(in srgb,var(--c,#DC2626) 55%,rgb(29,29,31))}
+:root .mx9 .mx-it .mx-h{color:rgb(29,29,31)}
+:root .mx9 .mx-it .mx-scn{color:rgba(29,29,31,0.74)}
+:root .mx9 .mx-it .mx-hint{background-color:rgba(0,0,0,0.049)}
+:root .mx-acts .mx-page{color:rgb(29,29,31)}
+:root .cb .nm{color:rgb(29,29,31)}
+:root .cb-n{color:rgb(29,29,31)}
+:root .cb-h{color:rgba(29,29,31,0.78)}
+:root .cb-fn a{color:rgba(29,29,31,0.82)}
+:root .cb41 .cb-go{color:rgb(29,29,31) !important}
+:root .mx9 .mx-eb{color:rgba(29,29,31,0.75)}
+:root .mx-now .crumb{color:color-mix(in srgb,var(--c,#DC2626) 55%,rgb(29,29,31))}
+:root .mx-now .mx-h{color:rgb(29,29,31)}
+:root .mx-now .mx-scn{color:rgba(29,29,31,0.78)}
+:root .mx-now .mx-hint{background-color:rgba(0,0,0,0.056)}
+:root .mx9 .mx-subs .mx-it{background-color:rgba(0,0,0,0.049)}
+:root .cbl.panel .pn{background-color:rgb(255,255,255);box-shadow:rgba(0,0,0,0.14) 0px 0px 0px 1px inset, rgba(0,0,0,0.22) 0px 1px 0px inset}
+:root .tg{color:rgb(29,29,31);background-image:linear-gradient(140deg, rgba(0,0,0,0.14), rgba(0,0,0,0.042));box-shadow:rgba(0,0,0,0.45) 0px 1px 0px inset, rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .mx-tags .tg:first-child{box-shadow:rgba(0,0,0,0.4) 0px 1px 0px inset}
+:root .mx-now .crumb{color:rgb(29,29,31)}
+:root .mx-toast{color:rgb(29,29,31);background-image:linear-gradient(140deg, rgba(0,0,0,0.182), rgba(0,0,0,0.056));box-shadow:rgba(0,0,0,0.6) 0px 1px 0px inset, rgba(0,0,0,0.18) 0px 0px 0px 1px inset}
+:root .mx9 .mx-subs .mx-it{color:rgb(29,29,31);background-image:linear-gradient(140deg, rgba(0,0,0,0.126), rgba(0,0,0,0.035));box-shadow:rgba(0,0,0,0.42) 0px 1px 0px inset, rgba(0,0,0,0.16) 1px 0px 0px inset, rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .mx9 .mx-subs .mx-it.on{box-shadow:rgb(29,29,31) 0px 1px 0px inset, rgba(0,0,0,0.6) 0px 0px 0px 1px inset}
+:root .mx8 .mx-cats{background-image:linear-gradient(140deg, rgba(0,0,0,0.098), rgba(0,0,0,0.028));box-shadow:rgba(0,0,0,0.35) 0px 1px 0px inset, rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .focus-veil{background-color:rgba(255,255,255,0.5)}
+:root .mx9 .mx-eb{color:rgba(29,29,31,0.6)}
+:root .mx9 .mx-subs .vw-card{color:rgb(29,29,31);background-image:linear-gradient(150deg, rgba(0,0,0,0.112), rgba(0,0,0,0.035));box-shadow:rgba(0,0,0,0.45) 0px 1px 0px inset, rgba(0,0,0,0.16) 1px 0px 0px inset, rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .vw-card .mx-h{color:rgb(29,29,31)}
+:root .vw-card .mx-scn{color:rgba(29,29,31,0.8)}
+:root .vw-nav{color:rgb(29,29,31);background-color:rgba(0,0,0,0.084)}
+:root .mx9 .mx-subs .mx-it.on.vw-card{color:rgb(29,29,31);background-image:linear-gradient(150deg, rgba(0,0,0,0.112), rgba(0,0,0,0.035));box-shadow:rgba(0,0,0,0.45) 0px 1px 0px inset, rgba(0,0,0,0.16) 1px 0px 0px inset, rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .mx9 .vw-card .crumb{color:rgb(29,29,31)}
+:root .ap .qty button{background-color:rgba(255,255,255,0.07)}
+:root .tot .hdr{color:rgb(29,29,31)}
+:root .tot .hdr .lg{background-color:rgba(0,0,0,0.14)}
+:root .tot .start{color:rgb(29,29,31)}
+:root .tot .langs button{color:rgb(29,29,31);background-color:rgba(0,0,0,0.126)}
+:root .tot .cats button.on{color:rgb(29,29,31)}
+:root .tot .card .q{color:rgb(29,29,31)}
+:root .tot .foot{border-top-color:rgb(29,29,31)}
+:root .tot .bp{color:rgb(29,29,31)}
+:root .tot .li{border-bottom-color:rgb(29,29,31)}
+:root .tot .ask input{border-top-color:rgb(29,29,31);border-bottom-color:rgb(29,29,31);border-left-color:rgb(29,29,31);border-right-color:rgb(29,29,31)}
+:root .tot .done .ok{color:rgb(29,29,31)}
+:root .cdp .cover::after{background-image:linear-gradient(rgba(255,255,255,0.15), rgba(255,255,255,0.65))}
+:root .cdp .cover .in{color:rgb(29,29,31)}
+:root .cdp .cover .lg{color:rgb(29,29,31)}
+:root .cdp .modo button.on{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .cdp .it{border-bottom-color:rgb(29,29,31)}
+:root .cdp .it .add.q{color:rgb(29,29,31)}
+:root .cdp .dim{background-color:rgba(255,255,255,0.35)}
+:root .tab .side{border-right-color:rgb(29,29,31)}
+:root .tab .side .lg span{color:rgb(29,29,31)}
+:root .tab .side .call.on{color:rgb(29,29,31)}
+:root .tab .card .q{color:rgb(29,29,31)}
+:root .tab .com{border-left-color:rgb(29,29,31)}
+:root .tab .com .ft{border-top-color:rgb(29,29,31)}
+:root .tab .bp{color:rgb(29,29,31)}
+:root .wap{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .wap .hd{background-color:rgb(229,229,234)}
+:root .wap .hd .av{color:rgb(29,29,31)}
+:root .wap .hd small{color:rgb(110,110,115)}
+:root .wap .body{background-color:rgb(245,245,247)}
+:root .wap .m{background-color:rgb(229,229,234)}
+:root .wap .m small{color:rgb(110,110,115)}
+:root .wap .m.ty{color:rgb(110,110,115)}
+:root .wap .m.sys{color:rgb(110,110,115);background-color:rgb(245,245,247)}
+:root .wap .ord{color:rgb(110,110,115);background-color:rgb(245,245,247)}
+:root .wap .qk{background-color:rgb(245,245,247)}
+:root .wap .qk button{background-color:rgb(229,229,234)}
+:root .wap form{background-color:rgb(229,229,234)}
+:root .wap form input{color:rgb(29,29,31);background-color:rgb(229,229,234)}
+:root .wap form input::placeholder{color:rgb(110,110,115)}
+:root .wap form button{color:rgb(29,29,31)}
+:root .crm .side{border-right-color:rgb(29,29,31)}
+:root .crm .side span.on{background-color:rgba(220,38,38,0.045)}
+:root .crm .segs button{box-shadow:rgba(0,0,0,0.024) 0px 0px 0px 1px inset}
+:root .crm .segs button.on{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .crm th{border-bottom-color:rgb(29,29,31)}
+:root .crm td{border-bottom-color:rgb(29,29,31)}
+:root .crm .tag{background-color:rgba(255,255,255,0.06)}
+:root .crm .tag.g{background-color:rgba(52,199,123,0.072)}
+:root .crm .tag.y{background-color:rgba(255,176,32,0.09)}
+:root .crm .tag.r{background-color:rgba(220,38,38,0.054)}
+:root .crm .tag.f{background-color:rgba(30,107,255,0.054)}
+:root .crm .inc button.on{background-color:rgba(220,38,38,0.045)}
+:root .crm .pn input, :root .crm .pn select{border-top-color:rgb(29,29,31);border-bottom-color:rgb(29,29,31);border-left-color:rgb(29,29,31);border-right-color:rgb(29,29,31)}
+:root .crm .est{border-top-color:rgb(29,29,31)}
+:root .crm .go{color:rgb(29,29,31)}
+:root .kds2{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .kds2 .top .n{color:rgb(110,110,115)}
+:root .kds2 .top .n b{color:rgb(29,29,31)}
+:root .kds2 .fl button{color:rgb(110,110,115);background-color:rgb(245,245,247)}
+:root .kds2 .kc{background-color:rgb(245,245,247)}
+:root .kds2 .kc .h small{color:rgb(110,110,115)}
+:root .kds2 .kc .src{color:rgb(110,110,115)}
+:root .kds2 .kc ul{color:rgb(29,29,31)}
+:root .kds2 .kc ul i{color:rgb(110,110,115)}
+:root .kds2 .empty{color:rgb(110,110,115)}
+:root .ges .hd{color:rgb(29,29,31)}
+:root .s5.t-dark{--sub:rgb(110,110,115);--card:rgb(245,245,247);--ring:rgb(229,229,234);color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .iph{background-color:rgb(255,255,255);box-shadow:rgb(229,229,234) 0px 0px 0px 1.5px}
+:root .iph video, :root .iph img{background-color:rgb(245,245,247)}
+:root .iph::after{background-color:rgb(255,255,255)}
+:root .op-num .s5-nums{color:rgb(29,29,31)}
+:root .s5-src{color:var(--sub,rgba(29,29,31,0.55))}
+:root .op-num .s5-src{color:rgba(29,29,31,0.55)}
+:root .t-dark .chip[aria-pressed="true"]{border-top-color:rgb(29,29,31);border-bottom-color:rgb(29,29,31);border-left-color:rgb(29,29,31);border-right-color:rgb(29,29,31)}
+:root .t-light .chip[aria-pressed="true"]{color:rgb(29,29,31);background-color:rgb(245,245,247);border-top-color:rgb(229,229,234);border-bottom-color:rgb(229,229,234);border-left-color:rgb(229,229,234);border-right-color:rgb(229,229,234)}
+:root .bnr .bnr-f{color:rgb(29,29,31);background-image:linear-gradient(transparent, rgba(255,255,255,0.78))}
+:root .bnr .bnr-f small{color:color-mix(in srgb,var(--c) 60%,rgb(29,29,31))}
+:root .lupa::backdrop{background-color:rgba(255,255,255,0.86)}
+:root .lupa button{color:rgb(29,29,31);background-color:rgba(0,0,0,0.112)}
+:root .ring .bg{stroke:rgb(29,29,31)}
+:root .ck input{border-top-color:rgb(29,29,31);border-bottom-color:rgb(29,29,31);border-left-color:rgb(29,29,31);border-right-color:rgb(29,29,31)}
+:root .ck input:checked::after{border-top-color:rgb(29,29,31);border-bottom-color:rgb(29,29,31);border-left-color:rgb(29,29,31);border-right-color:rgb(29,29,31)}
+:root .sn-in{box-shadow:rgba(0,0,0,0.7) 0px 1px 0px inset, rgba(0,0,0,0.024) 0px 0px 0px 1px inset}
+:root .sn-l a.on{background-color:rgba(255,255,255,0.07)}
+:root .sn-go{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .t-dark .rec-c small{color:rgb(110,110,115)}
+:root .devfull .df-bg{background-color:rgba(255,255,255,0.8)}
+:root .devfull .df-x{color:rgb(29,29,31);background-color:rgba(0,0,0,0.084);box-shadow:rgba(0,0,0,0.16) 0px 0px 0px 1px inset}
+:root .mx9 .mx-now .crumb{color:color-mix(in srgb,var(--c,#DC2626) 50%,rgb(29,29,31))}
+:root .mx9 .mx-now .mx-h{color:rgb(29,29,31)}
+:root .mx9 .mx-now .mx-scn{color:rgba(29,29,31,0.7)}
+:root .mx9 .mx-now .mx-saiba{color:color-mix(in srgb,var(--c,#DC2626) 45%,rgb(29,29,31))}
+:root .mx9 .mx-subs .mx-it:not(.on){color:rgba(29,29,31,0.82);background-image:linear-gradient(140deg, rgba(0,0,0,0.07), rgba(0,0,0,0.028));box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .mx9 .mx-subs .mx-it.on{box-shadow:rgb(29,29,31) 0px 1px 0px inset, rgba(0,0,0,0.6) 0px 0px 0px 1px inset}
+:root .chap{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .ch-chan span{box-shadow:rgba(0,0,0,0.018) 0px 0px 0px 1px inset}
+:root .ch-bars li.off i{background-color:rgba(0,0,0,0.14)}
+:root .t-dark .ch-tag{color:color-mix(in srgb,var(--c) 45%,rgb(29,29,31))}
+:root .ch-tag.on{color:rgb(29,29,31) !important}
+:root .opt2{color:rgb(29,29,31)}
+:root .opt2 .sec-h h2, :root .opt2 .sec-h .lit{color:rgb(29,29,31) !important;-webkit-text-fill-color:rgb(29,29,31) !important}
+:root .opt2 .sec-h p{color:rgba(29,29,31,0.86)}
+:root .opt2 .plan{background-color:rgba(0,0,0,0.098);box-shadow:rgba(0,0,0,0.35) 0px 1px 0px inset, rgba(0,0,0,0.18) 0px 0px 0px 1px inset}
+:root .a2-steps li.on{box-shadow:rgba(0,0,0,0.015) 0px 0px 0px 1px inset}
+:root .vq{box-shadow:rgba(0,0,0,0.018) 0px 0px 0px 1px inset}
+:root .vq-top{border-bottom-color:rgba(0,0,0,0.018)}
+:root .vq-me input{box-shadow:rgba(0,0,0,0.024) 0px 0px 0px 1px inset}
+:root .vq-n{border-top-color:rgba(0,0,0,0.018)}
+:root .iph video.vid, :root .iph img.fr{background-color:rgb(245,245,247)}
+:root .case{background-image:linear-gradient(150deg, rgba(0,0,0,0.091), rgba(0,0,0,0.025));box-shadow:rgba(0,0,0,0.32) 0px 1px 0px inset, rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .t-light .case{box-shadow:rgb(29,29,31) 0px 1px 0px inset, rgba(0,0,0,0.018) 0px 0px 0px 1px inset}
+:root .case::before{background-image:radial-gradient(closest-side, rgba(220,38,38,0.158), transparent)}
+:root .news2{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .news2 .sec-h h2, :root .news2 .sec-h .lit{color:rgb(29,29,31) !important;-webkit-text-fill-color:rgb(29,29,31) !important}
+:root .news2 .sec-h p{color:rgba(29,29,31,0.66)}
+:root .n2{color:rgb(29,29,31);box-shadow:rgba(0,0,0,0.14) 0px 1px 0px inset, rgba(0,0,0,0.07) 0px 0px 0px 1px inset}
+:root .n2-new{color:rgb(29,29,31);box-shadow:rgba(0,0,0,0.35) 0px 1px 0px inset}
+:root .n2-t p{color:rgba(29,29,31,0.74)}
+:root .n2-t .lnk{color:color-mix(in srgb,var(--c) 40%,rgb(29,29,31))}
+:root .n2-art ul{background-color:rgba(0,0,0,0.056);box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .n2-art li i{box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--c) 40%,rgb(229,229,234))}
+:root .f2-av img{box-shadow:rgba(0,0,0,0.015) 0px 0px 0px 1px inset}
+:root .f2-chat{box-shadow:rgba(0,0,0,0.015) 0px 0px 0px 1px inset}
+:root .f2-log .q{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .f2-chat input{border-top-color:rgba(0,0,0,0.036);border-bottom-color:rgba(0,0,0,0.036);border-left-color:rgba(0,0,0,0.036);border-right-color:rgba(0,0,0,0.036)}
+:root .f2-chat button[type="submit"]{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .cfa-r{box-shadow:rgba(0,0,0,0.35) 0px 0px 0px 1.5px inset}
+:root .cfa-n{color:rgb(29,29,31)}
+:root .cpw .cr{color:rgb(29,29,31);box-shadow:rgba(0,0,0,0.35) 0px 1px 0px inset}
+:root .cpw .cr small{color:rgba(29,29,31,0.85)}
+:root .cpw .cr h3{color:rgb(29,29,31)}
+:root .cpw .cr p{color:rgba(29,29,31,0.86)}
+:root .mx10 .dm-side{background-image:linear-gradient(150deg, rgba(0,0,0,0.07), rgba(0,0,0,0.025));box-shadow:rgba(0,0,0,0.14) 0px 1px 0px inset, rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .mx10 .dm-side .crumb{color:color-mix(in srgb,var(--c,#DC2626) 50%,rgb(29,29,31))}
+:root .mx10 .dm-side .mx-h{color:rgb(29,29,31)}
+:root .mx10 .dm-side .mx-scn{color:rgba(29,29,31,0.72)}
+:root .mx10 .dm-k{color:rgba(29,29,31,0.58)}
+:root .mx10 .dm-tasks li{color:rgba(29,29,31,0.66)}
+:root .mx10 .dm-tasks li.ok{color:rgba(29,29,31,0.9)}
+:root .mx10 .dm-feed{background-color:rgba(255,255,255,0.28)}
+:root .mx10 .dm-feed .hd > span:first-child{color:rgba(29,29,31,0.8)}
+:root .turno-cap{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .tcap::after{background-image:linear-gradient(rgba(255,255,255,0.0) 32%, rgba(255,255,255,0.8) 100%), linear-gradient(90deg, rgba(255,255,255,0.5), rgba(255,255,255,0.0) 62%)}
+:root .tcap-eb{color:rgba(29,29,31,0.8)}
+:root .tcap-h{color:rgb(29,29,31)}
+:root .tc-j{color:rgb(29,29,31);background-color:rgba(0,0,0,0.098);box-shadow:rgba(0,0,0,0.25) 0px 1px 0px inset, rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .tcap .tcap-w{box-shadow:rgb(29,29,31) 0px 1px 0px inset, rgba(0,0,0,0.5) 0px 0px 0px 1px inset}
+:root .case-hd{color:rgba(29,29,31,0.9)}
+:root .case-hd .go{background-color:rgba(0,0,0,0.084)}
+:root .case3 .case-t b.ct{color:rgb(29,29,31)}
+:root .case3 .case-t p{color:rgba(29,29,31,0.72)}
+:root .case3 .case-w{box-shadow:rgb(29,29,31) 0px 1px 0px inset, rgba(0,0,0,0.5) 0px 0px 0px 1px inset}
+:root .mx11 .mx-cats{background-image:linear-gradient(150deg, rgba(0,0,0,0.084), rgba(0,0,0,0.028));box-shadow:rgba(0,0,0,0.18) 0px 1px 0px inset, rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .mx11 .mx-panel{background-image:linear-gradient(160deg, rgba(0,0,0,0.077), rgba(0,0,0,0.021));box-shadow:rgba(0,0,0,0.16) 0px 1px 0px inset, rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .mx11 .mx-subs::before, :root .mx11 .mx-subs::after{background-color:rgba(0,0,0,0.084)}
+:root .mx11 .mx-subs .mx-it:not(.on){color:rgba(29,29,31,0.7)}
+:root .mx11 .mx-subs .mx-it.on{box-shadow:rgb(29,29,31) 0px 1px 0px inset, rgba(0,0,0,0.7) 0px 0px 0px 1px inset}
+:root .mx11 .mx-subs .mx-it.seen:not(.on)::after, :root .mx11 .mx-subs .mx-it.done:not(.on)::after{color:rgb(29,29,31);background-color:rgba(0,0,0,0.112)}
+:root .mx11 .mx-end{border-top-color:rgba(0,0,0,0.08)}
+:root .mx11 .mx-next{color:rgb(29,29,31);background-color:rgba(0,0,0,0.07);box-shadow:rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .mx11 .mx-skip{color:rgba(29,29,31,0.6)}
+:root .mx11 .dm-stage{box-shadow:rgba(0,0,0,0.1) 0px 1px 0px inset, rgba(0,0,0,0.06) 0px 0px 0px 1px inset}
+:root .mx11 .dm-side{background-image:linear-gradient(160deg, rgba(0,0,0,0.091), rgba(0,0,0,0.025))}
+:root .vq-pal{box-shadow:rgba(0,0,0,0.018) 0px 0px 0px 1px inset}
+:root .vq-bub{box-shadow:rgba(0,0,0,0.024) 0px 0px 0px 1px inset}
+:root .vq-me-av{box-shadow:rgba(0,0,0,0.015) 0px 0px 0px 1px inset}
+:root .vq-pal .vq-me input{box-shadow:rgba(0,0,0,0.03) 0px 0px 0px 1px inset}
+:root .vq-win{box-shadow:rgba(0,0,0,0.018) 0px 0px 0px 1px inset}
+:root .vq-cmp{box-shadow:rgba(0,0,0,0.024) 0px 0px 0px 1px inset}
+:root .vq-cmp:focus-within{box-shadow:rgb(229,229,234) 0px 0px 0px 2px inset}
+:root .vq-cmp .send{color:rgb(29,29,31)}
+:root .vq-win .vq-n{border-top-color:rgba(0,0,0,0.018)}
+:root .op-vw.scrolly .vw-prog{background-color:rgba(0,0,0,0.084)}
+:root .mx11 .mx-cats, :root .mx11 .mx-panel, :root .mx11 .dm-side{background-image:linear-gradient(165deg, rgba(0,0,0,0.112), rgba(0,0,0,0.035) 46%, rgba(0,0,0,0.056)) !important;box-shadow:rgba(0,0,0,0.42) 0px 1px 0px inset, rgba(0,0,0,0.08) 0px -1px 0px inset, rgba(0,0,0,0.12) 1px 0px 0px inset, rgba(0,0,0,0.06) -1px 0px 0px inset, rgba(0,0,0,0.1) 0px 0px 0px 1px inset !important}
+:root .mx11 .mx-panel::after, :root .mx11 .dm-side::after{background-image:radial-gradient(120% 60% at 0% 0%, rgba(0,0,0,0.112), transparent 52%), radial-gradient(80% 40% at 100% 100%, rgba(0,0,0,0.042), transparent 60%)}
+:root .mx11 .mx-subs .mx-it.on{box-shadow:rgb(29,29,31) 0px 1px 0px inset, rgba(0,0,0,0.018) 0px -1px 0px inset, rgba(0,0,0,0.8) 0px 0px 0px 1px inset !important}
+:root .mx11 .mx-cats button.on{box-shadow:rgba(0,0,0,0.45) 0px 1px 0px inset, rgba(0,0,0,0.18) 0px 0px 0px 1px inset !important}
+:root .mx11 .dm-tasks li.now{color:rgb(29,29,31) !important}
+:root .mx11 .dm-live{background-image:linear-gradient(170deg, rgba(255,255,255,0.34), rgba(255,255,255,0.18)) !important;box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset, rgba(0,0,0,0.1) 0px 1px 0px inset}
+:root .mx11 .dm-live .lvb{background-color:rgba(52,199,123,0.063)}
+:root .mx11 .dm-big b{color:rgb(29,29,31)}
+:root .mx11 .dm-big small{color:rgba(29,29,31,0.55)}
+:root .mx11 .dm-kp span{background-color:rgba(0,0,0,0.042);box-shadow:rgba(0,0,0,0.05) 0px 0px 0px 1px inset}
+:root .mx11 .dm-kp b{color:rgb(29,29,31)}
+:root .mx11 .dm-kp small{color:rgba(29,29,31,0.55)}
+:root .mx11 .dm-live li{color:rgba(29,29,31,0.88)}
+:root .mx11 .dm-live li + li{border-top-color:rgba(0,0,0,0.06)}
+:root .mx11 .dm-live li time{color:rgba(29,29,31,0.45)}
+:root .mx11 .dm-live li.mt{color:rgba(29,29,31,0.6)}
+:root .hero6 .h4{background-image:radial-gradient(90% 120% at 78% 50%, rgba(220,38,38,0.171) 0%, rgba(127,29,29,0.081) 32%, rgb(255,255,255) 66%)}
+:root .hero6 .h4::before{background-image:radial-gradient(rgba(0,0,0,0.049) 1px, transparent 1px)}
+:root .h6-voa .vq{background-image:linear-gradient(rgb(229,229,234), rgb(255,255,255));box-shadow:rgba(0,0,0,0.21) 0px 18px 36px -16px, rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .h5-eb{color:rgba(29,29,31,0.66)}
+:root .h5-dor.riscado .h5-t{color:rgba(29,29,31,0.4)}
+:root .h5-sol{color:rgb(29,29,31)}
+:root .h6-card{color:rgb(29,29,31)}
+:root .h6-card span{color:rgba(29,29,31,0.72)}
+:root .h6-dots button{background-color:rgba(0,0,0,0.175)}
+:root .h5-prova{color:rgba(29,29,31,0.58)}
+:root .h5-prova b{color:rgb(29,29,31)}
+:root .hero6 .h6-card b{color:rgba(29,29,31,0.85)}
+:root .hero6 .h4{background-color:rgb(255,255,255)}
+:root .hero6 .h4::before{background-image:radial-gradient(42% 60% at 78% 50%, rgba(220,38,38,0.144) 0%, rgba(220, 38, 38, 0) 70%), linear-gradient(90deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.8) 40%, rgba(255,255,255,0.45) 70%, rgba(255,255,255,0.55) 100%)}
+:root .hero6 .h4::before{background-image:radial-gradient(30% 45% at 80% 50%, rgba(220,38,38,0.113) 0%, rgba(220, 38, 38, 0) 70%), linear-gradient(90deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.55) 38%, rgba(255,255,255,0.15) 65%, rgba(255,255,255,0.3) 100%)}
+:root .h16-eb{color:rgba(29,29,31,0.82);background-color:rgba(0,0,0,0.056);box-shadow:rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .h16-eb b{color:rgb(29,29,31)}
+:root .h16-eb i{background-color:rgba(0,0,0,0.28)}
+:root .h16-sub{color:rgba(29,29,31,0.82)}
+:root .h16-alt{color:rgba(29,29,31,0.62)}
+:root .h16-alt a{color:rgb(29,29,31)}
+:root .hero6 .h6-sol{background-color:rgba(245,245,247,0.55);box-shadow:rgba(0,0,0,0.12) 0px 0px 0px 1px inset, rgba(0,0,0,0.24) 0px 30px 60px -30px}
+:root .hero6 .h6-card b{color:rgb(29,29,31)}
+:root .hero6 .h6-card span{color:rgba(29,29,31,0.75)}
+:root .lg-strip{background-color:rgb(255,255,255)}
+:root .lg-strip .lg-count{color:rgba(29,29,31,0.55) !important}
+:root .lg-strip .lg-count b{color:rgb(29,29,31)}
+:root .lg-strip .lgc img{box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px, rgba(0,0,0,0.27) 0px 14px 30px -14px}
+:root #tipos .tipos-list .ch-tag{box-shadow:rgba(0,0,0,0.024) 0px 0px 0px 1px inset}
+:root .cbs-tabs button{box-shadow:rgba(0,0,0,0.027) 0px 0px 0px 1px inset}
+:root .cbs-tabs button:hover{box-shadow:rgba(0,0,0,0.066) 0px 0px 0px 1px inset}
+:root .cbs-tabs button.on{color:rgb(29,29,31) !important;background-color:rgb(245,245,247) !important;box-shadow:rgba(0,0,0,0.18) 0px 10px 24px -12px}
+:root .cbs-arr{box-shadow:rgba(0,0,0,0.135) 0px 14px 34px -12px, rgba(0,0,0,0.018) 0px 0px 0px 1px inset}
+:root .pp-wrap{background-color:rgb(255,255,255)}
+:root .pp{color:rgb(29,29,31);background-color:rgb(255,255,255);border-top-color:rgba(0,0,0,0.07)}
+:root .pp:nth-of-type(2n){background-color:rgb(245,245,247)}
+:root .pp::before{background-image:linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px)}
+:root .pp-glow{background-image:radial-gradient(circle, rgba(220,38,38,0.248) 0%, rgba(220,38,38,0.081) 38%, rgba(220, 38, 38, 0) 68%)}
+:root .pp h2{color:rgb(29,29,31)}
+:root .pp-sub{color:rgba(29,29,31,0.72)}
+:root .pp-res li{background-color:rgba(0,0,0,0.028);box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .pp-res span{color:rgba(29,29,31,0.66)}
+:root .pp-go{color:rgb(29,29,31)}
+:root .pp-src{color:rgba(29,29,31,0.45)}
+:root .pp-ph{background-color:rgb(255,255,255);box-shadow:rgba(0,0,0,0.27) 0px 40px 80px -30px, rgba(0,0,0,0.16) 0px 0px 0px 1.5px inset}
+:root .pp-br{background-color:rgb(245,245,247);box-shadow:rgba(0,0,0,0.27) 0px 40px 80px -30px, rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .pp-chip{box-shadow:rgba(0,0,0,0.24) 0px 24px 50px -20px}
+:root .pp-shot{box-shadow:rgba(0,0,0,0.255) 0px 24px 50px -20px}
+:root .pp-shot.dk{background-color:rgb(245,245,247)}
+:root .pp-shot.dk figcaption{color:rgba(29,29,31,0.55)}
+:root .pp-rail a{color:rgb(29,29,31)}
+:root .vf3{color:rgb(29,29,31)}
+:root .vf3-dots{background-image:radial-gradient(rgba(0,0,0,0.098) 1.2px, transparent 1.6px)}
+:root .vf3-logo{box-shadow:rgba(0,0,0,0.25) 0px 0px 0px 4px, rgba(0,0,0,0.18) 0px 24px 50px -18px}
+:root .vf3 h2{color:rgb(29,29,31)}
+:root .vf3-st span{color:rgba(29,29,31,0.8)}
+:root .vf3-phone{background-color:rgb(255,255,255);box-shadow:rgba(0,0,0,0.21) 0px 50px 90px -30px, rgba(0,0,0,0.2) 0px 0px 0px 1.5px inset}
+:root .vf3-case{box-shadow:rgba(0,0,0,0.18) 0px 50px 100px -40px}
+:root .vf3-shot{box-shadow:rgba(0,0,0,0.15) 0px 24px 50px -24px, rgba(0,0,0,0.018) 0px 0px 0px 1px}
+:root .vf3-roi{color:rgb(29,29,31)}
+:root .vf3-card{background-color:rgba(255,255,255,0.22);box-shadow:rgba(0,0,0,0.16) 0px 0px 0px 1px inset}
+:root .vf3-q{color:rgba(29,29,31,0.75)}
+:root .vf3-bar span{color:rgba(29,29,31,0.75)}
+:root .vf3-bar i{background-color:rgba(0,0,0,0.28)}
+:root .vf3-x{color:rgba(29,29,31,0.85)}
+:root .vf3-x b{color:rgb(29,29,31)}
+:root .vf3-coin .c1{background-color:rgba(0,0,0,0.112);box-shadow:rgba(0,0,0,0.4) 0px 0px 0px 2px inset}
+:root .vf3-src{color:rgba(29,29,31,0.6)}
+:root .vf3-map{background-image:radial-gradient(60% 70% at 50% 52%, rgb(245,245,247) 0%, rgb(245,245,247) 60%, rgb(255,255,255) 100%);box-shadow:rgba(0,0,0,0.21) 0px 50px 100px -40px, rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .vm-svg .rua{stroke:rgba(29,29,31,0.06)}
+:root .vm-svg .rua2{stroke:rgba(29,29,31,0.05)}
+:root .vm-pl, :root .vm-rest{color:rgb(29,29,31)}
+:root .vm-pl b, :root .vm-rest b{background-color:rgba(255,255,255,0.55);box-shadow:rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .vm-pi{background-image:linear-gradient(rgb(229,229,234), rgb(255,255,255));box-shadow:rgba(0,0,0,0.27) 0px 14px 30px -12px, rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .vm-dot{box-shadow:rgba(0,0,0,0.45) 0px 0px 10px 2px}
+:root .vm-not{box-shadow:rgba(0,0,0,0.225) 0px 24px 50px -16px}
+:root .vm-k{color:rgb(29,29,31);background-color:rgba(255,255,255,0.78);box-shadow:rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .vm-k span{color:rgba(29,29,31,0.7)}
+:root .vm-roi{color:rgb(29,29,31)}
+:root .vm-steps{background-color:rgba(0,0,0,0.042);box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .vm-steps li{color:rgba(29,29,31,0.45)}
+:root .vm-steps li span{background-color:rgba(0,0,0,0.084)}
+:root .vm-steps li.ok{color:rgba(29,29,31,0.75)}
+:root .vm-steps li.on{color:rgb(29,29,31)}
+:root .vf4-ph{background-color:rgba(255,255,255,0.25);box-shadow:rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .vf4-ph figcaption{color:rgb(29,29,31)}
+:root .vf4-c{box-shadow:rgba(0,0,0,0.18) 0px 40px 80px -40px}
+:root .turno-cap.t36{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .t36-glow{background-image:radial-gradient(circle, rgba(220,38,38,0.189) 0%, rgba(220,38,38,0.054) 40%, rgba(220, 38, 38, 0) 68%)}
+:root .t36::before{background-image:linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px)}
+:root .t36-eb{background-color:rgba(0,0,0,0.056);box-shadow:rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .t36 h2{color:rgb(29,29,31)}
+:root .t36 .tc-j{color:rgb(29,29,31);background-color:rgba(0,0,0,0.028);box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .t36 .tc-j:hover{background-color:rgba(0,0,0,0.056)}
+:root .t36 .tc-j.on{box-shadow:rgba(0,0,0,0.24) 0px 20px 40px -18px}
+:root .t36-l small{color:rgba(29,29,31,0.62)}
+:root .t36-br{background-color:rgb(245,245,247);box-shadow:rgba(0,0,0,0.27) 0px 50px 90px -30px, rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .t36-to{background-color:rgb(255,255,255);box-shadow:rgba(0,0,0,0.27) 0px 50px 90px -30px, rgba(0,0,0,0.16) 0px 0px 0px 1.5px inset}
+:root .t36-ph{background-color:rgb(255,255,255);box-shadow:rgba(0,0,0,0.27) 0px 50px 90px -30px, rgba(0,0,0,0.16) 0px 0px 0px 1.5px inset}
+:root .t36-av{box-shadow:rgba(0,0,0,0.24) 0px 24px 50px -18px}
+:root .t36-at{color:rgb(29,29,31)}
+:root .t38-tag{color:rgb(29,29,31);background-color:rgba(245,245,247,0.82);box-shadow:rgba(0,0,0,0.16) 0px 0px 0px 1px inset, rgba(0,0,0,0.24) 0px 24px 40px -18px}
+:root .t38-tag small{color:rgba(29,29,31,0.7)}
+:root section.opt2.v39{color:rgb(29,29,31);background-color:rgb(255,255,255) !important}
+:root .v39::before{background-image:linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px)}
+:root .v39-glow{background-image:radial-gradient(closest-side, rgba(220,38,38,0.171), rgba(220, 38, 38, 0))}
+:root .v39 .sec-h h2{color:rgb(29,29,31) !important}
+:root .v39 .sec-h p{color:rgba(29,29,31,0.7) !important}
+:root .v39 .plan{background-color:rgba(0,0,0,0.028) !important;box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .v39 .pl-box{color:rgb(29,29,31);background-color:rgba(0,0,0,0.035) !important;box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .v39 .pl-fat{color:rgb(29,29,31)}
+:root .v39 .pl-ticks{color:rgba(29,29,31,0.5)}
+:root .v39 .plan .qty button{color:rgb(29,29,31);background-color:rgba(0,0,0,0.07) !important}
+:root .v39 .plan .qty button:hover{background-color:rgba(0,0,0,0.14) !important}
+:root .v39 .plan .qty b{color:rgb(29,29,31)}
+:root .v39 .pm{color:rgb(29,29,31);background-color:rgba(0,0,0,0.035) !important;box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset !important}
+:root .v39 .pm:hover{background-color:rgba(0,0,0,0.056) !important}
+:root .v39 .pm.on{background-image:linear-gradient(135deg, rgba(220,38,38,0.099), rgba(220,38,38,0.027)) !important}
+:root .v39 .pm .t small{color:rgba(29,29,31,0.62) !important}
+:root .v39 .pm .sw{background-color:rgba(0,0,0,0.112) !important}
+:root .v39-bench{background-color:rgba(0,0,0,0.028);background-image:radial-gradient(120% 90% at 50% 110%, rgba(220,38,38,0.158), rgba(220, 38, 38, 0) 60%), initial;box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .v39-bh{color:rgba(29,29,31,0.75)}
+:root .v39-stage::after{background-image:linear-gradient(90deg, transparent, rgba(0,0,0,0.175), transparent)}
+:root .v39-n{color:rgb(29,29,31);box-shadow:rgba(0,0,0,0.24) 0px 8px 16px -6px, rgb(229,229,234) 0px 0px 0px 3px}
+:root .v39-empty{color:rgba(29,29,31,0.55)}
+:root .v39 .rcpt{box-shadow:rgba(0,0,0,0.27) 0px 40px 80px -30px !important}
+:root .v39 .pl-bar{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root section.tipos3.v40{color:rgb(29,29,31);background-color:rgb(255,255,255) !important}
+:root .v40::before{background-image:linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px)}
+:root .v40-glow{background-image:radial-gradient(closest-side, rgba(220,38,38,0.189), rgba(220, 38, 38, 0))}
+:root .v40 .sec-h h2{color:rgb(29,29,31) !important}
+:root .v40 .sec-h p{color:rgba(29,29,31,0.68) !important}
+:root .v40 .tc-card{box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .v40 .tc-card .who{background-color:rgba(255,255,255,0.55) !important;box-shadow:rgba(0,0,0,0.18) 0px 0px 0px 1px inset}
+:root .v40 .tc-card .mods span{color:rgb(29,29,31) !important;background-color:rgba(255,255,255,0.72) !important;box-shadow:rgba(0,0,0,0.18) 0px 0px 0px 1px inset}
+:root .v40 .tc-dots button{background-color:rgba(0,0,0,0.154) !important}
+:root .v40 .tc-b{color:rgb(29,29,31);background-color:rgba(0,0,0,0.07) !important;box-shadow:rgba(0,0,0,0.16) 0px 0px 0px 1px inset}
+:root .v40 .ch-tag{color:rgb(29,29,31) !important;background-color:rgba(0,0,0,0.042) !important;box-shadow:rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .v40 .ch-tag:hover{background-color:rgba(220,38,38,0.099) !important}
+:root .v41-glow{background-image:radial-gradient(closest-side, rgba(220,38,38,0.135), rgba(220, 38, 38, 0))}
+:root .v41 .n2{background-image:linear-gradient(rgb(245,245,247), rgb(245,245,247)) !important;box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset !important}
+:root .v41 .n2::before{background-image:radial-gradient(closest-side, rgba(220,38,38,0.18), rgba(220, 38, 38, 0))}
+:root .v41 .n2-new{color:rgb(29,29,31) !important}
+:root .n4-s{background-color:rgb(245,245,247)}
+:root .n4-chip{color:rgb(29,29,31);background-color:rgba(255,255,255,0.82);box-shadow:rgba(0,0,0,0.18) 0px 0px 0px 1px inset, rgba(0,0,0,0.24) 0px 16px 30px -12px}
+:root .nt-doc{box-shadow:rgba(0,0,0,0.27) 0px 30px 40px -18px}
+:root .nt-cam{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .nt-out li{color:rgb(29,29,31);background-color:rgba(0,0,0,0.049);box-shadow:rgba(0,0,0,0.1) 0px 0px 0px 1px inset}
+:root .nt-out small{color:rgba(29,29,31,0.6)}
+:root section.faq2.v41f{color:rgb(29,29,31);background-color:rgb(255,255,255) !important}
+:root .v41f .f2-h{color:rgb(29,29,31) !important}
+:root .v41f .faq summary{color:rgb(29,29,31)}
+:root .v41f .faq details{border-bottom-color:rgba(0,0,0,0.12) !important}
+:root .v41f .faq details p{color:rgba(29,29,31,0.72) !important}
+:root .v41f .f2-av img{background-color:rgb(245,245,247) !important;box-shadow:rgba(0,0,0,0.12) 0px 0px 0px 1px inset !important}
+:root .v41f .f2-chat{color:rgb(29,29,31);background-color:rgb(245,245,247);box-shadow:rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .v41f .f2-chat input{color:rgb(29,29,31);background-color:rgb(255,255,255);border-top-color:rgba(0,0,0,0.16);border-bottom-color:rgba(0,0,0,0.16);border-left-color:rgba(0,0,0,0.16);border-right-color:rgba(0,0,0,0.16)}
+:root .v41f .f2-log .a{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .chap.v42, :root .chap.v42[data-tone="light"]{color:rgb(29,29,31) !important;background-color:rgb(255,255,255) !important}
+:root .v42 .chap-pin::before{background-image:linear-gradient(rgba(0,0,0,0.021) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.021) 1px, transparent 1px)}
+:root .v42 .chap-pin::after{background-image:radial-gradient(closest-side, rgba(220,38,38,0.126), rgba(220, 38, 38, 0))}
+:root .v42 .ch-eb{color:rgba(29,29,31,0.8)}
+:root .v42 .ch-tag{color:rgb(29,29,31) !important;background-color:rgba(0,0,0,0.042) !important;box-shadow:rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .v42 .ch-tag.on{box-shadow:rgba(0,0,0,0.24) 0px 14px 30px -14px}
+:root .v42-prog span{color:rgba(29,29,31,0.4)}
+:root .v42-prog i{background-color:rgba(0,0,0,0.112)}
+:root .v42-prog span.on{color:rgb(29,29,31)}
+:root .v0-cnt{background-color:rgba(0,0,0,0.042);box-shadow:rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .v0-cnt small{color:rgba(29,29,31,0.65)}
+:root .v0-rc i{background-color:rgba(0,0,0,0.07)}
+:root .v1-ln line{stroke:rgba(29,29,31,0.16)}
+:root .v1-card{box-shadow:rgba(0,0,0,0.27) 0px 40px 60px -24px}
+:root .v1-st{color:rgb(29,29,31)}
+:root .v1-n{background-color:rgb(245,245,247);box-shadow:rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .v1-n.x{background-color:rgba(220,38,38,0.072)}
+:root .v3-c{background-color:rgba(0,0,0,0.035);box-shadow:rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .v3-c span{color:rgba(29,29,31,0.68)}
+:root .v3-c:first-child{background-image:linear-gradient(135deg, rgba(220,38,38,0.158), rgba(220,38,38,0.036))}
+:root .pp{border-top-color:rgba(0,0,0,0.1)}
+:root .hl-c{background-color:rgb(245,245,247)}
+:root .hl-c::before{background-image:linear-gradient(rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.18) 32%, rgba(255,255,255,0.0) 52%)}
+:root .hl-c figcaption{color:rgb(29,29,31)}
+:root .hl-dots button{background-color:rgba(255,255,255,0.3)}
+:root .hl-dots button.on{background-color:rgba(255,255,255,0.18)}
+:root .hl-dots button.on::after{background-color:rgb(245,245,247)}
+:root .op-intro{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .oi-shade{background-image:radial-gradient(110% 90% at 50% 45%, rgba(255,255,255,0.2), rgba(255,255,255,0.72))}
+:root .oi-eb{color:rgba(29,29,31,0.82)}
+:root .oi-big{color:rgb(29,29,31)}
+:root .oi-tag{color:rgba(29,29,31,0.86)}
+:root .oi-tx .op-eb{color:color-mix(in srgb,var(--c) 55%,rgb(29,29,31))}
+:root .oi-tx h2{color:rgb(29,29,31)}
+:root .oi-tx .op-pr{color:rgba(29,29,31,0.7)}
+:root .oi-hint{color:rgba(29,29,31,0.6)}
+:root .oi-more{color:rgb(29,29,31)}
+:root .hb{background-color:rgb(245,245,247)}
+:root .hb::before{background-image:linear-gradient(90deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.4) 46%, rgba(255,255,255,0.05) 75%), linear-gradient(0deg, rgba(255,255,255,0.5), rgba(255,255,255,0.0) 38%)}
+:root .hb figcaption{color:rgb(29,29,31)}
+:root .hb-cl{background-image:linear-gradient(140deg, rgba(0,0,0,0.182), rgba(0,0,0,0.056));box-shadow:rgba(0,0,0,0.6) 0px 1px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 1px inset}
+:root .hb-cl small{color:rgba(29,29,31,0.72)}
+:root .op-how9{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .op-how9 .op-h2{color:rgb(29,29,31)}
+:root .hw-s{color:rgba(29,29,31,0.5);background-color:rgba(0,0,0,0.035)}
+:root .hw-s .n{color:rgba(29,29,31,0.25)}
+:root .hw-s.on{color:rgb(29,29,31);background-color:rgba(0,0,0,0.07)}
+:root .hw-s.on .n{color:color-mix(in srgb,var(--c) 60%,rgb(29,29,31))}
+:root .hw-s{background-color:rgba(0,0,0,0.049)}
+:root .hw-s i{background-color:rgba(0,0,0,0.112)}
+:root .hw-s.on{background-color:rgba(0,0,0,0.07)}
+:root .cp-hero{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .cp-hero .oi-shade{background-image:radial-gradient(90% 80%, rgba(255,255,255,0.35), rgba(255,255,255,0.82))}
+:root .cp-down{color:rgb(29,29,31)}
+:root .oi-id b{color:rgb(29,29,31)}
+:root .oi-tx h2{color:rgba(29,29,31,0.82)}
+:root .hw-tap{color:rgba(29,29,31,0.75)}
+:root .oi-tx .tg{color:rgb(29,29,31);background-image:linear-gradient(140deg, rgba(0,0,0,0.14), rgba(0,0,0,0.042));box-shadow:rgba(0,0,0,0.45) 0px 1px 0px inset, rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .op-word{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .op-word .tg{color:rgb(29,29,31);background-color:rgba(0,0,0,0.084)}
+:root .op-word p{color:rgba(29,29,31,0.7)}
+:root .op-hl2{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .op-hl2 .op-h2{color:rgb(29,29,31)}
+:root .op-vw{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .vw-title{color:rgb(29,29,31)}
+:root .vw-p{color:rgb(29,29,31);background-image:linear-gradient(140deg, rgba(0,0,0,0.119), rgba(0,0,0,0.035));box-shadow:rgba(0,0,0,0.4) 0px 1px 0px inset, rgba(0,0,0,0.12) 0px 0px 0px 1px inset}
+:root .vw-p .pp{box-shadow:rgba(0,0,0,0.85) 0px 0px 0px 1.5px inset}
+:root .vw-p.on{color:rgba(29,29,31,0.85)}
+:root .vw-p.on .full b{color:rgb(29,29,31)}
+:root .op-num{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .op-num .op-h2{color:rgb(29,29,31)}
+:root .on-grid b{color:rgb(29,29,31)}
+:root .on-grid span{color:rgba(29,29,31,0.62)}
+:root .opx .op-fam8{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .opx .op-fam8 .op-h2{color:rgb(29,29,31)}
+:root .opx .op-fm{color:rgb(29,29,31);background-color:rgba(0,0,0,0.056)}
+:root .opx .op-all .lnk{color:rgb(29,29,31)}
+:root .cf-go{color:rgb(29,29,31) !important}
+:root .cpx .op-hl2{background-color:rgb(255,255,255)}
+:root .cp-hero.h44{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .h44::before{background-image:linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px)}
+:root .h44-glow{background-image:radial-gradient(closest-side, rgba(220,38,38,0.225), rgba(220, 38, 38, 0))}
+:root .h44-eb{color:rgba(29,29,31,0.85)}
+:root .h44-sub{color:rgba(29,29,31,0.72)}
+:root .h44-cta .lnk{color:rgb(29,29,31)}
+:root .h44-d{color:rgb(29,29,31)}
+:root .h44-lb{background-color:rgba(0,0,0,0.042);box-shadow:rgba(0,0,0,0.14) 0px 0px 0px 1px inset}
+:root .h44-av{box-shadow:rgba(0,0,0,0.24) 0px 24px 50px -18px}
+:root .h44-at{color:rgb(29,29,31)}
+:root #familia, :root #familia .cfp-pin{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root #familia .op-h2{color:rgb(29,29,31)}
+:root #familia .cfp-n{color:rgba(29,29,31,0.55)}
+:root #familia .cfp-bar{background-color:rgba(0,0,0,0.07)}
+:root #familia .cf{background-color:rgb(245,245,247);box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root #familia .cf-t h3{color:rgb(29,29,31)}
+:root #familia .cf-t p{color:rgba(29,29,31,0.72)}
+:root #familia .cf-t small{color:rgba(29,29,31,0.5)}
+:root #familia .cf-b .lnk{color:rgb(29,29,31)}
+:root .cf-v.f45{background-color:rgb(245,245,247);background-image:radial-gradient(120% 80% at 50% 120%, rgba(220,38,38,0.153), rgba(220, 38, 38, 0) 60%), initial;box-shadow:rgba(0,0,0,0.06) 0px 0px 0px 1px inset}
+:root .cf-v.f45::before{background-image:linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px)}
+:root .f45-big{background-image:linear-gradient(rgb(229,229,234), rgb(255,255,255));box-shadow:rgba(0,0,0,0.18) 0px 0px 0px 1px inset, rgba(220, 38, 38, 0.6) 0px 30px 60px -20px}
+:root .s5.v46{background-color:rgb(255,255,255)}
+:root .v46-glow{background-image:radial-gradient(closest-side, rgba(220,38,38,0.126), rgba(220, 38, 38, 0))}
+:root .v46-eb{color:rgba(29,29,31,0.85)}
+:root .v46-h{color:rgb(29,29,31)}
+:root .v46-r{background-color:rgb(245,245,247);box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .v46-l b{color:rgb(29,29,31)}
+:root .v46-l small{color:rgba(29,29,31,0.55)}
+:root .v46-st output{color:rgb(29,29,31)}
+:root .v46-b{color:rgb(29,29,31);background-color:rgba(0,0,0,0.056)}
+:root .v46-out{background-color:rgb(245,245,247);background-image:radial-gradient(110% 70% at 50% 0%, rgba(220,38,38,0.072), rgba(220, 38, 38, 0) 60%), initial;box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .v46-x{color:rgb(29,29,31)}
+:root .v46-d.off .v46-x{background-color:rgb(229,229,234)}
+:root .v46-tot span{color:rgba(29,29,31,0.6)}
+:root .v46-tot b{color:rgb(29,29,31)}
+:root .v46-tot p{color:rgba(29,29,31,0.7)}
+:root .v46-n{color:rgba(29,29,31,0.5)}
+:root .cp-why.v47{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .v47-glow{background-image:radial-gradient(closest-side, rgba(220,38,38,0.135), rgba(220, 38, 38, 0))}
+:root .v47-eb{color:rgba(29,29,31,0.85)}
+:root .v47-h{color:rgb(29,29,31)}
+:root .v47-c{background-color:rgb(245,245,247);box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .v47-c::after{background-image:radial-gradient(closest-side, rgba(220,38,38,0.099), transparent)}
+:root .v47-c p{color:rgba(29,29,31,0.68)}
+:root .cp-icons{background-color:rgb(255,255,255) !important;border-top-color:rgba(0,0,0,0.06);border-bottom-color:rgba(0,0,0,0.08) !important}
+:root .cp-icons a{color:rgba(29,29,31,0.72) !important}
+:root .cp-icons a:hover{color:rgb(29,29,31) !important}
+:root .sub-on .cpi-home{color:rgb(29,29,31) !important}
+:root .cf-v.f49::after{background-image:linear-gradient(rgba(255,255,255,0.0) 40%, rgba(255,255,255,0.75)), radial-gradient(120% 70% at 50% 120%, rgba(220,38,38,0.158), transparent 60%)}
+:root .f49-chip{box-shadow:rgba(0,0,0,0.21) 0px 16px 30px -12px}
+:root .f50-p{box-shadow:rgba(0,0,0,0.24) 0px 18px 36px -14px}
+:root .op-hl2{background-color:rgb(255,255,255) !important}
+:root .h51-eb{color:rgba(29,29,31,0.85)}
+:root .hb{box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .hb::after{background-image:radial-gradient(80% 60% at 85% 110%, rgba(220,38,38,0.158), transparent 60%)}
+:root body, :root main.cp{background-color:rgb(255,255,255)}
+:root .c52-li li{background-color:rgba(255,255,255,0.18);box-shadow:rgba(0,0,0,0.22) 0px 0px 0px 1px inset}
+:root .c52-wa{color:rgb(29,29,31) !important;background-color:rgb(255,255,255) !important;box-shadow:rgba(0,0,0,0.21) 0px 18px 40px -16px}
+:root .c52-acts .lnk{color:rgb(29,29,31)}
+:root .g53 .v46-tot b{color:rgb(29,29,31)}
+:root .g53-ano span{color:rgba(29,29,31,0.6)}
+:root .g53-t{color:rgba(29,29,31,0.72)}
+:root .g62-txt{color:rgba(29,29,31,0.72)}
+:root .g64-lb{color:rgba(29,29,31,0.6)}
+:root .p65{color:rgb(29,29,31);background-color:rgb(255,255,255)}
+:root .p65 + .p65{border-top-color:rgba(0,0,0,0.06)}
+:root .p65-eb{color:rgba(29,29,31,0.85)}
+:root .p65-sub{color:rgba(29,29,31,0.62)}
+:root .p65-q{color:rgba(29,29,31,0.8)}
+:root .p65-seg{background-color:rgb(245,245,247) !important;box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .p65-seg button{color:rgba(29,29,31,0.66) !important}
+:root .p65-seg button.on{color:rgb(29,29,31) !important}
+:root .p65-seg button:not(.on):hover{color:rgb(29,29,31) !important;background-color:rgba(0,0,0,0.042) !important}
+:root .p65-box{background-color:rgb(245,245,247);background-image:radial-gradient(110% 80% at 100% 0%, rgba(220,38,38,0.099), rgba(220, 38, 38, 0) 60%), initial;box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px inset}
+:root .p65-ln{border-bottom-color:rgba(0,0,0,0.08)}
+:root .p65-ln small{color:rgba(29,29,31,0.6)}
+:root .p65-box .p65-pr em{color:rgba(29,29,31,0.6)}
+:root .p65-inc li, :root .p65-gt li{background-color:rgb(245,245,247);box-shadow:rgba(0,0,0,0.07) 0px 0px 0px 1px inset}
+:root .p65-inc li small, :root .p65-gt li small{color:rgba(29,29,31,0.58)}
+:root .p65-nt{color:rgba(29,29,31,0.62)}
+:root .p65-gr{background-color:rgb(245,245,247);background-image:radial-gradient(90% 90% at 0% 0%, rgba(220,38,38,0.063), rgba(220, 38, 38, 0) 60%), initial;box-shadow:rgba(0,0,0,0.07) 0px 0px 0px 1px inset}
+:root .p65-gt h3 .lnk{color:rgba(29,29,31,0.7)}
+:root .p65-gt h3 .lnk:hover{color:rgb(29,29,31)}
+:root .p65-gt .p65-pr i{color:rgba(29,29,31,0.55)}
+:root .p65-fonte{color:rgba(29,29,31,0.5)}
+:root .p65-faq .faq details{border-bottom-color:rgba(0,0,0,0.1)}
+:root .p65-faq .faq summary{color:rgb(29,29,31)}
+@media (max-width: 860px){
+:root .st-dots button{background-color:rgba(255,255,255,0.14)}
+}
+@media (hover: hover) and (pointer: fine){
+:root .pnav a:hover{background-color:rgba(255,255,255,0.08)}
+:root footer a:hover{color:rgb(29,29,31)}
+:root .bn:hover .go{background-color:rgba(0,0,0,0.21)}
+:root .dm-tabs2 button:not(.on):hover{color:rgb(29,29,31);background-color:rgba(0,0,0,0.098)}
+:root .mx-cats button:not(.on):hover{color:rgb(29,29,31);background-color:rgba(0,0,0,0.07)}
+:root .mx8 .mx-cats button:not(.on):hover{color:rgb(29,29,31);background-color:rgba(0,0,0,0.042)}
+:root .mx9 .mx-subs button.mx-it:hover{background-color:rgba(0,0,0,0.091)}
+:root .cb-fn a:hover{color:rgb(29,29,31)}
+:root .mx9 .mx-subs .mx-it:not(.on):hover{background-image:linear-gradient(140deg, rgba(0,0,0,0.182), rgba(0,0,0,0.07))}
+:root .vw-nav:hover{background-color:rgba(0,0,0,0.154)}
+:root .devfull .df-x:hover{background-color:rgba(0,0,0,0.168)}
+:root .f2-av:hover .f2-hey{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .tc-j:hover{background-color:rgba(0,0,0,0.182)}
+:root .mx11 .mx-subs .mx-it:not(.on):hover{color:rgb(29,29,31);background-color:rgba(0,0,0,0.056)}
+:root .mx11 .mx-next:hover{background-color:rgba(0,0,0,0.126)}
+:root .mx11 .mx-skip:hover{color:rgb(29,29,31);background-color:rgba(0,0,0,0.056)}
+:root .hw-s:not(.on):hover{color:rgba(29,29,31,0.8);background-color:rgba(0,0,0,0.056)}
+:root .vw-p:not(.on):hover{background-image:linear-gradient(140deg, rgba(0,0,0,0.182), rgba(0,0,0,0.063))}
+}
+@media (max-width: 900px){
+:root .h4::before{background-image:linear-gradient(rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.75) 45%, rgba(255,255,255,0.35) 100%)}
+:root .hero6 .h4{background-image:radial-gradient(120% 70% at 50% 78%, rgba(220,38,38,0.18) 0%, rgba(127,29,29,0.072) 40%, rgb(255,255,255) 72%)}
+:root .hero6 .h4{background-image:radial-gradient(110% 45% at 50% 12%, rgba(220,38,38,0.189) 0%, rgba(127,29,29,0.063) 45%, rgb(255,255,255) 75%)}
+:root .hero6 .h4{background-color:rgb(255,255,255)}
+:root .hero6 .h4::before{background-image:radial-gradient(70% 30% at 50% 16%, rgba(220,38,38,0.158) 0%, rgba(220, 38, 38, 0) 70%), linear-gradient(rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.82) 40%, rgba(255,255,255,0.94) 100%)}
+:root .hero6 .h4::before{background-image:linear-gradient(rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.6) 40%, rgba(255,255,255,0.85) 100%)}
+:root .pl-bar{color:rgb(29,29,31);background-color:rgb(245,245,247);box-shadow:rgba(0,0,0,0.165) 0px 18px 40px -12px}
+:root .pl-bar span{color:rgba(29,29,31,0.7)}
+:root .pl-bar button{color:rgb(29,29,31)}
+:root .a2-solto .a2-steps li.on{color:rgb(29,29,31);background-color:rgb(245,245,247)}
+:root .hb::before{background-image:linear-gradient(0deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.35) 55%, rgba(255,255,255,0.1) 100%)}
+}
+@media (min-width: 901px){
+:root .opx .oi-tx h2{color:rgba(29,29,31,0.86)}
+:root .pp{box-shadow:rgba(0,0,0,0.24) 0px -40px 80px -20px}
+}
+@media (max-width: 1000px){
+:root .mx11 .mx-subs .mx-it:not(.on){background-color:rgba(0,0,0,0.056)}
+}
+
+/* v104: no celular o menu some e o botão de agendar e o do menu ficavam colados no logo; agora vão para a direita */
+@media (max-width:980px){
+.nav .pill > .btn{margin-left:auto}
+}
+
+/* v105: barra de atalhos presa no topo. O "Agendar" volta a ter letra branca, e no celular os atalhos viram
+   etiquetas de uma linha (ícone + nome) que rolam de lado e somem num degradê antes do botão, sem ficar por baixo dele */
+:root .cp-icons a.cpi-cta,:root .cp-icons a.cpi-cta:hover{color:#fff !important}
+@media (max-width:760px){
+html.sub-on .cp-icons[data-cpi]{display:flex !important;align-items:center;gap:0}
+html.sub-on .cp-icons[data-cpi] .in{flex:1 1 0;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start !important;gap:6px;
+  margin:0;padding:9px 30px 9px 12px !important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+html.sub-on .cp-icons[data-cpi] .in::-webkit-scrollbar{display:none}
+html.sub-on .cp-icons[data-cpi] .in > a{flex:0 0 auto;display:inline-flex !important;align-items:center;gap:6px;width:auto !important;height:36px;
+  padding:0 11px 0 4px;border-radius:999px;background:rgba(0,0,0,.05);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);
+  font-size:12.5px !important;font-weight:600;letter-spacing:-.01em;line-height:1;white-space:nowrap;text-align:left}
+html.sub-on .cp-icons[data-cpi] .in > a br{display:none}
+html.sub-on .cp-icons[data-cpi] .in > a .tile{flex:none;width:28px !important;height:28px !important;border-radius:50% !important;translate:none !important}
+html.sub-on .cp-icons[data-cpi] .in > a .tile .ms{font-size:16px}
+html.sub-on .cp-icons[data-cpi] .in > a[aria-current]{background:rgba(220,38,38,.1);box-shadow:inset 0 0 0 1px rgba(220,38,38,.35);color:rgb(29,29,31) !important}
+html.sub-on .cp-icons[data-cpi] .cpi-cta{flex:0 0 auto;height:36px !important;padding:0 14px !important;margin:0 10px 0 2px !important;font-size:13.5px;font-weight:700}
+}
+
+/* v106: cartões de diferencial: o título fica na mesma linha do ícone, sem quebrar. Um script da página encolhe a letra do título que não couber */
+:root .p67-dif{display:grid !important;grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:start;column-gap:14px;row-gap:12px;min-height:0 !important;padding:24px !important}
+:root .p67-dif .tile{position:static !important;width:44px;height:44px;border-radius:13px;flex:none}
+:root .p67-dif h3{min-width:0;white-space:nowrap;line-height:1.15}
+:root .p67-dif h3.q{white-space:normal}
+:root .p67-dif p{grid-column:1 / -1}
+@media (max-width:760px){
+:root .p67-dif{padding:18px !important;column-gap:12px;row-gap:10px}
+:root .p67-dif .tile{width:40px;height:40px;border-radius:12px}
+}
+
+/* v108: páginas de produto no celular aproveitam melhor a tela: menos respiro entre seções, números em linha (número à esquerda, frase à direita),
+   cartões de "como ajuda" com ícone e título na mesma linha e os cartões de "onde se encaixa" dois a dois */
+@media (max-width:760px){
+:root .p67-sec{padding-top:40px !important;padding-bottom:40px !important}
+:root .p67-end{padding-top:44px !important;padding-bottom:44px !important}
+:root .p67-mais{padding-top:36px !important;padding-bottom:44px !important}
+:root .p67-sec:not(.p67-det) .p67-h2{margin-bottom:22px !important}
+:root .p67-ad{gap:8px !important}
+:root .p67-antes,:root .p67-depois{padding:16px 18px !important;border-radius:20px !important}
+:root .p67-facts,:root .t96-mk{display:grid !important;grid-template-columns:1fr !important;gap:8px !important;margin-top:16px !important;margin-bottom:0 !important}
+:root .p67-fact,:root .t96-mk>div{display:grid !important;grid-template-columns:minmax(92px,max-content) minmax(0,1fr);align-items:center;column-gap:14px;padding:13px 16px !important;border-radius:18px !important;min-height:0 !important;text-align:left}
+:root .p67-fact b,:root .t96-mk b{font-size:28px !important;line-height:1 !important;white-space:nowrap;margin:0 !important}
+:root .p67-fact span,:root .t96-mk span{font-size:13.5px !important;line-height:1.35 !important;margin:0 !important}
+:root .t96-aj{grid-template-columns:1fr !important;gap:8px !important;margin-top:18px !important}
+:root .t96-aj>div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;row-gap:8px;padding:16px !important;border-radius:18px !important}
+:root .t96-aj .t96-ic{width:38px !important;height:38px !important;border-radius:11px !important;margin:0 !important}
+:root .t96-aj h3{margin:0 !important;min-width:0;font-size:17px;line-height:1.15;white-space:nowrap}
+:root .t96-aj h3.q{white-space:normal}
+:root .t96-aj p{grid-column:1 / -1;font-size:14px !important;line-height:1.45 !important}
+:root .p67-lg{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:8px !important}
+:root .p67-lk{padding:16px 10px !important;border-radius:18px !important;gap:4px !important}
+:root .p67-lk-i{margin-bottom:4px !important;gap:4px !important}
+:root .p67-lk-i .tile{width:32px !important;height:32px !important;border-radius:10px !important}
+:root .p67-lk-i .tile .ms{font-size:18px}
+:root .p67-lk-i i{width:14px !important}
+:root .p67-lk b{font-size:15px !important}
+:root .p67-lk small{font-size:12.5px !important;line-height:1.3 !important}
+:root .p67-lk em{font-size:13px !important}
+}
+
+/* v109: no celular a abertura das páginas de produto fica mais baixa (aparelho menor, menos respiro) e o "Por dentro" vira botões:
+   um toque troca o tema, em vez de empilhar um aparelho inteiro por tema */
+@media (max-width:760px){
+:root .p67-hero{padding-top:84px !important;padding-bottom:26px !important}
+:root .p67-top{gap:10px !important}
+:root .p67-h1{font-size:clamp(34px,9.4vw,40px) !important}
+:root .p67-line{font-size:15px !important;line-height:1.4 !important}
+:root .p67-hero .p67-cta .btn{height:46px}
+:root .p67-stage{margin-top:18px !important;padding-bottom:54px !important}
+:root .p67-stage .p67-d:is(.p67-pho,.p67-pos).d0{height:min(380px,96vw) !important}
+:root .p67-stage .p67-d.p67-tot.d0{height:min(430px,108vw) !important}
+:root .p67-fd{padding:9px 12px 9px 9px !important;border-radius:15px !important;gap:9px !important}
+:root .p67-fd .tile{width:32px !important;height:32px !important;border-radius:10px !important}
+:root .p67-fd b{font-size:13.5px !important}
+:root .p67-fd small{font-size:12px !important}
+:root .p67-cap{gap:14px !important;margin-bottom:34px !important}
+:root .p67-cap-v :is(.p67-pho,.p67-pos,.p67-tot){height:min(330px,84vw) !important}
+:root .p67-cap h3{font-size:24px !important;line-height:1.08 !important}
+:root .p67-cap-t>p{font-size:14.5px !important;line-height:1.42 !important;margin:8px 0 12px !important}
+:root .p67-cap ul{gap:8px !important}
+:root .p67-cap li{gap:9px !important}
+:root .p67-cap li .ms{font-size:19px !important}
+:root .p67-cap li b{font-size:14.5px !important}
+:root .p67-cap li small{font-size:13px !important;line-height:1.35}
+:root .p67-caps.abas .p67-cap{display:none !important;margin-bottom:0 !important}
+:root .p67-caps.abas .p67-cap.sel{display:grid !important;opacity:1 !important;transform:none !important}
+:root .p67-caps.abas .p67-cap-t>.p67-k{display:none}
+:root .p67-caps.abas .p67-h2{margin-bottom:14px !important}
+.p67-cabas{display:flex;gap:6px;margin:0 0 16px}
+.p67-cabas button{flex:1 1 0;min-width:0;height:42px;padding:0 6px;border:0;border-radius:13px;background:rgba(0,0,0,.05);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);color:rgba(29,29,31,.78);
+  font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.p67-cabas button[aria-selected=true]{background:#1d1d1f;color:#fff;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}
+}

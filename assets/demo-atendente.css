@@ -1,0 +1,25 @@
+/* VUCA Atendente para mexer. Usa demo-zap.css (celular e faixa tracejada) */
+.atd .at-cf{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.atd .at-cf small{width:100%;margin-top:6px}
+.atd .zp-dm button{background:#ececf0;color:#33333a}
+.atd .zp-dm button.sel{background:linear-gradient(160deg,#ef4444,#b91c1c);color:#fff}
+@media (min-width:901px){.atd .zp-col .zp-dm{width:196px}.atd .zp-col .zp-dm .at-cf{margin-top:4px}.atd .at-cf small{margin-top:10px}}
+.atd .zp-top u.at-selo{margin-left:auto;padding:3px 9px;border-radius:99px;background:#16a34a;color:#fff;font-size:10.5px !important;font-weight:800;text-decoration:none}
+.atd .zp-top u.at-selo.h{background:#f59e0b;color:#17171a}
+.atd .zp-tela .zp-m{cursor:default}
+.atd .zp-tela .zp-m.at-cl{align-self:flex-end;border-radius:14px 4px 14px 14px;background:#26262b}
+.atd .zp-m.at-cl span{color:#fff}
+.atd .zp-m.at-cl small{color:#b9b9c2}
+.atd .at-bt{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding:8px 0;border-radius:9px;background:#fee2e2;color:#b91c1c;font-size:12.5px !important;font-weight:700}
+.atd .at-bt .ms{font-size:16px !important}
+.atd .zp-tela .at-sis{align-self:center;display:flex;align-items:center;gap:6px;max-width:92%;padding:6px 11px;border-radius:10px;background:#fef3c7;color:#7c4a03;font-size:11px !important;line-height:1.35;font-weight:600}
+.atd .at-sis .ms{font-size:15px !important;flex:none}
+.atd .at-sis.nv{animation:zpEntra .35s ease-out}
+.atd .zp-tela .at-re{align-self:center;display:flex;align-items:center;gap:5px;padding:7px 12px;border:1px dashed #b9b9c2;border-radius:99px;background:#fff;font-size:11px !important;font-weight:700;color:#55555c}
+.atd .at-re .ms{font-size:14px !important}
+.atd .at-pg{flex:none;padding:8px 10px 12px;border-top:1px solid #dedee2;background:#f7f7f8}
+.atd .at-pg small{display:block;margin-bottom:6px;font-size:10px !important;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a8a92}
+.atd .at-pg div{display:flex;flex-wrap:wrap;gap:5px}
+.atd .zp-tela .at-pg button{height:28px;padding:0 10px;border:1px solid #d4d4da;border-radius:99px;background:#fff;font-size:11.5px !important;font-weight:600;color:#17171a;white-space:nowrap}
+.atd .zp-tela .at-pg button:active{background:#fee2e2}
+.atd .zp-av{bottom:auto;top:70px}

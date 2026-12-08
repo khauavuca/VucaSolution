@@ -1,0 +1,51 @@
+/* RH para mexer: complementa demo-financeiro.css (mesma moldura da Retaguarda) */
+.rh-abas{display:inline-flex;gap:4px;margin:0 0 16px;padding:4px;border-radius:99px;background:#ececef;max-width:100%}
+.rh-abas button{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:99px;background:none;font:inherit;font-size:14px !important;font-weight:600;color:#55555c;cursor:pointer;white-space:nowrap}
+.rh-abas button .ms{font-size:18px !important}
+.rh-abas button.on{background:linear-gradient(160deg,#2a2a2e,#0b0b0d);color:#fff}
+.fi-tela .rh-sc{overflow-y:auto;padding-bottom:14px;scrollbar-width:thin}
+.rh-tb{display:flex;gap:12px;margin-bottom:8px;border-bottom:1px solid #dcdcdc;width:max-content}
+.rh-tb button{padding:5px 2px !important;font-size:6.5px !important;font-weight:700;color:#333 !important;border-bottom:1.5px solid transparent !important}
+.rh-tb button.on{color:var(--a) !important;border-bottom-color:var(--a) !important}
+.fi-bt button.esc{background:#3a3a3a !important}
+.fi-fil.rh-f>div{grid-template-columns:1fr 1.5fr 2fr}
+.fi-fil.rh-f label>span.op{border:0;padding:0;gap:0;background:none;height:16px;margin-top:3px}
+.fi-fil.rh-f .op button{height:16px;padding:0 7px !important;border:1px solid #cfcfcf !important;border-radius:0 !important;background:#fff !important;font-size:5.6px !important;margin-left:-1px}
+.fi-fil.rh-f .op button.on{background:#222 !important;color:#fff !important;border-color:#222 !important}
+.fi-bx.rh-bx{height:auto;min-height:150px;padding-bottom:8px;overflow:visible}
+.rh-l{display:grid;grid-template-columns:30px 26px 1.5fr 1.1fr 1.1fr 34px 1.6fr 42px 26px;align-items:center;gap:6px;min-height:27px;padding:3px 8px;font-size:6px !important}
+.rh-l.h{min-height:22px;border-bottom:1px solid #999;font-size:5.2px !important;color:#888}
+.rh-l:not(.h):nth-child(odd){background:#f7f7f7}
+.rh-l i{display:inline-block;padding:2px 4px;border:1px solid #e2e2e2;border-radius:2px;font-weight:700;background:#fff}
+.rh-l small{display:block;margin-top:1px;font-size:5px !important;color:#888}
+.rh-l .ft{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:linear-gradient(160deg,#2a2a2e,#0b0b0d);color:#fff;font-weight:700}
+.rh-l em{display:flex;align-items:center;gap:3px;font-size:5.6px !important;line-height:1.5;color:#444}
+.rh-l em .ms{font-size:7px !important}
+.rh-l em.al{color:#dc2626;font-weight:700}
+.rh-l>span:last-child{text-align:center;color:#555}
+.rh-l.fe{grid-template-columns:1.4fr 1fr .9fr .9fr .6fr 1.5fr 54px}
+.rh-l.fe.am{background:#fdfbd0 !important;border-bottom:1px solid #fff}
+.rh-l .ac{display:flex;gap:3px;justify-content:flex-end}
+.rh-l .ac .ms{width:15px;height:15px;display:grid;place-items:center;border-radius:3px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18);font-size:8px !important}
+.rh-vz{padding:18px 8px;color:#888;font-size:7px !important}
+/* calendário */
+.rh-lg{display:flex;align-items:center;gap:3px;margin-top:7px !important;font-size:6px !important}
+.rh-lg u{padding:3px 5px;border-radius:2px;color:#fff;font-size:5px !important;font-weight:700}
+.rh-mes{margin:4px 0 8px !important;text-align:center;font-size:11px !important;font-weight:800}
+.rh-cal{display:grid;grid-template-columns:repeat(7,1fr);border-left:1px solid #ddd;border-top:1px solid #ddd}
+.rh-cal b{padding:3px 0;border-right:1px solid #ddd;border-bottom:1px solid #ddd;text-align:center;font-size:6.5px !important}
+.rh-cal>div{min-height:50px;padding:2px 2px 4px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}
+.rh-cal>div.fo{background:#f4f4f4}
+.rh-cal>div.hj{background:#fff8dc}
+.rh-cal i{display:block;text-align:right;font-size:6px !important;margin-bottom:1px}
+.rh-cal u{display:block;margin-top:1px;padding:1px 3px;border-radius:2px;color:#fff;font-size:4.6px !important;font-weight:700;line-height:1.35}
+.rh-cal u.cz{color:#555}
+/* férias e janelas */
+.fi-fil.rh-f .rh-rd{border:0;background:none;padding:0;gap:10px}
+.rh-rd button{display:flex;align-items:center;gap:4px;font-size:6px !important}
+.rh-rd button i{flex:none;display:block;box-sizing:border-box;width:9px;height:9px;padding:0 !important;border-radius:50%;border:1px solid #bbb;background:#fff}
+.rh-rd button.on i{border:3px solid var(--a)}
+.fi-jn.rh-jn{width:430px}
+.rh-cp{padding:10px 10px 0;display:grid;gap:8px}
+.rh-cp label>span.op{flex-wrap:wrap;height:auto;overflow:visible}
+@media (max-width:520px){.rh-abas button{padding:0 11px;font-size:13px !important}.rh-abas button .ms{display:none}}

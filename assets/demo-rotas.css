@@ -1,0 +1,88 @@
+/* Roteirização para mexer. Usa demo-financeiro.css (moldura) e demo-quadro.css (casca do Delivery 2.0) */
+.fi-tela.rt .dq-tp{height:26px}
+.fi-tela .rt-c{flex:1;display:flex;min-height:0;border:1px solid #ececec;border-radius:3px;overflow:hidden}
+.fi-tela .rt-l{width:196px;flex:none;display:flex;flex-direction:column;background:#fff;min-height:0}
+.fi-tela .rt-l .ab{display:flex;gap:12px;padding:0 10px;height:26px;align-items:stretch;flex:none}
+.fi-tela .rt-l .ab button{font-size:7.5px !important;color:#52525b !important;border-bottom:1.5px solid transparent !important}
+.fi-tela .rt-l .ab button.on{color:#18181b !important;font-weight:600;border-bottom-color:#dc2626 !important}
+.fi-tela .rt-l .ls{flex:1;overflow-y:auto;padding:5px 6px;min-height:0}
+.fi-tela .rt-l .pq{display:flex;align-items:center;gap:5px;height:19px;padding:0 7px;border:1px solid #e4e4e7;border-radius:3px;background:#fafafa;color:#a1a1aa;margin-bottom:5px;white-space:nowrap;overflow:hidden}
+.fi-tela .rt-g{border:1px solid #ececec;border-radius:3px;background:#fafafa;margin-bottom:5px;padding:0 4px 4px}
+.fi-tela .rt-g h6{display:flex;align-items:center;gap:5px;height:21px;margin:0;padding:0 3px;font-size:7px !important;font-weight:500}
+.fi-tela .rt-g h6 b{background:#fff;border:1px solid #e4e4e7;border-radius:6px;padding:1px 4px;font-size:6px !important;font-weight:600}
+.fi-tela .rt-g h6 .ms{margin-left:auto;font-size:10px !important}
+.fi-tela .rt-g .vz{text-align:center;color:#71717a;padding:5px 0 6px;font-size:6.5px !important}
+.fi-tela .rt-cd{background:#fff;border:1px solid #e4e4e7;border-left:2.5px solid var(--c);border-radius:3px;padding:6px;margin-bottom:4px;cursor:pointer}
+.fi-tela .rt-cd.on{box-shadow:0 0 0 1px var(--c)}
+.fi-tela .rt-cd .t{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fi-tela .rt-cd .t b{background:#3f3f46;color:#fff;border-radius:6px;padding:1.5px 5px;font-size:6px !important}
+.fi-tela .rt-cd .t span{color:#3f3f46;font-size:6.5px !important}
+.fi-tela .rt-cd .t em{color:#d97706;font-size:6.5px !important;font-weight:600}
+.fi-tela .rt-cd .t em.vd{color:#0d9488}
+.fi-tela .rt-cd .tp{display:flex;align-items:center;gap:3px;color:#d97706;font-weight:600;margin-top:6px;font-size:7px !important}
+.fi-tela .rt-cd .br{display:block;height:1.5px;background:#fde68a;margin:3px 0 6px}
+.fi-tela .rt-cd .br i{display:block;height:100%;background:#f59e0b}
+.fi-tela .rt-cd u{display:inline-block;margin-top:5px;color:#0d9488;font-size:6px !important;font-weight:600;background:#e6f6f4;border-radius:2px;padding:1.5px 4px}
+.fi-tela .rt-cd .al{color:#dc2626;margin-top:5px;font-size:6.5px !important;line-height:1.35}
+.fi-tela .rt-cd .al.vd{color:#0d9488;font-weight:600}
+.fi-tela .rt-cd .pd{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:6.5px !important}
+.fi-tela .rt-cd .pe{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.fi-tela .rt-cd .km{display:flex;align-items:center;gap:2px;color:#3f3f46;font-size:6.5px !important}
+.fi-tela .rt-cd .pe button{display:flex;align-items:center;gap:2px;height:16px;padding:0 6px !important;border:1px solid #e4e4e7 !important;border-radius:3px !important;font-weight:600;font-size:6.5px !important}
+.fi-tela .rt-cd .pe button:hover{border-color:#dc2626 !important;color:#dc2626 !important}
+.fi-tela .rt-l .dp{flex:none;padding:6px 10px;border-top:1px solid #ececec;background:#fafafa}
+.fi-tela .rt-l .dp b{display:block;font-size:7.5px !important;font-weight:500}
+.fi-tela .rt-l .dp small{color:#71717a;font-size:6px !important}
+.fi-tela .rt-l .dp p{display:flex;align-items:center;gap:3px;margin-top:4px;font-size:6.5px !important}
+.fi-tela .rt-l .dp p i{background:#0d9488;color:#fff;border-radius:6px;padding:1px 4px;font-size:6px !important}
+.fi-tela .rt-mp{flex:1;position:relative;min-width:0}
+.fi-tela .rt-mp svg{position:absolute;inset:0;width:100%;height:100%}
+.fi-tela .rt-mp .ct{position:absolute;right:6px;top:6px;display:flex;gap:8px;background:#fff;border-radius:3px;padding:4px 7px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fi-tela .rt-mp .ct span{display:flex;align-items:center;gap:3px;font-size:6px !important}
+.fi-tela .rt-mp .ct b{color:#fff;border-radius:6px;padding:1px 3.5px;font-size:5.5px !important}
+.fi-tela.rt .dq-dm{flex-wrap:nowrap;gap:5px}
+.fi-tela.rt .dq-dm button{padding:0 7px !important;white-space:nowrap}
+.fi-tela.rt .dq-dm .vs{margin:0 0 0 auto;gap:0;border:1px solid #a1a1aa;border-radius:10px;overflow:hidden}
+.fi-tela.rt .dq-dm .vs button{border-radius:0 !important;background:#fff !important;color:#27272a !important;height:17px}
+.fi-tela.rt .dq-dm .vs button.on{background:#dc2626 !important;color:#fff !important}
+.fi-tela.rt .dq-dm .rc{background:none !important;color:#52525b !important;padding:0 2px !important}
+.fi-tela.rt .dq-dm .rc .ms{color:#52525b;font-size:11px !important}
+.fi-tela .rt-app{flex:1;display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:26px;padding-left:44px;background:#ececef}
+.fi-tela .rt-app .tx{width:170px}
+.fi-tela .rt-app .tx b{font-size:11px !important;font-weight:700}
+.fi-tela .rt-app .tx p{margin-top:6px;font-size:7.5px !important;line-height:1.45;color:#52525b}
+.fi-tela .rt-app .cel{width:186px;height:330px;border-radius:16px;background:#fff;box-shadow:0 0 0 4px #17171a,0 12px 24px -10px rgba(0,0,0,.5);overflow:hidden;display:flex;flex-direction:column}
+.fi-tela .rt-app .mp{position:relative;flex:1;min-height:56px}
+.fi-tela .rt-app .mp svg{position:absolute;inset:0;width:100%;height:100%}
+.fi-tela .rt-app .mp .on{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:4px;background:#111;color:#fff;border-radius:10px;padding:4px 9px;font-size:6.5px !important;font-weight:600}
+.fi-tela .rt-app .mp .on:empty{display:none}
+.fi-tela .rt-app .mp .on i{width:5px;height:5px;border-radius:50%;background:#22c55e}
+.fi-tela .rt-app .fo{flex:none;background:#fff;border-radius:12px 12px 0 0;margin-top:-10px;position:relative;padding:11px 10px 10px;box-shadow:0 -3px 8px rgba(0,0,0,.08)}
+.fi-tela .rt-app .fo h5{margin:0;display:flex;justify-content:space-between;align-items:center;font-size:11px !important;font-weight:700}
+.fi-tela .rt-app .fo h5 u{background:#dcfce7;color:#15803d;border-radius:3px;padding:2px 4px;font-size:5.5px !important;font-weight:700}
+.fi-tela .rt-app .fo>p{margin-top:5px;color:#52525b;font-size:7px !important;line-height:1.4}
+.fi-tela .rt-app .rs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.fi-tela .rt-app .rs span{background:#f4f4f5;border-radius:6px;padding:5px 7px;font-size:6px !important;color:#52525b}
+.fi-tela .rt-app .rs b{display:block;font-size:8.5px !important;color:#18181b;margin-top:2px}
+.fi-tela .rt-app .pa{display:flex;align-items:center;justify-content:center;gap:4px;height:24px;margin-top:8px;border-radius:12px;background:#f4f4f5;font-weight:700;font-size:7.5px}
+.fi-tela .rt-app .fo .nv{display:flex;justify-content:space-between;align-items:center;margin:0}
+.fi-tela .rt-app .nv u{background:#dc2626;color:#fff;border-radius:3px;padding:2px 5px;font-size:5.5px !important;font-weight:800}
+.fi-tela .rt-app .nv span{display:flex;align-items:center;gap:3px;font-size:6px !important;color:#3f3f46}
+.fi-tela .rt-app .nv span i{width:5px;height:5px;border-radius:50%;background:#22c55e}
+.fi-tela .rt-app .pt{background:#111;color:#fff;border-radius:8px;padding:8px 9px;margin-top:7px}
+.fi-tela .rt-app .pt small{font-size:5.5px !important;letter-spacing:.4px;color:#a1a1aa}
+.fi-tela .rt-app .pt>b{display:block;font-size:13px !important;margin:2px 0 6px}
+.fi-tela .rt-app .pt div{display:grid;grid-template-columns:repeat(3,1fr)}
+.fi-tela .rt-app .pt span{font-size:5.5px !important;color:#a1a1aa}
+.fi-tela .rt-app .pt span b{display:block;color:#fff;font-size:7.5px !important;margin-top:1px}
+.fi-tela .rt-app .ps{margin-top:7px}
+.fi-tela .rt-app .pr{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid #f0f0f0}
+.fi-tela .rt-app .pr>b{display:grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#fde8e8;color:#dc2626;font-size:6.5px !important;flex:none}
+.fi-tela .rt-app .pr.ok>b{background:#dcfce7;color:#15803d}
+.fi-tela .rt-app .pr.ok strong{color:#71717a;text-decoration:line-through}
+.fi-tela .rt-app .pr div{flex:1;min-width:0}
+.fi-tela .rt-app .pr strong{display:block;font-size:7px !important;font-weight:700}
+.fi-tela .rt-app .pr small{display:block;font-size:5.8px !important;color:#52525b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-tela .rt-app .pr>i{font-size:6.5px !important;font-weight:600}
+.fi-tela .rt-app .pr button{height:17px;padding:0 6px !important;border-radius:9px !important;background:#dc2626 !important;color:#fff !important;font-weight:700;font-size:6px !important;white-space:nowrap}
+.fi-tela .rt-app .fo .vr{display:block;width:100%;height:25px;margin-top:8px;border-radius:13px !important;background:#ef2b2b !important;color:#fff !important;font-weight:800;font-size:8px !important}

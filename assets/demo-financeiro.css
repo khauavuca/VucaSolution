@@ -1,0 +1,122 @@
+/* Financeiro para mexer: réplica de Contas à Pagar da Retaguarda (base 800 x 450, tema claro). Usa o painel .dt-ps de demo-totem.css */
+.dt.fi{grid-template-columns:auto minmax(0,1fr);gap:36px;max-width:1400px}
+.fi-rol{position:sticky;top:138px}
+.fi .dt-ap{position:relative;top:0;width:calc(800px*var(--z,1));height:calc(450px*var(--z,1))}
+.fi-dica{display:none}
+.fi-tela{--a:#DC2626;position:absolute;left:0;top:0;width:800px;height:450px;transform:scale(var(--z,1));transform-origin:0 0;border-radius:10px;overflow:hidden;background:#f1f1f1;box-shadow:0 0 0 8px #17171a,0 0 0 9px #3a3a40,0 40px 70px -30px rgba(0,0,0,.55);font-family:Inter,system-ui,sans-serif;color:#222;font-size:6.5px !important;user-select:none;-webkit-tap-highlight-color:transparent}
+.fi-tela *{box-sizing:border-box}
+.fi-tela button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0 !important;min-height:0;box-shadow:none;letter-spacing:0;border-radius:0}
+.fi-tela h6,.fi-tela p{margin:0}
+.fi-tela label{display:block;margin:0}
+.fi-tela .ms{font-size:9px !important;line-height:1}
+.fi-tela small,.fi-tela span,.fi-tela b,.fi-tela i,.fi-tela u,.fi-tela em,.fi-tela p,.fi-tela a,.fi-tela label,.fi-tela button{font-size:inherit !important}
+.fi-tela u{text-decoration:none;font-style:normal}
+.fi-tela i,.fi-tela em{font-style:normal}
+
+.fi-top{position:absolute;left:0;right:0;top:0;height:30px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);display:flex;align-items:center;padding:0 12px;z-index:2}
+.fi-top i{width:20px;height:20px;border-radius:3px;background:#111;color:#fff;display:grid;place-items:center;font-size:5.5px !important;font-weight:800;line-height:1.05;text-align:center}
+.fi-top b{position:absolute;left:50%;transform:translateX(-50%);font-size:11px !important;font-weight:800;letter-spacing:.04em}
+.fi-top span{margin-left:auto;display:flex;gap:10px;color:#555}
+.fi-top .ms{font-size:15px !important}
+.fi-sd{position:absolute;left:0;top:30px;bottom:0;width:35px;background:#1b1b1b;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:10px;color:#fff}
+.fi-sd span{width:23px;height:23px;display:grid;place-items:center;border-radius:50%}
+.fi-sd span.on{background:#3a3a3a}
+.fi-sd .ms{font-size:13px !important}
+.fi-c{position:absolute;left:35px;right:0;top:30px;bottom:0;padding:10px 16px 0 22px}
+.fi-cr{display:block;color:#8a8a8a;margin-bottom:8px}
+
+.fi-bt{display:flex;gap:4px;margin-bottom:8px}
+.fi-bt button{height:17px;padding:0 9px !important;border-radius:3px !important;background:var(--a) !important;color:#fff !important;font-weight:700;display:flex;align-items:center;gap:3px}
+.fi-bt.cl button{background:#fff !important;color:#333 !important;border:1px solid #d5d5d5 !important}
+.fi-bt.cl button.pr{background:var(--a) !important;color:#fff !important;border-color:var(--a) !important}
+.fi-bt.cl button.rd{background:#e11d2e !important;color:#fff !important;border-color:#e11d2e !important}
+.fi-fil{border-radius:4px;background:#e7e7e7;padding:0 10px 8px;margin-bottom:8px}
+.fi-fil em{display:block;margin:0 -10px 6px;padding:5px 10px;border-bottom:1px solid #dadada;font-size:5px !important;font-weight:700;color:#777}
+.fi-fil em u{display:inline-grid;place-items:center;width:8px;height:8px;border-radius:50%;background:#aaa;color:#fff;margin-left:3px}
+.fi-fil>div{display:grid;grid-template-columns:1fr 1fr 1fr 3fr;gap:8px}
+.fi-fil label{font-size:5px !important;color:#888}
+.fi-fil span{display:flex;align-items:center;height:16px;margin-top:3px;padding:0 6px;border:1px solid #cfcfcf;border-radius:3px;background:#fff;font-size:6px !important;color:#222}
+.fi-fil span i{padding:1px 4px;border:1px solid #ddd;border-radius:2px;font-size:5px !important}
+
+.fi-bx{border-radius:5px;background:#fff;padding:8px 10px 0;height:254px;overflow:hidden}
+.fi-rg{display:flex;align-items:center;gap:6px;padding:5px 8px;background:#f4f4f4;border-radius:3px}
+.fi-rg span{padding:3px 7px;background:#fff;border-radius:3px;font-weight:600}
+.fi-rg button{padding:3px 7px !important;border-radius:3px !important;background:#222 !important;color:#fff !important;font-weight:600}
+.fi-lg{display:flex;align-items:center;gap:4px;margin:8px 0 6px 8px;font-size:5px !important;font-weight:700;color:#777}
+.fi-tela u[class^="s-"]{display:inline-block;padding:2px 4px;border-radius:2px;font-size:5px !important;font-weight:700;white-space:nowrap}
+.fi-tela .s-AV{background:#fff3c4;color:#b98900}.fi-tela .s-VH{background:#ffe2c2;color:#d97706}.fi-tela .s-VE{background:#ffd9d9;color:#dc2626}.fi-tela .s-PG{background:#d9f5df;color:#15803d}.fi-tela .s-PC{background:#dbe7fb;color:#1d4ed8}
+.fi-th,.fi-r{display:grid;grid-template-columns:34px 28px 28px 28px 42px 78px 1fr 30px 82px 40px 50px 16px;align-items:center;gap:4px;padding:0 6px}
+.fi-th{height:20px;border-bottom:1px solid #999;font-size:5.2px !important;color:#888}
+.fi-r{height:22px;border-left:2px solid transparent;font-size:6px !important;position:relative}
+.fi-r:nth-child(even){background:#f7f7f7}
+.fi-r>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:6px !important}
+.fi-r>span:last-child{overflow:visible;position:relative}
+.fi-r i{display:inline-block;padding:2px 4px;border:1px solid #e2e2e2;border-radius:2px;font-weight:700;background:#fff}
+.fi-r b{font-weight:700}
+.fi-r .vl{color:#dc2626;text-align:right}
+.fi-r.b-VE{border-left-color:#dc2626}.fi-r.b-VH{border-left-color:#f59e0b}.fi-r.b-AV{border-left-color:#eab308}.fi-r.b-PG{border-left-color:#16a34a}.fi-r.b-PC{border-left-color:#2563eb}
+.fi-r button[data-menu]{width:14px;height:16px;display:grid;place-items:center;color:#555 !important}
+.fi-mn{position:absolute;right:12px;top:-2px;width:66px;background:#fff;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:5;padding:3px 0}
+.fi-mn button{display:flex;align-items:center;gap:5px;width:100%;height:18px;padding:0 8px !important;font-size:6.5px !important;font-weight:600}
+.fi-mn button:hover{background:#f1f1f1 !important}
+.fi-rows p{padding:16px 8px;color:#888;font-size:7px !important}
+.fi-tot{position:absolute;left:22px;right:16px;bottom:0;height:24px;border-radius:5px 5px 0 0;background:#1b1b1b;display:flex;align-items:center;justify-content:space-around;z-index:3}
+.fi-tot button{height:18px;padding:0 6px !important;border-radius:3px !important;color:#fff !important;font-size:6.2px !important}
+.fi-tot button b{font-weight:800}
+.fi-tot button.on{background:var(--a) !important}
+
+/* janela Pagar conta */
+.fi-veu{position:absolute;inset:-30px 0 0 -35px;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:6}
+.fi-jn{width:400px;background:#f4f4f4;border-radius:2px;overflow:hidden}
+.fi-jn h6{display:flex;justify-content:space-between;align-items:center;height:38px;padding:0 12px;background:var(--a);color:#fff;font-size:10px !important;font-weight:700}
+.fi-jn h6 button{color:#fff !important;font-size:12px !important}
+.fi-tela .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 10px 0}
+.fi-tela .g4 .g2{grid-column:span 2}
+.fi-tela label{font-size:6px !important;color:#555}
+.fi-tela label>span{display:flex;align-items:center;height:18px;margin-top:4px;padding:0 6px;border:1px solid #cfcfcf;border-radius:2px;background:#fff;color:#222;white-space:nowrap;overflow:hidden}
+.fi-tela label>span.ro{background:#e9e9e9;color:#777}
+.fi-tela label>span.pm{justify-content:space-between;padding:0}
+.fi-tela .pm button{width:18px;height:16px;font-size:9px !important;color:#555 !important}
+.fi-tela label>span.op{border:0;padding:0;gap:3px;background:none}
+.fi-tela .op button{height:18px;padding:0 7px !important;border:1px solid #cfcfcf !important;border-radius:2px !important;background:#fff !important;font-size:6px !important}
+.fi-tela .op button.on{background:#222 !important;color:#fff !important;border-color:#222 !important}
+.fi-jn .bs{display:flex;gap:5px;padding:12px 10px}
+.fi-jn .bs button{height:19px;padding:0 9px !important;border:1px solid #cfcfcf !important;border-radius:3px !important;background:#fff !important;font-size:6.5px !important;font-weight:700;display:flex;align-items:center;gap:3px}
+.fi-jn .bs button.ok{background:var(--a) !important;color:#fff !important;border-color:var(--a) !important}
+
+/* conta aberta e despesa */
+.fi-cd{background:#fff;border-radius:5px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.fi-cd.bl{display:block}
+.fi-cd h6{margin:6px 0 4px;font-size:8px !important;font-weight:800}
+.fi-cd p{font-size:5.6px !important;color:#666}
+.fi-cd a{text-decoration:underline;font-weight:700;color:#222}
+.fi-cd>div:first-child>u{margin-right:3px;background:#eee;color:#666;display:inline-block;padding:2px 4px;border-radius:2px;font-size:5px !important;font-weight:700}
+.fi-cd:not(.bl)>div:last-child{text-align:right}
+.fi-cd:not(.bl)>div:last-child small{display:block;color:#777;font-size:5.4px !important}
+.fi-cd:not(.bl)>div:last-child b{display:block;font-size:9px !important;font-weight:800;margin:2px 0}
+.fi-cd em{display:block;font-size:6.5px !important;font-weight:600;letter-spacing:.03em;margin-bottom:6px}
+.fi-cd em.m{margin-top:10px}
+.fi-2c{display:grid;grid-template-columns:2.2fr 1fr;gap:8px}
+.fi-2c .fi-cd{text-align:left}
+.fi-cd .tb{display:grid;grid-template-columns:2.4fr 1.6fr .7fr .5fr;gap:6px;padding:5px 6px;font-size:6px !important}
+.fi-cd .tb.h{color:#888;font-size:5.4px !important}
+.fi-cd .tb:not(.h):not(.t){background:#f6f6f6}
+.fi-cd .tb.t{font-weight:800}
+.fi-cd .tb+p{margin-top:5px}
+.fi-cd .pc{display:flex;align-items:center;gap:6px;height:20px;padding:0 6px;border:1px solid #999;border-radius:3px;font-size:6px !important}
+.fi-cd .pc u{margin-left:auto}
+.fi-cd .pg label>span{background:#e9e9e9;color:#777;margin-bottom:5px}
+.fi-cd.fm{padding:8px 12px 10px}
+.fi-cd.fm .g4{padding:0 0 6px}
+.fi-cd.fm>label{display:block}
+.fi-cd .pcs{display:flex;gap:6px;margin-top:2px}
+.fi-cd .pcs span{padding:4px 7px;border:1px solid #cfcfcf;border-radius:3px;font-size:6px !important}
+.fi-cd .pcs b{margin-right:5px}
+.fi-av{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);background:#16161a;color:#fff;border-radius:14px;padding:7px 14px;font-size:8.5px !important;font-weight:700;z-index:8;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.fi-av.on{opacity:1}
+@media (max-width:1000px){
+.dt.fi{grid-template-columns:minmax(0,1fr);gap:22px}
+.fi-rol{position:relative;top:0;justify-self:stretch;width:auto;overflow-x:auto;padding:10px 10px 14px;margin:0 -10px;max-width:calc(100% + 20px)}
+.fi-dica{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:13px !important;color:rgba(29,29,31,.6)}
+.fi-dica .ms{font-size:17px !important}
+}

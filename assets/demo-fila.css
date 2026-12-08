@@ -1,0 +1,135 @@
+/* Fila e reserva para mexer: réplica em HTML da Fila de Espera e das Reservas da Frente de Loja (base 800 x 450, tema escuro). Usa o painel .dt-ps de demo-totem.css */
+.dt.fl{grid-template-columns:auto minmax(0,1fr);gap:36px;max-width:1400px}
+.fl-rol{position:sticky;top:138px}
+.fl .dt-ap{position:relative;top:0;width:calc(800px*var(--z,1));height:calc(450px*var(--z,1))}
+.fl-dica{display:none}
+.fl-tela{--ci:#1cc4f2;--vd:#16a34a;--la:#f5a31a;position:absolute;left:0;top:0;width:800px;height:450px;transform:scale(var(--z,1));transform-origin:0 0;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 8px #17171a,0 0 0 9px #3a3a40,0 40px 70px -30px rgba(0,0,0,.55);font-family:Inter,system-ui,sans-serif;color:#fff;user-select:none;-webkit-tap-highlight-color:transparent}
+.fl-tela *{box-sizing:border-box}
+.fl-tela button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0 !important;min-height:0;box-shadow:none;letter-spacing:0;border-radius:0}
+.fl-tela input{font-family:inherit !important;color:#fff !important;outline:none;margin:0;box-shadow:none !important;min-height:0}
+.fl-tela .ms{font-size:11px !important;line-height:1}
+.fl-tela h6{margin:0}
+.fl-tela small{display:block}
+.fl-tela label{margin:0}
+.fl-tela .alvo{animation:flp 1.4s ease-in-out infinite}
+@keyframes flp{50%{box-shadow:0 0 0 3px rgba(28,196,242,.45)}}
+/* topo */
+.fl-top{position:absolute;left:0;right:0;top:0;height:36px;background:#1f1f1f;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 130px}
+.fl-vt{position:absolute;left:130px;top:11px;color:var(--ci) !important}
+.fl-vt .ms{font-size:15px !important}
+.fl-lg{position:absolute;left:50%;top:4px;transform:translateX(-50%);text-align:center;font-size:4.8px !important;font-weight:700;letter-spacing:.04em;line-height:1}
+.fl-lg i{display:grid;place-items:center;width:15px;height:15px;margin:0 auto 4px;border-radius:3px;background:#000;border:1px solid #333;font-style:normal;font-size:4.4px !important;font-weight:800;line-height:1}
+.fl-tela .ci,.fl-tela .ci .ms{color:var(--ci) !important}
+.fl-tela .ci{font-size:6.5px !important;display:flex;align-items:center;gap:6px}
+.fl-tela .ci .ms{font-size:14px !important}
+.fl-top .cz .ms{font-size:14px !important;color:#6b6b6b}
+/* fila */
+.fl-cab{position:absolute;left:128px;right:132px;top:53px;height:22px;display:flex;align-items:center;gap:5px}
+.fl-cab.m2{top:236px}
+.fl-cab h6{font-size:11.5px !important;font-weight:800;color:var(--ci)}
+.fl-cab>small{display:flex;align-items:center;gap:2px;font-size:6px !important;font-weight:700;margin-right:auto}
+.fl-cab.m2 h6{margin-right:auto}
+.fl-cab>small .ms{font-size:7px !important}
+.fl-cab button{height:21px;padding:0 8px !important;border:1px solid #5a5a5a !important;border-radius:3px;display:flex;align-items:center;gap:4px;font-size:6.6px !important;color:#fff !important}
+.fl-cab button i{font-style:normal;font-weight:800;color:var(--ci)}
+.fl-ls,.fl-ms{position:absolute;left:128px;right:132px;display:grid;gap:2px;align-content:start;overflow-y:auto;scrollbar-width:none}
+.fl-ls{top:84px;height:146px}
+.fl-ms{top:264px;bottom:44px}
+.fl-l{height:27px;background:#262626;border-radius:2px;display:flex;align-items:center;padding:0 8px}
+.fl-l:nth-child(odd){background:#222}
+.fl-l.sel{box-shadow:0 0 0 1px var(--ci) inset}
+.fl-l small{font-size:4.8px !important;color:#9a9a9a;margin-bottom:3px;line-height:1}
+.fl-l b{display:flex;align-items:center;gap:3px;font-size:8.5px !important;font-weight:800;line-height:1;min-height:9px;white-space:nowrap}
+.fl-l b em{font-style:normal;font-size:6px !important;color:#22c55e;margin-left:4px}
+.fl-l b u{text-decoration:none;font-size:5.4px !important;color:var(--la);border:1px solid var(--la);border-radius:2px;padding:1px 3px;margin-left:4px}
+.fl-l .n{width:190px}.fl-l .q{width:92px}.fl-l .e{width:88px}
+.fl-l .a{width:54px}.fl-l .s{width:130px}.fl-l .c{width:150px}
+.fl-l .a .ms{font-size:9px !important}
+.fl-l .s-fe b,.fl-l .s-su b{color:var(--la)}.fl-l .s-li b{color:#22c55e}.fl-l .s-oc b{color:var(--ci)}
+.fl-l .s .ms{font-size:9px !important}
+.fl-l .bs{display:flex;gap:3px;align-items:center}
+.fl-l .bs button{position:relative;width:25px;height:21px;border:1px solid #4a4a4a !important;border-radius:2px;background:#1b1b1b !important;display:grid;place-items:center;color:#fff !important}
+.fl-l .bs button b{font-size:9px !important;min-height:0}
+.fl-l .bs button sup{position:absolute;right:2px;top:1px;font-size:4.5px !important;font-weight:800;line-height:1}
+.fl-l .bs button.on{background:var(--ci) !important;border-color:var(--ci) !important;color:#04222b !important}
+.fl-l .bs button.x{border:0 !important;background:none !important;color:#8a8a8a !important;width:18px}
+.fl-l .bs button.sl{width:auto;padding:0 9px !important;background:var(--ci) !important;border-color:var(--ci) !important;color:#04222b !important;font-size:6.6px !important;font-weight:700 !important}
+.fl-vz{margin:30px 0 0;text-align:center;font-size:8px !important;color:#9a9a9a}
+.fl-pe{position:absolute;left:0;right:0;bottom:0;height:40px;background:#111;border-top:1px solid #222;display:flex;align-items:stretch}
+.fl-pe>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.fl-pe>div.on{background:#262626;border-bottom:1.5px solid var(--ci)}
+.fl-pe b{font-size:11.5px !important;font-weight:500;line-height:1}
+.fl-pe small{font-size:4.6px !important;font-weight:700;color:#bdbdbd;display:flex;align-items:center;gap:1px}
+.fl-pe .ms{font-size:6px !important;color:#22c55e}
+.fl-pe .b2 .ms{color:var(--ci)}.fl-pe .b3 .ms{color:var(--la)}.fl-pe .b5 .ms{color:#bdbdbd}
+.fl-pe .mais{flex:1;display:grid;place-items:center;color:#fff !important}
+.fl-pe .mais .ms{font-size:17px !important;color:#fff}
+/* reservas */
+.fl-rc{position:absolute;left:130px;right:130px;top:50px;display:flex;justify-content:space-between;align-items:flex-start}
+.fl-rc h6{font-size:9px !important;font-weight:700}
+.fl-rc small{font-size:5.4px !important;color:#bdbdbd;margin-top:3px}
+.fl-rc button,.fl-fc .sv{height:17px;padding:0 8px !important;background:var(--ci) !important;color:#04222b !important;border-radius:3px;display:flex;align-items:center;gap:3px;font-size:6px !important;font-weight:700 !important}
+.fl-kp{position:absolute;left:130px;right:130px;top:84px;height:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.fl-kp>div{border:1px solid #333;border-radius:3px;background:#0c0c0c;padding:8px 8px 0}
+.fl-kp small{font-size:4.8px !important;font-weight:700;color:#bdbdbd;letter-spacing:.03em}
+.fl-kp b{display:block;margin:5px 0 3px;font-size:10px !important;font-weight:700;line-height:1}
+.fl-kp b.lj{color:var(--la)}
+.fl-kp b i{font-style:normal;font-size:6px !important}
+.fl-kp span{font-size:5px !important;color:#9a9a9a}
+.fl-ab{position:absolute;left:136px;top:146px;display:flex;gap:14px;font-size:6px !important;color:#bdbdbd}
+.fl-ab b{color:#fff;font-weight:700;border-bottom:1.5px solid var(--ci);padding-bottom:5px}
+.fl-ab i{font-style:normal;margin-left:3px}
+.fl-th{position:absolute;left:130px;right:130px;top:172px;display:grid;grid-template-columns:44px 160px 52px 60px 1fr;padding:0 8px}
+.fl-th small{font-size:4.8px !important;font-weight:700;color:#bdbdbd}
+.fl-rl{position:absolute;left:130px;right:130px;top:184px;bottom:10px;border:1px solid #2a2a2a;border-radius:4px;overflow-y:auto;scrollbar-width:none}
+.fl-rl>div{height:28px;display:grid;grid-template-columns:44px 160px 52px 60px 62px 56px 50px;align-items:center;padding:0 8px;gap:0}
+.fl-rl>div+div{border-top:1px solid #1c1c1c}
+.fl-rl .h{font-family:ui-monospace,Menlo,Consolas,monospace !important;font-size:7px !important;font-weight:700}
+.fl-rl>div>div b{display:block;font-size:6px !important;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-rl>div>div b em{font-style:italic;font-weight:500;color:#bdbdbd}
+.fl-rl>div>div small{font-size:4.8px !important;color:#9a9a9a;margin-top:2px}
+.fl-rl span{font-size:5.6px !important;color:#d0d0d0}
+.fl-rl u{text-decoration:none;font-size:5px !important;font-weight:800;letter-spacing:.03em}
+.fl-rl .s-ac{color:var(--la)}.fl-rl .s-ok{color:#22c55e}.fl-rl .s-sentou{color:var(--ci)}
+.fl-rl button{width:48px;height:15px;border:1px solid #5a5a5a !important;border-radius:3px;font-size:5.6px !important;font-weight:700 !important;color:#fff !important}
+/* formulário de reserva */
+.fl-fc{position:absolute;left:130px;right:130px;top:47px;display:flex;justify-content:space-between}
+.fl-fc>button:first-child{height:17px;padding:0 8px !important;border:1px solid #333 !important;border-radius:3px;display:flex;align-items:center;gap:3px;font-size:6px !important;font-weight:700 !important;color:#fff !important}
+.fl-fm{position:absolute;left:130px;right:130px;top:74px;background:#1c1c1c;border:1px solid #2a2a2a;border-radius:5px;padding:4px 10px 12px}
+.fl-fm>small{margin:9px 0 7px;font-size:4.8px !important;font-weight:700;letter-spacing:.06em;color:#bdbdbd}
+.fl-fm .g{display:flex;gap:8px;padding-bottom:9px;border-bottom:1px solid #2a2a2a}
+.fl-fm .g:last-child{border:0;padding-bottom:0}
+.fl-fm label{display:block;width:98px;font-size:5.4px !important;font-weight:700;color:#fff}
+.fl-fm label.w2{flex:1;width:auto}
+.fl-fm label>span,.fl-fm label>input{display:flex;align-items:center;justify-content:space-between;width:100%;height:21px !important;margin-top:4px;border:1px solid #6a6a6a !important;border-radius:3px !important;background:#262626 !important;padding:0 5px !important;font-size:6.6px !important;font-weight:500}
+.fl-fm .sel{cursor:pointer}
+.fl-tela .stp{display:flex !important;align-items:center;justify-content:space-between;padding:0 3px !important}
+.fl-tela .stp b{font-size:7.5px !important}
+.fl-tela .stp button{width:15px;height:15px;border:1px solid #6a6a6a !important;border-radius:2px;display:grid;place-items:center;color:#fff !important}
+.fl-tela .stp .ms{font-size:9px !important}
+/* janelas */
+.fl-fu{position:absolute;inset:0;background:rgba(0,0,0,.72);z-index:5}
+.fl-jn{position:absolute;left:292px;top:64px;width:216px;background:#3b3b3b;z-index:6;padding:9px 8px 10px}
+.fl-jn h6{font-size:9.5px !important;font-weight:800;color:var(--ci);margin-bottom:6px}
+.fl-jn .x{position:absolute;right:5px;top:5px;width:15px;height:15px;border-radius:50% !important;background:var(--ci) !important}
+.fl-jn label{display:block;margin:6px 0 3px;font-size:5.6px !important;font-weight:700;color:#fff}
+.fl-jn input,.fl-jn .stp{display:block;width:100%;height:19px !important;border:1px solid #777 !important;border-radius:2px !important;background:#2b2b2b !important;padding:0 5px !important;font-size:7px !important}
+.fl-jn input.c1{width:76px}
+.fl-jn .du{display:flex;gap:8px}.fl-jn .du input{width:32px}.fl-jn .du .stp{width:58px}
+.fl-jn .ck{display:flex;align-items:center;gap:5px;margin-top:9px;font-size:6px !important;color:#fff !important}
+.fl-jn .ck i{width:9px;height:9px;border:1px solid #bdbdbd;background:#fff;border-radius:1px;display:grid;place-items:center;color:#111}
+.fl-jn .ck i .ms{font-size:8px !important}
+.fl-jn .sv{margin-top:9px;height:19px;padding:0 9px !important;background:var(--ci) !important;color:#04222b !important;border-radius:2px;font-size:6.6px !important;font-weight:700 !important}
+.fl-cf{position:absolute;left:260px;top:120px;width:280px;background:#fff;color:#16161a;border-radius:8px;z-index:6;padding:16px 16px 12px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.fl-cf p{margin:0 0 14px;font-size:8.5px !important;line-height:1.4;color:#16161a}
+.fl-cf div{display:flex;justify-content:flex-end;gap:6px}
+.fl-cf button{height:21px;padding:0 14px !important;border-radius:11px;font-size:7px !important;font-weight:700 !important;color:#1a56c4 !important;border:1px solid #c9d6f0 !important}
+.fl-cf button.ok{background:#1a56c4 !important;color:#fff !important;border-color:#1a56c4 !important}
+.fl-av{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);background:#fff;color:#16161a;border-radius:14px;padding:7px 14px;font-size:8.5px !important;font-weight:700;z-index:8;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.fl-av.on{opacity:1}
+@media (max-width:1000px){
+.dt.fl{grid-template-columns:minmax(0,1fr);gap:22px}
+.fl-rol{position:relative;top:0;justify-self:stretch;width:auto;overflow-x:auto;padding:10px 10px 14px;margin:0 -10px;max-width:calc(100% + 20px)}
+.fl-dica{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:13px !important;color:rgba(29,29,31,.6)}
+.fl-dica .ms{font-size:17px !important}
+}
