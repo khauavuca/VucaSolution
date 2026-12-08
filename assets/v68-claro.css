@@ -865,3 +865,29 @@ html.sub-on .cp-icons[data-cpi] .cpi-cta{flex:0 0 auto;height:36px !important;pa
   font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
 .p67-cabas button[aria-selected=true]{background:#1d1d1f;color:#fff;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}
 }
+
+/* v111: no celular a barra do topo ganha fundo e contorno (antes era transparente e o texto da página passava por trás),
+   e o botão de agendar sai da barra: fica redondo, flutuando no canto de baixo à direita */
+@media (max-width:980px){
+:root .nav .pill{position:relative;isolation:isolate;background:rgba(255,255,255,.86) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 10px 26px -14px rgba(0,0,0,.35) !important;padding-right:6px !important}
+:root .nav .pill::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+:root .nav .pill .shine{display:none}
+:root .nav .pill .logo,:root .nav .pill .logo .v66-sol{color:#1d1d1f !important}
+:root .nav .pill .menu{margin-left:auto;background:rgba(0,0,0,.06) !important;color:#1d1d1f !important;box-shadow:none !important}
+:root .nav .pill > .btn{position:fixed !important;z-index:60;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));left:auto;top:auto;
+  width:50px !important;height:50px !important;min-width:0;padding:0 !important;margin:0 !important;border-radius:50% !important;display:grid !important;place-items:center;pointer-events:auto;
+  box-shadow:0 10px 24px -8px rgba(185,28,28,.6),0 2px 6px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.25) !important}
+:root .nav .pill > .btn .t,:root .nav .pill > .btn .s{display:none !important}
+:root .nav .pill > .btn .ms{font-size:23px;margin:0}
+/* quando a barra de atalhos prende, a barra do topo sobe mas o botão flutuante continua no lugar */
+html.sub-on .nav{transform:none !important;opacity:1 !important;pointer-events:none !important}
+html.sub-on .nav .pill{background:none !important;box-shadow:none !important;pointer-events:none}
+html.sub-on .nav .pill::before{display:none}
+html.sub-on .nav .pill > :not(.btn){opacity:0;pointer-events:none;transition:opacity .25s}
+}
+@media (max-width:760px){
+/* com o botão flutuante, a barra de atalhos não precisa repetir o "Agendar": sobra a largura toda para os atalhos */
+html.sub-on .cp-icons[data-cpi] .cpi-cta{display:none !important}
+html.sub-on .cp-icons[data-cpi] .in{padding-right:14px !important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+}
