@@ -891,3 +891,13 @@ html.sub-on .nav .pill > :not(.btn){opacity:0;pointer-events:none;transition:opa
 html.sub-on .cp-icons[data-cpi] .cpi-cta{display:none !important}
 html.sub-on .cp-icons[data-cpi] .in{padding-right:14px !important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
 }
+
+/* v132: rodapé mais baixo em tela grande */
+@media (min-width:900px){
+:root footer{padding:28px 0 18px;font-size:14px}
+:root footer h4{font-size:14px;margin-bottom:6px}
+:root footer li{margin:0}
+:root footer a{min-height:24px}
+:root footer .logo svg{height:16px;margin-bottom:8px}
+:root footer .bot{margin-top:16px;padding-top:12px;font-size:13px}
+}
