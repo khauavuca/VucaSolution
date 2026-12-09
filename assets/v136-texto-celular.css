@@ -1,0 +1,36 @@
+/* v136: no celular, textos menores e mais leves em todas as páginas.
+   Não mexe nas telas para mexer (demos) nem nas telas dentro dos aparelhos. */
+@media (max-width:600px){
+  /* títulos */
+  :root :is(h1):not(:is([data-demo],.dt-ap,.dv-s,.fi-tela) *){font-size:28px!important;line-height:1.12!important;letter-spacing:-.02em!important;font-weight:700!important}
+  :root :is(h2):not(:is([data-demo],.dt-ap,.dv-s,.fi-tela) *){font-size:24px!important;line-height:1.15!important;letter-spacing:-.02em!important;font-weight:700!important}
+  :root :is(h1,h2):not(:is([data-demo],.dt-ap,.dv-s,.fi-tela) *) :is(span,em,b,strong):not(.ms){font-size:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important}
+  :root :is(h2).h5-hd :is(.h5-t,.h5-sol){font-size:inherit!important}
+  :root body h3:not(:is([data-demo],.dt-ap,.dv-s,.fi-tela) *){font-size:16.5px!important;line-height:1.25!important;letter-spacing:-.01em!important}
+
+  /* texto corrido e chamadas */
+  :root :is(.p67-lead,.p67-sub,.p67-sub2,.p67-ps,.h44-sub,.h16-sub,.pp-sub,.p65-sub,.h16-alt){font-size:15px!important;line-height:1.5!important}
+  :root .p67-hero p:not(.p67-eb):not(.p67-pr){font-size:15.5px!important}
+  :root summary{font-size:15.5px!important}
+
+  /* selos acima do título */
+  :root :is(.p67-eb,.h44-eb,.v46-eb,.v47-eb,.h51-eb,.c52-eb,.s5-eb,.cfp-n,.p65-eb,.t36-eb){font-size:13px!important}
+
+  /* botões e links de ação */
+  :root :is(a.btn,a.lnk,span.lnk,.p67-sn,.pp-go):not(:is([data-demo],.dt-ap) *){font-size:15px!important}
+
+  /* números grandes */
+  :root :is(.v47-n,.vf4-big,.v46-tot b,b.ct,b.tn){font-size:30px!important;letter-spacing:-.02em!important}
+  :root :is(.p67-fact b,.t96-mk b,.n2-t b,figure.hb figcaption b,.pp-chip.d72 b){font-size:22px!important}
+  :root :is(.tc-card .in b,.pp-res b,.h44-dor b,.g53-ano b){font-size:19px!important}
+  :root :is(.p65-pr,.vm-roi,.v46-st output,.cf-num b){font-size:20px!important}
+  :root p.p67-pr{font-size:21px!important}
+
+  /* sobras */
+  :root :is(.p67-antes,.p67-depois) p{font-size:15.5px!important;line-height:1.45!important}
+  :root .h16-eb{font-size:13.5px!important}
+  :root .h6-card b{font-size:16px!important}
+  :root .p65-q{font-size:15px!important}
+  :root .p65-ln b{font-size:16px!important}
+  :root #contratar.cta-fim h2{font-size:24px!important}
+}
