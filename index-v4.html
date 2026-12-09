@@ -1333,56 +1333,6 @@ footer .ft-leg a:hover{opacity:1}
   .chap.v42.abas .ch-tags{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0}
 }
 </style>
-<style id="v107-produtos">
-/* v107: no celular os cinco produtos ficam numa tela só: botões no topo trocam o produto, em vez de cinco telas empilhadas para rolar */
-@media (max-width:900px){
-  .pp-wrap.abas{padding-top:26px}
-  .pp-abas{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 14px 4px}
-  .pp-abas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;height:70px;padding:0 2px;border:0;border-radius:16px;background:rgba(0,0,0,.05);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);color:rgba(29,29,31,.78);font-family:inherit;font-size:11px;font-weight:600;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
-  .pp-abas button .pp-ico{width:32px;height:32px;border-radius:10px;flex:none}
-  .pp-abas button[aria-selected=true]{background:#1d1d1f;color:#fff;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}
-  .pp-abas button[aria-selected=true] .pp-ico{background:linear-gradient(180deg,#EF4444,#B91C1C)!important}
-  .pp-wrap.abas .pp{display:none;position:relative!important;top:auto!important;min-height:0!important;height:auto!important;box-shadow:none!important;background:none!important}
-  .pp-wrap.abas .pp.sel{display:block}
-  .pp-wrap.abas .pp-in{display:flex;flex-direction:column;gap:14px;padding:18px 18px 34px;min-height:0}
-  .pp-wrap.abas .pp-tx{display:contents}
-  .pp-wrap.abas .pp-k{display:none}
-  .pp-wrap.abas .pp h2{order:1;margin:0;font-size:clamp(24px,6.8vw,30px);line-height:1.08}
-  .pp-wrap.abas .pp-sub{order:2;margin:0;font-size:14.5px;line-height:1.4}
-  .pp-wrap.abas .pz81{order:3}
-  .pp-wrap.abas .pp-vis{order:4;margin:6px 0 4px;width:100%}
-  .pp-wrap.abas .pp-res{order:5;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .pp-wrap.abas .pp-res li{display:flex;flex-direction:column;gap:5px;padding:14px 8px 10px 9px;border-radius:14px}
-  .pp-wrap.abas .pp-res b{font-size:17px}
-  .pp-wrap.abas .pp-res span{font-size:11.5px;line-height:1.3}
-  .pp-wrap.abas .pp-ft{order:6;margin:4px 0 0}
-  .pp-wrap.abas .pp-go{height:48px;font-size:15px}
-  #produtos.abas .pp-in{align-items:stretch!important}
-  #produtos.abas .pp h2,#produtos.abas .pp-sub,#produtos.abas .pp-res{max-width:none!important;width:100%;text-align:left}
-  #produtos.abas .pp h2{font-size:clamp(24px,6.8vw,30px)!important;line-height:1.08!important}
-  #produtos.abas .pp-res{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
-  #produtos.abas .pp-res li{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;padding:14px 8px 10px 9px!important}
-  #produtos.abas .pp-res b{font-size:17px!important;white-space:nowrap}
-  #produtos.abas .pp-res span{font-size:11.5px!important;line-height:1.3}
-  #produtos.abas .pp-vis{height:min(300px,78vw)!important;min-height:0!important;padding-bottom:0!important}
-  #produtos.abas #p-pdv .pp-vis,#produtos.abas #p-delivery .pp-vis,#produtos.abas #p-crm .pp-vis{height:auto!important;padding-bottom:16%!important}
-  /* PDV e Food: as ferramentas viram etiquetas; a dor da escolhida aparece embaixo */
-  #produtos.abas .pz81,#produtos.abas .fz73{order:3;position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important;padding-bottom:50px!important;margin:0!important;max-width:none!important}
-  #produtos.abas .pz81 button,#produtos.abas .fz73 button{position:static!important;overflow:visible!important;display:flex!important;align-items:center!important;gap:8px!important;min-width:0;height:42px;padding:0 8px 0 5px!important;border-radius:13px!important;text-align:left;transform:none!important}
-  #produtos.abas .pz81 .pz-ic,#produtos.abas .fz73 .fz-ic{flex:none;width:30px!important;height:30px!important;border-radius:9px!important}
-  #produtos.abas .pz81 .pz-ic .ms,#produtos.abas .fz73 .fz-ic .ms{font-size:18px!important}
-  #produtos.abas .pz81 .pz-tx,#produtos.abas .fz73 .fz-tx{min-width:0;display:block!important}
-  #produtos.abas .pz81 .pz-tx b,#produtos.abas .fz73 .fz-tx b{display:block;font-size:12.5px!important;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
-  #produtos.abas .pz81 small,#produtos.abas .fz73 small{display:none!important}
-  #produtos.abas .pz81 button.on small,#produtos.abas .fz73 button.on small{display:block!important;position:absolute;left:2px;right:2px;bottom:0;height:42px;margin:0;font-size:13.5px!important;line-height:1.4;font-weight:400;white-space:normal;text-align:left}
-  #produtos.abas .pz81 .pz-bar,#produtos.abas .fz73 .fz-bar{display:none!important}
-  #produtos.abas .crm74{order:3;grid-template-columns:1fr!important;gap:6px!important;margin:0!important;max-width:none!important}
-  #produtos.abas .crm74>div{grid-template-columns:32px 1fr!important;column-gap:10px!important;padding:9px 12px!important;border-radius:13px!important;box-shadow:none!important}
-  #produtos.abas .crm74 .ms{width:32px!important;height:32px!important;border-radius:10px!important;font-size:18px!important}
-  #produtos.abas .crm74 b{font-size:13.5px!important}
-  #produtos.abas .crm74 small{font-size:12.5px!important}
-}
-</style>
 <link rel="stylesheet" href="assets/v120-barra-solta.css" id="v120-barra">
 <script src="assets/v120-barra-solta.js" defer></script>
 </head>
@@ -1988,24 +1938,6 @@ footer .ft-leg a:hover{opacity:1}
     limpa(); if (k === 0) ciclo0(); if (k === 1) ciclo1(); };
   chs.forEach(c => new MutationObserver(mostra).observe(c, { attributes: true, attributeFilter: ["class"] }));
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mostra(); else limpa(); })).observe(sec);
-})();
-</script>
-<script id="v107-produtos-js">
-/* v107: no celular os produtos são botões. O toque troca o produto mostrado; um link para #p-... abre o produto certo */
-(() => {
-  const wrap = document.getElementById("produtos"); if (!wrap || !matchMedia("(max-width:900px)").matches) return;
-  const arts = [...wrap.querySelectorAll(".pp")], rail = [...wrap.querySelectorAll(".pp-rail a")]; if (arts.length < 2) return;
-  wrap.classList.add("abas");
-  const box = document.createElement("div"); box.className = "pp-abas"; box.setAttribute("role", "tablist"); box.setAttribute("aria-label", "Produtos do VUCA");
-  const bs = arts.map((a, k) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
-    const l = rail[k], ic = l && l.querySelector(".pp-ico"), nome = l ? l.textContent.trim() : "Produto " + (k + 1);
-    if (ic) b.appendChild(ic.cloneNode(true)); const t = document.createElement("span"); t.textContent = nome === "VUCA Food" ? nome : nome.replace(/^VUCA\s+/, ""); b.appendChild(t);
-    b.setAttribute("aria-label", nome); b.addEventListener("click", () => set(k)); box.appendChild(b); return b; });
-  wrap.insertBefore(box, arts[0]);
-  const set = k => { arts.forEach((a, j) => a.classList.toggle("sel", j === k)); bs.forEach((b, j) => b.setAttribute("aria-selected", j === k ? "true" : "false")); };
-  const hash = rola => { const k = arts.findIndex(a => "#" + a.id === location.hash); if (k < 0) return false; set(k); if (rola) wrap.scrollIntoView(); return true; };
-  if (!hash(false)) set(0);
-  addEventListener("hashchange", () => hash(true));
 })();
 </script>
 <script id="v106-abas-js">
