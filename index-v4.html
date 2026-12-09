@@ -1335,6 +1335,34 @@ footer .ft-leg a:hover{opacity:1}
 </style>
 <link rel="stylesheet" href="assets/v120-barra-solta.css" id="v120-barra">
 <script src="assets/v120-barra-solta.js" defer></script>
+<style id="v123-pdv-celular">
+/* v123: só na seção do PDV da home, no celular: as quatro ferramentas viram botões pequenos (ícone + nome), a frase da escolhida aparece embaixo,
+   e a imagem sobe para logo depois deles. Assim o toque no botão e a imagem que troca cabem na mesma tela */
+@media (max-width:900px){
+  #p-pdv .pp-in{display:flex!important;flex-direction:column;align-items:stretch;gap:16px}
+  #p-pdv .pp-tx{display:contents}
+  #p-pdv .pp-k{order:0}
+  #p-pdv h2{order:1;margin:0}
+  #p-pdv .pp-sub{order:2;margin:0;font-size:15.5px;line-height:1.4}
+  #p-pdv .pz81{order:3}
+  #p-pdv .pp-vis{order:4;width:100%;margin:2px 0 6px}
+  #p-pdv .pp-res{order:5;margin:0}
+  #p-pdv .pp-ft{order:6;margin:0}
+  #p-pdv .pz81{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important;padding-bottom:48px!important;margin:0!important;max-width:none!important}
+  #p-pdv .pz81 button{position:static!important;overflow:visible!important;display:flex!important;align-items:center!important;gap:6px!important;min-width:0;height:42px;padding:0 6px 0 5px!important;border-radius:13px!important;text-align:left;transform:none!important}
+  #p-pdv .pz81 .pz-ic{flex:none;width:30px!important;height:30px!important;border-radius:9px!important}
+  #p-pdv .pz81 .pz-ic .ms{font-size:18px!important}
+  #p-pdv .pz81 .pz-tx{min-width:0;display:block!important}
+  #p-pdv .pz81 .pz-tx b{display:block;font-size:12px!important;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+  #p-pdv .pz81 small{display:none!important}
+  #p-pdv .pz81 button.on small{display:block!important;position:absolute;left:2px;right:2px;bottom:0;height:40px;margin:0;font-size:13.5px!important;line-height:1.4;font-weight:400;white-space:normal;text-align:left}
+  #p-pdv .pz81 .pz-bar{display:none!important}
+}
+@media (max-width:384px){
+  #p-pdv .pz81 .pz-tx b{font-size:11px!important}
+  #p-pdv .pz81 .pz-ic{width:27px!important;height:27px!important}
+}
+</style>
 </head>
 <body data-page="home" style="--c:#DC2626">
 <nav class="nav" aria-label="Principal">
