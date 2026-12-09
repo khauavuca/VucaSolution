@@ -12,13 +12,13 @@
     ['Cada chave ligada vira um botão na página', 'Salão, Cardápio Digital, Delivery, Retirar na Loja, Pedir na Mesa, Fila de Espera, Papa Fila e Reserva. Com o Salão ou o Delivery ligado e o checklist completo, a casa aparece no marketplace.', 'Em Funcionalidades, ligue o Salão e mais duas chaves.'],
     ['As bolinhas mostram a casa em fotos e vídeos', 'Ambiente, Produto, Bastidores e Clientes, com até 3 fotos ou vídeos em pé cada. A posição com mídia fica No ar.', 'No menu, toque em Destaques e depois num + para enviar.']
   ];
-  var st = { v: 'Inicial', capa: false, tit: 'Sua Casa', nit: 85, f: {}, d: [0, 0, 0, 0], aviso: '', ver: null, fez: {} }, tAv;
+  var st = { v: 'Inicial', aba: 'edit', capa: false, tit: 'Sua Casa', nit: 85, f: {}, d: [0, 0, 0, 0], aviso: '', ver: null, fez: {} }, tAv;
   var ms = function (i) { return '<span class="ms f">' + i + '</span>'; };
   var esc = function (t) { return t.replace(/[<>&"]/g, ''); };
   var feito = function (k) { return k === 'capa' ? st.capa : k === 'titulo' ? !!st.tit.trim() : k === 'func' ? FN.some(function (x) { return st.f[x[0]]; }) : true; };
   var pct = function () { return Math.round(CK.filter(function (c) { return feito(c[0]); }).length / CK.length * 100); };
 
-  raiz.classList.add('fi');
+  raiz.classList.add('fi'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela vt" role="application" aria-label="Tela de demonstração de Parâmetros, Vuca Food"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
@@ -59,7 +59,9 @@
     var m = tela.querySelector('.vt-m'), y = guarda && m ? m.scrollTop : 0;
     tela.innerHTML = '<div class="vt-rl"><b>VU<br>CA</b>' + ['home', 'receipt_long', 'payments', 'inventory_2', 'groups', 'two_wheeler', 'campaign', 'settings'].map(function (i, k) { return '<i class="' + (k === 7 ? 'on' : '') + '">' + ms(i) + '</i>'; }).join('') + '</div>' +
       '<div class="vt-b"><div class="vt-bc">Parâmetros <span>›</span> Vuca Food<b>' + ms('storefront') + 'SUA CASA' + ms('expand_more') + '</b></div>' + check() +
-      '<div class="vt-g"><nav class="vt-mn"><b>Meu Vuca Food' + ms('expand_more') + '</b>' + MENU.map(function (x) { return '<button class="' + (st.v === x ? 'on' : '') + '" data-mn="' + x + '">' + x + '</button>'; }).join('') + '<b>Pedidos</b><b>Frete</b><b>Salão' + ms('chevron_right') + '</b><b>Avançado' + ms('chevron_right') + '</b></nav>' +
+      // celular: as três colunas viram abas (Inicial, Destaques e Prévia); no computador esta barra fica escondida
+      '<div class="vt-abas">' + ['Inicial', 'Destaques'].map(function (x) { return '<button class="' + (st.aba === 'edit' && st.v === x ? 'on' : '') + '" data-mn="' + x + '">' + ms(x === 'Inicial' ? 'tune' : 'auto_stories') + x + '</button>'; }).join('') + '<button class="' + (st.aba === 'prev' ? 'on' : '') + '" data-vaba="prev">' + ms('smartphone') + 'Prévia</button></div>' +
+      '<div class="vt-g" data-aba="' + st.aba + '"><nav class="vt-mn"><b>Meu Vuca Food' + ms('expand_more') + '</b>' + MENU.map(function (x) { return '<button class="' + (st.v === x ? 'on' : '') + '" data-mn="' + x + '">' + x + '</button>'; }).join('') + '<b>Pedidos</b><b>Frete</b><b>Salão' + ms('chevron_right') + '</b><b>Avançado' + ms('chevron_right') + '</b></nav>' +
       '<div class="vt-m">' + (st.v === 'Destaques' ? destaques() : inicial()) + '</div>' + previa() + '</div></div><div class="fi-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     m = tela.querySelector('.vt-m'); if (y) m.scrollTop = y;
     passos();
@@ -74,8 +76,9 @@
     var d = t.dataset, guarda = true, ir = null;
     if ('passo' in d) { st.ver = +d.passo; passos(); return; }
     st.ver = null;
-    if ('ck' in d) { st.v = 'Inicial'; ir = d.ck === 'capa' || d.ck === 'logo' ? 'capa' : d.ck === 'titulo' ? 'titulo' : d.ck === 'func' ? 'func' : null; if (!ir) aviso('No sistema, este atalho leva a ' + (d.ck === 'texto' || d.ck === 'end' ? 'Sobre' : d.ck === 'hora' ? 'Horário' : d.ck === 'pag' ? 'Pagamento' : 'Frete') + '. Aqui ele já está pronto.'); }
-    else if ('mn' in d) { if (d.mn === 'Inicial' || d.mn === 'Destaques') { st.v = d.mn; guarda = false; } else aviso(d.mn + ' existe no sistema. Esta demonstração abre Inicial e Destaques.'); }
+    if ('vaba' in d) { st.aba = d.vaba; guarda = false; }
+    else if ('ck' in d) { st.v = 'Inicial'; st.aba = 'edit'; ir = d.ck === 'capa' || d.ck === 'logo' ? 'capa' : d.ck === 'titulo' ? 'titulo' : d.ck === 'func' ? 'func' : null; if (!ir) aviso('No sistema, este atalho leva a ' + (d.ck === 'texto' || d.ck === 'end' ? 'Sobre' : d.ck === 'hora' ? 'Horário' : d.ck === 'pag' ? 'Pagamento' : 'Frete') + '. Aqui ele já está pronto.'); }
+    else if ('mn' in d) { if (d.mn === 'Inicial' || d.mn === 'Destaques') { st.v = d.mn; st.aba = 'edit'; guarda = false; } else aviso(d.mn + ' existe no sistema. Esta demonstração abre Inicial e Destaques.'); }
     else if ('capa' in d) { st.capa = d.capa === '1'; if (st.capa) { st.fez.capa = 1; aviso('Foto de capa enviada. O checklist e a prévia já mudaram.'); } }
     else if ('fn' in d) { st.f[d.fn] = !st.f[d.fn]; if (st.f.salao && FN.filter(function (x) { return st.f[x[0]]; }).length >= 3) st.fez.func = 1; }
     else if ('da' in d) { st.d[+d.da]++; st.fez.dest = 1; aviso(DS[+d.da][0] + ': mídia enviada e no ar. A bolinha apareceu na prévia.'); }

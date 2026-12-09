@@ -98,3 +98,9 @@
 .fdl .pf-tela .fd-fl{display:flex;align-items:center;justify-content:center;gap:7px;width:calc(100% - 24px);margin:12px 12px 0;background:#fff}
 .fdl .fd-fl .ms{font-size:17px !important}
 @media (max-width:900px){.fdl .zp-col{display:flex;flex-direction:column}.fdl .zp-col .zp-dm{order:2;margin:26px 0 0}}
+
+/* v123: no celular a faixa da loja fica logo abaixo do celular; o aviso sai embaixo da tela, perto dela, para ser visto sem rolar */
+@media (max-width:700px){
+  .fdl .cd-av{top:auto;bottom:78px;transform:translateY(6px);font-size:12.5px !important;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+  .fdl .cd-av.on{transform:none}
+}

@@ -156,3 +156,38 @@
 .slp .sl-pg em{display:block;margin-top:6px;font-style:normal;font-size:12px !important;font-weight:600}
 .slp .sl-av{position:absolute;left:18px;right:18px;top:60px;padding:10px 13px;border-radius:12px;background:#17171a;color:#fff;font-size:11.5px !important;line-height:1.4;text-align:center;opacity:0;transform:translateY(-6px);transition:.25s;pointer-events:none;z-index:6}
 .slp .sl-av.on{opacity:1;transform:none}
+
+/* ===== v121: versão de celular. O app já é de celular: aparece em tamanho real, sem escala; a faixa da loja fica logo abaixo ===== */
+@media (max-width:700px){
+.slp .zp-col{width:100%}
+.slp .dt-ap{width:100%;height:auto;display:flex;justify-content:center}
+.slp .zp-col .zp-dm{margin:20px 0 0}
+.slp .zp-dm button{min-height:40px;font-size:13px !important}
+.slp .zp-dm .sl-al button{min-height:44px}
+/* os 7 dias cabem na largura, sem correr para o lado */
+.slp .sl-di{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0;padding:0;overflow:visible}
+.slp .pf-tela .sl-di button{width:auto;height:58px}
+/* textos de apoio que não servem para usar a demo */
+.slp .sl-cd small,.slp .pf-sh .sl-cv p{display:none}
+/* letras mínimas de celular */
+.slp .sl-di small,.slp .sl-cp small,.slp .sl-vv>p,.slp .sl-vv>p small,.slp .sl-vv>div small,.slp .sl-pg>small,.slp .pf-sh .sl-cv small,.slp .sl-rs small{font-size:10.5px !important}
+.slp .sl-cb small,.slp .sl-id p,.slp .sl-mr small,.slp .sl-tr small,.slp .sl-vv em,.slp .sl-pt small,.slp .sl-pg .c small,.slp .sl-ok small{font-size:11.5px !important}
+.slp .sl-ok p{font-size:12px !important}
+.slp .sl-sc h6{font-size:14px !important}
+/* áreas de toque maiores */
+.slp .pf-tela .sl-ho button{height:40px;font-size:13px !important}
+.slp .pf-tela .sl-am{height:46px;font-size:12.5px !important}
+.slp .pf-tela .sl-pe button{width:38px;height:38px}
+.slp .pf-tela .sl-md button{height:34px}
+.slp .pf-tela .sl-vv>div button{height:40px;font-size:13px !important}
+.slp .pf-tela .sl-ac button{height:46px;font-size:13px !important}
+.slp .pf-tela .sl-pri,.slp .pf-tela .sl-sec{height:48px;font-size:14px !important}
+.slp .pf-tela .sl-lk{min-height:40px}
+.slp .pf-tela .sl-mr button{min-height:36px;padding:0 4px}
+}
+
+/* v123: no celular a faixa da loja fica logo abaixo do celular; o aviso sai embaixo da tela, perto dela, para ser visto sem rolar */
+@media (max-width:700px){
+  .slp .sl-av{top:auto;bottom:78px;transform:translateY(6px);font-size:12.5px !important;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+  .slp .sl-av.on{transform:none}
+}

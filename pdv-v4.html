@@ -516,7 +516,7 @@ html.v59-on{overflow:hidden}
       av.querySelector(".ms").textContent = e[1]; av.querySelector("b").textContent = e[2]; av.querySelector("em").textContent = e[3];
       const sr = st.getBoundingClientRect(), dr = d.querySelector(".h44-dv").getBoundingClientRect(), w = av.offsetWidth, h = av.offsetHeight;
       let x = dr.left - sr.left + dr.width / 2 - w / 2; x = Math.max(0, Math.min(sr.width - w, x));
-      av.style.left = x + "px"; av.style.top = Math.max(-h - 6, dr.top - sr.top - h - 10) + "px";
+      av.style.left = x + "px"; av.style.top = Math.max(innerWidth <= 999 ? 6 : -h - 6, dr.top - sr.top - h - 10) + "px";
       av.classList.add("on");
     }, 260);
     i++; };

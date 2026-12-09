@@ -111,3 +111,119 @@
 .fi-tela.pg .gdd button.on{border-color:#DC2626 !important;background:#fef2f2 !important;box-shadow:0 0 0 1px #DC2626 !important;color:#33333a}
 .fi-tela.pg .gdd button.on b{color:#DC2626}
 .fi-tela.pg .gmt .gob{margin-top:8px}
+
+/* ===== v121: versão de celular. Tela em pé, menu do programa vira abas no topo, uma coluna ===== */
+@media (max-width:700px){
+.fi.fi-cel .fi-tela.pg{flex-direction:column}
+.fi.fi-cel .fi-tela.pg .fi-av{top:56px}
+/* barra de ícones e abas do CRM saem (só enfeite; o caminho no topo já diz onde está) */
+.fi.fi-cel .fi-tela.pg .pg-rl,.fi.fi-cel .fi-tela.pg .pg-ab{display:none}
+.fi.fi-cel .fi-tela.pg .pg-b{flex:1;min-height:0;padding:0}
+.fi.fi-cel .fi-tela.pg .pg-bc{height:52px;padding:0 18px;gap:6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-size:14px !important;font-weight:600;color:#33333a;white-space:nowrap;overflow:hidden;position:relative;z-index:1}
+.fi.fi-cel .fi-tela.pg .pg-bc span{color:#b0b0b8}
+/* nome do programa e status; o voltar e a contagem saem */
+.fi.fi-cel .fi-tela.pg .pg-hd{gap:8px;margin:0;padding:12px 14px 6px;font-size:12px !important}
+.fi.fi-cel .fi-tela.pg .pg-hd>button,.fi.fi-cel .fi-tela.pg .pg-hd>span{display:none}
+.fi.fi-cel .fi-tela.pg .pg-hd>b{margin:0;font-size:16px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi.fi-cel .fi-tela.pg .pg-hd u{flex:none;padding:4px 8px;border-radius:6px;font-size:10px !important}
+/* menu lateral vira abas no topo; Relatórios (só aviso) sai */
+.fi.fi-cel .fi-tela.pg .pg-cx{flex-direction:column;border-radius:0;background:none}
+.fi.fi-cel .fi-tela.pg .pg-sd{flex:none;width:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 14px 10px;background:none;border:0}
+.fi.fi-cel .fi-tela.pg .pg-sd button{flex:none;width:auto;height:38px;padding:0 14px !important;border-radius:19px !important;background:#fff !important;font-size:13px !important;font-weight:600;gap:6px}
+.fi.fi-cel .fi-tela.pg .pg-sd button.on{background:#DC2626 !important;color:#fff !important;box-shadow:none !important}
+.fi.fi-cel .fi-tela.pg .pg-sd button[data-fora]{display:none}
+.fi.fi-cel .fi-tela.pg .pg-sd i{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ececef;font-size:11px !important;line-height:18px;text-align:center;color:#55555c}
+.fi.fi-cel .fi-tela.pg .pg-sd button.on i{background:rgba(255,255,255,.25);color:#fff}
+.fi.fi-cel .fi-tela.pg .pg-m{flex:1;min-height:0;padding:0 12px 14px;scrollbar-width:none}
+.fi.fi-cel .fi-tela.pg .gbx{padding:12px;border-radius:12px;background:#fff}
+.fi.fi-cel .fi-tela.pg .gvz{padding:20px 8px;font-size:13px !important}
+
+/* painel */
+.fi.fi-cel .fi-tela.pg .gln{display:none}
+.fi.fi-cel .fi-tela.pg .gal{gap:8px;margin:0 0 8px;padding:10px 12px;border-radius:10px;font-size:12px !important;line-height:1.4}
+.fi.fi-cel .fi-tela.pg .gal .ms{font-size:20px !important}
+.fi.fi-cel .fi-tela.pg .kp{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px;scroll-snap-type:x mandatory}
+.fi.fi-cel .fi-tela.pg .kp span{flex:none;min-width:120px;padding:9px 11px;border-radius:10px;background:#fff;scroll-snap-align:start}
+.fi.fi-cel .fi-tela.pg .kp small{margin-bottom:4px;font-size:9.5px !important}
+.fi.fi-cel .fi-tela.pg .kp b{font-size:17px !important}
+.fi.fi-cel .fi-tela.pg .kp em{margin-top:3px;font-size:10px !important}
+.fi.fi-cel .fi-tela.pg .g2{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.fi.fi-cel .fi-tela.pg .gtt{flex-wrap:wrap;gap:8px}
+.fi.fi-cel .fi-tela.pg .gtt b{font-size:15px !important}
+.fi.fi-cel .fi-tela.pg .pg-bu{flex:1 1 100%;width:auto;height:40px;padding:0 12px;border-radius:9px;font-size:14px !important}
+.fi.fi-cel .fi-tela.pg .gch{gap:6px;margin-top:10px}
+.fi.fi-cel .fi-tela.pg .gch button{height:36px;padding:0 12px !important;border-radius:18px !important;font-size:12.5px !important}
+/* membros: cada linha vira um cartão */
+.fi.fi-cel .fi-tela.pg .gmb{margin-top:10px}
+.fi.fi-cel .fi-tela.pg .gth{display:none}
+.fi.fi-cel .fi-tela.pg .gtr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm sd" "ft vc";gap:4px 10px;padding:10px 4px;font-size:13px !important}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(1){grid-area:nm;min-width:0}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(1) b{font-size:14px !important}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(1) small{display:none}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(2){grid-area:sd;text-align:right}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(2) b{font-size:15px !important;font-weight:700}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(3){grid-area:ft;font-size:12px !important;color:#77777e}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(3)::before{content:"Faltam ";color:#a0a0a8}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(4){grid-area:vc;text-align:right;font-size:12px !important}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(4)::before{content:"Vence ";color:#a0a0a8}
+.fi.fi-cel .fi-tela.pg .gtr u{padding:3px 8px;font-size:11px !important}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(3):has(u)::before{content:none}
+.fi.fi-cel .fi-tela.pg .gtr>span:nth-child(4):not(:has(b)){visibility:hidden}
+/* regras em vigor */
+.fi.fi-cel .fi-tela.pg .gr>p:not(.gtt){margin-top:9px;font-size:13px !important}
+.fi.fi-cel .fi-tela.pg .gr small{font-size:12px !important}
+.fi.fi-cel .fi-tela.pg .gr button{justify-content:center;width:100%;height:44px;margin-top:12px;border:1px solid #e4e4e8 !important;border-radius:11px !important;font-size:14px !important;gap:6px}
+.fi.fi-cel .fi-tela.pg .gr button .ms{font-size:18px !important}
+
+/* configuração: campos em 2 colunas, textos de apoio longos saem */
+.fi.fi-cel .fi-tela.pg h6{margin:18px 0 8px;font-size:15px !important}
+.fi.fi-cel .fi-tela.pg h6:first-child{margin-top:0}
+.fi.fi-cel .fi-tela.pg h6 i,.fi.fi-cel .fi-tela.pg .gfx i{display:none}
+.fi.fi-cel .fi-tela.pg .gcf h6:nth-of-type(n+6),.fi.fi-cel .fi-tela.pg .gcf .gob{display:none}
+.fi.fi-cel .fi-tela.pg .gl2,.fi.fi-cel .fi-tela.pg .gl4.gv{grid-template-columns:minmax(0,1fr);gap:10px}
+.fi.fi-cel .fi-tela.pg .gl4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.fi.fi-cel .fi-tela.pg .gl4.gv{margin-bottom:10px}
+.fi.fi-cel .fi-tela.pg .gl4.gv~.gl4.gv>div.gcm{font-size:0 !important}
+.fi.fi-cel .fi-tela.pg .gl4.gv~.gl4.gv>div.gcm .gsw{margin-top:0}
+.fi.fi-cel .fi-tela.pg .gcm{font-size:11px !important;line-height:1.3;min-width:0}
+.fi.fi-cel .fi-tela.pg .gcm>i{font-size:11px !important}
+.fi.fi-cel .fi-tela.pg .gcm>input,.fi.fi-cel .fi-tela.pg .gcm>select,.fi.fi-cel .fi-tela.pg .gfx{height:44px;margin-top:5px;padding:0 12px;border-radius:10px;font-size:15px !important}
+.fi.fi-cel .fi-tela.pg .gcm>select{padding:0 8px;font-size:13px !important}
+.fi.fi-cel .fi-tela.pg .gfx b{font-size:15px !important}
+.fi.fi-cel .fi-tela.pg .gsw{flex-direction:column;align-items:stretch;gap:8px;margin-top:5px}
+.fi.fi-cel .fi-tela.pg .gtg{gap:10px;min-height:44px;padding:6px 12px !important;border:1px solid #e4e4e8 !important;border-radius:10px !important;font-size:13px !important;line-height:1.3}
+.fi.fi-cel .fi-tela.pg .gtg.on{border-color:#fca5a5 !important;background:#fef2f2 !important}
+.fi.fi-cel .fi-tela.pg .gtg i{width:34px;height:20px;border-radius:10px}
+.fi.fi-cel .fi-tela.pg .gtg i::after{top:2px;left:2px;width:16px;height:16px}
+.fi.fi-cel .fi-tela.pg .gtg.on i::after{transform:translateX(14px)}
+.fi.fi-cel .fi-tela.pg .gcb{margin-top:10px;font-size:12px !important;line-height:1.4}
+.fi.fi-cel .fi-tela.pg .gsm{gap:8px;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:12.5px !important;line-height:1.5}
+.fi.fi-cel .fi-tela.pg .gsm .ms{font-size:18px !important}
+/* Salvar sempre à vista, preso embaixo */
+.fi.fi-cel .fi-tela.pg .gcf .gsv{position:sticky;bottom:12px;z-index:2;width:100%;justify-content:center;margin-top:18px;box-shadow:0 -14px 12px 0 #fff,0 14px 0 12px #fff !important}
+.fi.fi-cel .fi-tela.pg .gsv,.fi.fi-cel .fi-tela.pg .gnb{height:48px;padding:0 16px !important;border-radius:12px !important;font-size:15px !important;gap:6px}
+.fi.fi-cel .fi-tela.pg .gsv .ms,.fi.fi-cel .fi-tela.pg .gnb .ms{font-size:22px !important}
+
+/* recompensas */
+.fi.fi-cel .fi-tela.pg .gtp{flex-wrap:wrap;gap:8px;font-size:12px !important}
+.fi.fi-cel .fi-tela.pg .gtp .gnb{flex:1 1 100%;justify-content:center}
+.fi.fi-cel .fi-tela.pg .gfm{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:10px}
+.fi.fi-cel .fi-tela.pg .geq{grid-row:auto;font-size:12.5px !important;line-height:1.45}
+.fi.fi-cel .fi-tela.pg .gfm .gsv{width:100%;justify-content:center}
+.fi.fi-cel .fi-tela.pg .grw{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.fi.fi-cel .fi-tela.pg .grw>div{gap:10px;padding:10px 6px 10px 10px;border-radius:12px;background:#fff}
+.fi.fi-cel .fi-tela.pg .grw i{width:48px;height:48px;border-radius:9px}
+.fi.fi-cel .fi-tela.pg .grw i .ms{font-size:24px !important}
+.fi.fi-cel .fi-tela.pg .grw b{font-size:14px !important}
+.fi.fi-cel .fi-tela.pg .grw small{font-size:11px !important;line-height:1.3}
+.fi.fi-cel .fi-tela.pg .grw em{font-size:14px !important}
+.fi.fi-cel .fi-tela.pg .grw button{width:40px;height:40px;display:grid;place-items:center}
+.fi.fi-cel .fi-tela.pg .grw button .ms{font-size:22px !important}
+
+/* multiplicadores: botões grandes */
+.fi.fi-cel .fi-tela.pg .gdd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fi.fi-cel .fi-tela.pg .gdd button{min-width:0;height:60px;justify-content:center;gap:3px;padding:0 !important;border-radius:11px !important;font-size:12px !important}
+.fi.fi-cel .fi-tela.pg .gdd button.gw{grid-column:1/-1;justify-content:space-between;height:48px;padding:0 14px !important;font-size:13px !important}
+.fi.fi-cel .fi-tela.pg .gdd b{font-size:17px !important}
+.fi.fi-cel .fi-tela.pg .gmt .gob{margin-top:12px;font-size:12px !important;line-height:1.4}
+}

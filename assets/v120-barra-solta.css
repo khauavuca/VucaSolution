@@ -30,3 +30,8 @@ html .nav .btn,html .nav .btn.red{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),
 html .nav .menu{background:rgba(255,255,255,.75);color:#1d1d1f;
   -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
   box-shadow:0 4px 14px rgba(0,0,0,.12),inset 0 0 0 1px rgba(0,0,0,.05)}
+
+/* v133: no celular, o "Quero" da barra de produto não fica embaixo do botão redondo de agenda */
+@media (max-width:900px){
+  html .p67-sub-in{padding-right:76px}
+}

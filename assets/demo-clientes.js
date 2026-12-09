@@ -44,7 +44,7 @@
   var lista = function () { return base().filter(function (c) { return G.every(function (g) { return !st.f[g[1]] || tem(c, g[1], st.f[g[1]]); }); }); };
   var nF = function () { return Object.keys(st.f).filter(function (k) { return st.f[k]; }).length; };
 
-  raiz.classList.add('fi');
+  raiz.classList.add('fi'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela cl" role="application" aria-label="Tela de demonstração da Base de Clientes"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
@@ -71,11 +71,13 @@
   }
   function mostra(guarda) {
     var m = tela.querySelector('.cl-m'), y = guarda && m ? m.scrollTop : 0;
+    var fx = [].map.call(tela.querySelectorAll('.cds'), function (c) { return c.scrollLeft; }); // celular: as faixas de cards ficam onde estavam
     tela.innerHTML = '<div class="cl-rl"><b>VU<br>CA</b>' + ['storefront', 'receipt_long', 'payments', 'shopping_basket', 'groups', 'two_wheeler', 'verified', 'loyalty'].map(function (i, k) { return '<i class="' + (k === 7 ? 'on' : '') + '">' + ms(i) + '</i>'; }).join('') + '</div>' +
       '<div class="cl-b"><div class="cl-bc">CRM <span>›</span> Base de Clientes</div><div class="cl-ab">' + ['Dashboard', 'Inteligência da Base', 'Clientes', 'Campanhas', 'Pontos', 'Leads', 'Reservas'].map(function (a) { return '<button class="' + (a === 'Clientes' ? 'on' : '') + '" data-aba="' + a + '">' + a + '</button>'; }).join('') + '</div>' +
       '<div class="cl-fi"><label>UNIDADE<span><u>SUA CASA ×</u></span></label><label class="fo">ORIGEM<select class="cl-or" aria-label="Origem">' + [['todos', 'TODOS'], ['loja', 'LOJA'], ['delivery', 'DELIVERY'], ['omni', 'OMNI']].map(function (o) { return '<option value="' + o[0] + '"' + (st.org === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label><label class="fb">BUSCAR<input class="cl-bu" placeholder="NOME, TELEFONE OU E-MAIL" value="' + st.q.replace(/[<>&"]/g, '') + '" aria-label="Buscar cliente"></label><label class="fr">RECORTE' + (st.rec ? '<span class="rc"><u>' + ms('bookmark') + st.rec + '</u></span>' : '<span><button data-fora="rec">+ Adicionar recorte</button></span>') + '</label></div>' +
       '<div class="cl-m">' + miolo() + '</div></div>' + ficha() + '<div class="fi-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     m = tela.querySelector('.cl-m'); if (y) m.scrollTop = y;
+    [].forEach.call(tela.querySelectorAll('.cds'), function (c, i) { if (fx[i]) c.scrollLeft = fx[i]; });
     passos();
   }
   function passos() {

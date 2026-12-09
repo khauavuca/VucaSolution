@@ -27,7 +27,7 @@
   var menorRec = function () { var l = st.rec.map(function (r) { return r[2]; }); if (st.c.desc) l.push(st.c.rmin); return l.length ? Math.min.apply(null, l) : 0; };
   var nMult = function () { return st.md.filter(function (m) { return m > 1; }).length + (st.mh > 1 ? 1 : 0) + CAN.filter(function (k) { return st.mc[k[0]] > 1; }).length; };
 
-  raiz.classList.add('fi');
+  raiz.classList.add('fi'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela pg" role="application" aria-label="Tela de demonstração do Programa de pontos"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
@@ -96,6 +96,8 @@
       '<div class="pg-cx"><div class="pg-sd">' + MENU.map(function (x) { return '<button class="' + (st.v === x[0] ? 'on' : '') + '" data-ir="' + x[0] + '">' + x[1] + (x[0] === 'recomp' ? '<i>' + st.rec.length + '</i>' : '') + '</button>'; }).join('') + '<button data-fora="rel">Relatórios</button></div>' +
       '<div class="pg-m">' + (st.v === 'painel' ? painel() : st.v === 'config' ? config() : st.v === 'recomp' ? recomp() : mult()) + '</div></div></div><div class="fi-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     m = tela.querySelector('.pg-m'); if (y) m.scrollTop = y;
+    var ab = tela.querySelector('.pg-sd'), on = ab.querySelector('.on'); // celular: o menu vira abas que correm para o lado; a aba aberta fica à vista
+    if (on && ab.scrollWidth > ab.clientWidth) ab.scrollLeft = on.offsetLeft - ab.offsetLeft - 14;
     passos();
   }
   function passos() {

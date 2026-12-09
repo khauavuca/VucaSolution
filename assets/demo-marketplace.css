@@ -184,3 +184,32 @@
 .mkp .mk-ba .mk-ic{height:120px}
 .mkp .mk-pc .mk-ic{width:84px;height:84px;border-radius:11px;flex:none}
 .mkp .mk-pf .avs .mk-ic .ms{font-size:30px !important;color:rgba(255,255,255,.5)}
+
+/* ===== v121: versão de celular. O app já é de celular: aparece em tamanho real, sem escala, e com menos texto de apoio ===== */
+@media (max-width:700px){
+.dt.mkp .dt-ap{width:100%;height:auto;display:flex;justify-content:center}
+/* textos de apoio que não servem para usar a demo */
+.mkp .mk-oi small,.mkp .mk-h small,.mkp .mk-rv>span,.mkp .mk-pf .ln:first-of-type small,.mkp .mk-pf .pr small{display:none}
+/* letras mínimas de celular */
+.mkp .mk-tl b,.mkp .mk-vt b{font-size:11.5px !important}
+.mkp .mk-tl small,.mkp .mk-sg button,.mkp .mk-ct button,.mkp .mk-pf .nu small,.mkp .mk-pf .ds button{font-size:10.5px !important}
+.mkp .pf-tela .mk-nv button{font-size:10px !important}
+.mkp .mk-h b{font-size:16.5px !important}
+.mkp .pf-tela .mk-h button{font-size:12px !important;min-height:32px}
+.mkp .mk-ba small,.mkp .mk-re small,.mkp .mk-pc small,.mkp .mk-pf .id p{font-size:11.5px !important}
+.mkp .mk-re b,.mkp .mk-ba b{font-size:14px !important}
+/* áreas de toque maiores */
+.mkp .pf-tela .mk-bq{height:42px;font-size:13px !important}
+.mkp .pf-tela .mk-md button{height:34px;font-size:13px !important}
+.mkp .pf-tela .mk-fi button{height:34px;font-size:12px !important}
+.mkp .pf-tela .mk-vo button{height:38px;font-size:13px !important}
+.mkp .pf-tela .mk-pc button{height:40px;font-size:13px !important}
+.mkp .pf-tela .mk-pf .bt button{height:44px;font-size:13px !important}
+.mkp .pf-tela .mk-pf .sg{width:42px;height:42px}
+.mkp .pf-tela .mk-mf .x{width:42px;height:42px}
+.mkp .pf-tela .mk-mf .ls{height:42px}
+.mkp .pf-tela .mk-ed{padding:14px 12px}
+.mkp .mk-nr{font-size:12px !important}
+/* a tela pode ficar mais estreita que o mapa (360px): corta sem deixar rolar para o lado */
+.mkp .pf-tela,.mkp .mk-mf{overflow:clip}
+}

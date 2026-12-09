@@ -116,3 +116,119 @@
 .fi-tela.vt .ph .ln small{display:block;font-size:4.5px !important;color:#8a8a91}
 .fi-tela.vt .ph .ln .ms,.fi-tela.vt .ph .bt .ms{font-size:7px !important}
 .fi-tela.vt .ph .sem{margin:8px 9px 0;font-size:5px !important;line-height:1.4;color:#a0a0a8;text-align:center}
+
+/* abas do celular: fora do celular ficam escondidas (v121) */
+.fi-tela.vt .vt-abas{display:none}
+
+/* ===== v121: versão de celular. Tela em pé, abas Inicial / Destaques / Prévia, checklist só com o que falta ===== */
+@media (max-width:700px){
+.fi.fi-cel .fi-tela.vt{flex-direction:column}
+.fi.fi-cel .fi-tela.vt .fi-av{top:56px}
+/* barra de ícones sai (só enfeite) */
+.fi.fi-cel .fi-tela.vt .vt-rl{display:none}
+.fi.fi-cel .fi-tela.vt .vt-b{flex:1;min-height:0;padding:0}
+.fi.fi-cel .fi-tela.vt .vt-bc{height:52px;padding:0 18px;gap:6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-size:14px !important;font-weight:600;color:#33333a;white-space:nowrap;position:relative;z-index:1}
+.fi.fi-cel .fi-tela.vt .vt-bc>span:not(.ms){color:#b0b0b8}
+.fi.fi-cel .fi-tela.vt .vt-bc b{display:none}
+
+/* checklist: o círculo com o total e só os itens que faltam, cada um leva ao lugar de arrumar */
+.fi.fi-cel .fi-tela.vt .vt-ck{flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:10px 14px;border-radius:0;border-bottom:1px solid #ececef}
+.fi.fi-cel .fi-tela.vt .vt-ck .pc{width:40px;height:40px;margin:0;border-width:3px;font-size:12px !important}
+.fi.fi-cel .fi-tela.vt .vt-ck button.ok{display:none}
+.fi.fi-cel .fi-tela.vt .vt-ck button{flex:none;flex-direction:row;gap:7px;height:38px;padding:0 12px 0 8px !important;border:1px solid #fcd34d !important;border-radius:19px !important;background:#fffbeb !important;font-size:12.5px !important;line-height:1.1;text-align:left}
+.fi.fi-cel .fi-tela.vt .vt-ck button::before{display:none}
+.fi.fi-cel .fi-tela.vt .vt-ck button i{width:22px;height:22px}
+.fi.fi-cel .fi-tela.vt .vt-ck .ms{font-size:15px !important}
+.fi.fi-cel .fi-tela.vt .vt-ck .pc.ok{position:relative}
+
+/* abas no lugar das três colunas; o menu lateral sai */
+.fi.fi-cel .fi-tela.vt .vt-abas{display:flex;flex:none;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid #ececef}
+.fi.fi-cel .fi-tela.vt .vt-abas button{flex:1;height:42px;border-radius:10px !important;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px !important;font-weight:700;color:#77777e}
+.fi.fi-cel .fi-tela.vt .vt-abas button .ms{font-size:18px !important}
+.fi.fi-cel .fi-tela.vt .vt-abas button.on{background:#fef2f2 !important;color:#DC2626}
+.fi.fi-cel .fi-tela.vt .vt-mn{display:none}
+.fi.fi-cel .fi-tela.vt .vt-g{margin:0;gap:0}
+.fi.fi-cel .fi-tela.vt .vt-g[data-aba="prev"] .vt-m,.fi.fi-cel .fi-tela.vt .vt-g[data-aba="edit"] .vt-pv{display:none}
+
+/* conteúdo: textos de apoio longos saem */
+.fi.fi-cel .fi-tela.vt .vt-m{padding:0 0 16px;border-radius:0;scrollbar-width:none}
+.fi.fi-cel .fi-tela.vt .vt-m section{margin:12px 12px 0;padding:12px;border-radius:12px}
+.fi.fi-cel .fi-tela.vt .vt-m h6{margin-bottom:10px;font-size:12px !important}
+.fi.fi-cel .fi-tela.vt .tx,.fi.fi-cel .fi-tela.vt .vt-m label em,.fi.fi-cel .fi-tela.vt .fn small,.fi.fi-cel .fi-tela.vt .dg>small{display:none}
+.fi.fi-cel .fi-tela.vt .mk{flex-wrap:wrap;gap:4px 10px;padding:10px 0;font-size:12px !important;line-height:1.35;color:#77777e}
+.fi.fi-cel .fi-tela.vt .mk b{width:auto;font-size:14px !important;color:#222}
+.fi.fi-cel .fi-tela.vt .mk u{padding:4px 8px;border-radius:5px;font-size:10px !important}
+.fi.fi-cel .fi-tela.vt .mk u+*{flex-basis:100%}
+.fi.fi-cel .fi-tela.vt section[data-s="titulo"] .g2{grid-template-columns:minmax(0,1fr);gap:14px}
+.fi.fi-cel .fi-tela.vt .vt-m label{font-size:12px !important}
+.fi.fi-cel .fi-tela.vt .vt-ti{height:44px;margin-top:6px;padding:0 12px;border-radius:10px;font-size:15px !important}
+.fi.fi-cel .fi-tela.vt label>span.rg{height:44px;gap:8px;margin-top:6px;padding:0;border:0;border-radius:0;background:none}
+.fi.fi-cel .fi-tela.vt .rg small{font-size:9px !important}
+.fi.fi-cel .fi-tela.vt .rg b{min-width:40px;text-align:right;font-size:14px !important}
+.fi.fi-cel .fi-tela.vt .vt-ni{height:28px}
+/* mídias: logo e capa lado a lado, botões grandes */
+.fi.fi-cel .fi-tela.vt .g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fi.fi-cel .fi-tela.vt .md{padding:10px 8px;border-radius:10px}
+.fi.fi-cel .fi-tela.vt .md small{margin-bottom:8px;font-size:10px !important}
+.fi.fi-cel .fi-tela.vt .md .lg{width:64px;height:64px;font-size:10px !important}
+.fi.fi-cel .fi-tela.vt .md img,.fi.fi-cel .fi-tela.vt .md .vz{width:100%;height:64px;border-radius:8px}
+.fi.fi-cel .fi-tela.vt .md .vz{gap:5px;font-size:11px !important}
+.fi.fi-cel .fi-tela.vt .md .vz .ms{font-size:18px !important}
+.fi.fi-cel .fi-tela.vt .md p{flex-wrap:wrap;gap:6px;margin-top:8px}
+.fi.fi-cel .fi-tela.vt .md button{height:36px;padding:0 6px !important;font-size:12px !important;gap:4px}
+.fi.fi-cel .fi-tela.vt .md button.pr{width:100%;justify-content:center;height:40px;border-radius:10px !important;font-size:13px !important}
+.fi.fi-cel .fi-tela.vt .md .ms{font-size:17px !important}
+/* funcionalidades: uma por linha, chave grande */
+.fi.fi-cel .fi-tela.vt .fn{grid-template-columns:minmax(0,1fr);gap:8px}
+.fi.fi-cel .fi-tela.vt .fn>div{gap:10px;min-height:52px;padding:6px 8px 6px 10px;border-radius:11px}
+.fi.fi-cel .fi-tela.vt .fn .tg{width:42px;height:26px}
+.fi.fi-cel .fi-tela.vt .fn .tg i{left:3px;top:3px;width:20px;height:20px}
+.fi.fi-cel .fi-tela.vt .fn .on .tg i{left:19px}
+.fi.fi-cel .fi-tela.vt .fn .ic{width:32px;height:32px;border-radius:8px}
+.fi.fi-cel .fi-tela.vt .fn .ic .ms{font-size:18px !important}
+.fi.fi-cel .fi-tela.vt .fn b{font-size:14px !important}
+.fi.fi-cel .fi-tela.vt .fn .qr{width:40px;height:40px;border-radius:9px !important}
+.fi.fi-cel .fi-tela.vt .fn .qr .ms{font-size:22px !important}
+/* destaques: três espaços em pé por bolinha */
+.fi.fi-cel .fi-tela.vt .dg{margin-top:16px}
+.fi.fi-cel .fi-tela.vt .dg>b{margin-bottom:8px;font-size:15px !important}
+.fi.fi-cel .fi-tela.vt .dg>div{gap:8px}
+.fi.fi-cel .fi-tela.vt .dg>div>span,.fi.fi-cel .fi-tela.vt .dg .ad{flex:1 1 0;width:auto;max-width:74px;height:auto;aspect-ratio:9/16;border-radius:10px !important}
+.fi.fi-cel .fi-tela.vt .dg .ad{font-size:30px !important}
+.fi.fi-cel .fi-tela.vt .dg u{left:5px;right:5px;bottom:5px;padding:4px 0;border-radius:5px;font-size:10px !important}
+.fi.fi-cel .fi-tela.vt .dg span button{right:5px;top:5px;width:30px;height:30px}
+.fi.fi-cel .fi-tela.vt .dg span button .ms{font-size:18px !important}
+
+/* prévia: o celular do cliente ocupa a aba toda */
+.fi.fi-cel .fi-tela.vt .vt-pv{flex:1;min-height:0;width:auto;padding:12px 14px 0;border-radius:0}
+.fi.fi-cel .fi-tela.vt .vt-pv>p{font-size:11px !important}
+.fi.fi-cel .fi-tela.vt .vt-pv .ab{margin:10px 0;padding:3px;border-radius:10px}
+.fi.fi-cel .fi-tela.vt .vt-pv .ab button{height:34px;border-radius:8px !important;font-size:12.5px !important}
+.fi.fi-cel .fi-tela.vt .ph{width:100%;max-width:270px;margin:0 auto;border-width:6px;border-radius:26px 26px 0 0}
+.fi.fi-cel .fi-tela.vt .ph .tp{gap:8px;height:42px;padding:0 12px}
+.fi.fi-cel .fi-tela.vt .ph .tp b{font-size:14px !important}
+.fi.fi-cel .fi-tela.vt .ph .tp .ms{font-size:20px !important}
+.fi.fi-cel .fi-tela.vt .ph .sc{padding-bottom:14px}
+.fi.fi-cel .fi-tela.vt .ph .cv{height:110px}
+.fi.fi-cel .fi-tela.vt .ph .cv span{gap:5px;font-size:12px !important}
+.fi.fi-cel .fi-tela.vt .ph .cv span .ms{font-size:20px !important}
+.fi.fi-cel .fi-tela.vt .ph .id{gap:10px;margin-top:-22px;padding:0 14px}
+.fi.fi-cel .fi-tela.vt .ph .id .lg{width:60px;height:60px;font-size:10px !important;box-shadow:0 0 0 3px #fff}
+.fi.fi-cel .fi-tela.vt .ph .id b{gap:4px;font-size:15px !important}
+.fi.fi-cel .fi-tela.vt .ph .id b .ms{font-size:15px !important}
+.fi.fi-cel .fi-tela.vt .ph .id small{font-size:10px !important}
+.fi.fi-cel .fi-tela.vt .ph .sg{margin:12px 14px 0;padding:9px 0;font-size:13px !important}
+.fi.fi-cel .fi-tela.vt .ph .bo{margin:14px 14px 4px}
+.fi.fi-cel .fi-tela.vt .ph .bo span{gap:5px;font-size:10px !important}
+.fi.fi-cel .fi-tela.vt .ph .bo i{width:48px;height:48px}
+.fi.fi-cel .fi-tela.vt .ph .bo i .ms{font-size:20px !important}
+.fi.fi-cel .fi-tela.vt .ph .bo .on i{box-shadow:0 0 0 2px #fff,0 0 0 4px #DC2626}
+.fi.fi-cel .fi-tela.vt .ph .cn{margin-top:12px;padding:3px}
+.fi.fi-cel .fi-tela.vt .ph .cn i{padding:6px 12px;font-size:12px !important}
+.fi.fi-cel .fi-tela.vt .ph .bt{gap:6px;margin:12px 14px 0;padding:11px 0;border-radius:10px;font-size:13px !important}
+.fi.fi-cel .fi-tela.vt .ph .ln{gap:10px;margin:8px 14px 0;padding:9px 10px;border-radius:10px}
+.fi.fi-cel .fi-tela.vt .ph .ln b{font-size:13px !important}
+.fi.fi-cel .fi-tela.vt .ph .ln small{font-size:11px !important}
+.fi.fi-cel .fi-tela.vt .ph .ln .ms,.fi.fi-cel .fi-tela.vt .ph .bt .ms{font-size:18px !important}
+.fi.fi-cel .fi-tela.vt .ph .sem{margin:16px 16px 0;font-size:12px !important}
+}

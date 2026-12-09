@@ -34,7 +34,7 @@
   var incTxt = function () { var n = st.n; return (n.inc === 'prod' ? 'Produto: ' + BRINDES[n.brinde] : n.tipo === 'pct' ? 'Desconto de ' + n.valor + '%' : 'Desconto de ' + R(n.valor)) + (parseFloat(n.min) > 0 ? ' · pedido mínimo de ' + R(parseFloat(n.min)) : ''); };
   var ondeTxt = function () { var n = st.n; return n.loja && n.delivery ? 'Loja e Delivery' : n.delivery ? 'Delivery' : 'Loja'; };
 
-  raiz.classList.add('fi');
+  raiz.classList.add('fi'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela cp" role="application" aria-label="Tela de demonstração de Campanhas"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
