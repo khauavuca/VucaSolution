@@ -37,7 +37,7 @@
   ];
   var st = { v: 'cfg', p: 0, ie: false, mk: {}, mn: {}, menu: null, jn: false, f: {}, fl: '', aviso: '', ver: null, fez: {} };
 
-  raiz.classList.add('fi'); raiz.classList.add('fs');
+  raiz.classList.add('fi'); raiz.classList.add('fs'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><div class="fs-abas"><button data-vai="cfg">' + ms('checklist') + 'Configurações</button><button data-vai="prod">' + ms('edit_note') + 'Produtos</button><button data-vai="notas">' + ms('receipt_long') + 'Notas</button></div><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela" role="application" aria-label="Fiscal de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
@@ -88,7 +88,7 @@
   }
   function mostra(guarda) {
     var sc = tela.querySelector('[data-sc]'), y = guarda && sc ? sc.scrollTop : 0;
-    tela.innerHTML = moldura(st.v === 'cfg' ? cfg() : st.v === 'prod' ? prod() : notas()) + rodape() + (st.jn ? janela() : '') + '<div class="fi-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
+    tela.innerHTML = moldura(st.v === 'cfg' ? cfg() : st.v === 'prod' ? prod() : notas()) + (rodape() || '') + (st.jn ? janela() : '') + '<div class="fi-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     if (y) tela.querySelector('[data-sc]').scrollTop = y;
     painel();
   }
@@ -125,6 +125,8 @@
     else if ('avulsa' in d) aviso('Criar nota avulsa emite a nota de uma venda que não passou pelo caixa.');
     else if ('na' in d) aviso('Esta aba existe no sistema; nesta demonstração ela não abre.');
     mostra(g);
+    // celular (v121): o passo aberto fica embaixo da lista; rola até ele
+    if ('p' in d && window.matchMedia('(max-width:700px)').matches) { var pn = tela.querySelector('.fs-pn'); if (pn) tela.querySelector('[data-sc]').scrollTo({ top: pn.offsetTop - 8, behavior: 'smooth' }); }
   });
   function escala() { var vw = window.innerWidth, z = vw <= 1000 ? Math.max(.8, Math.min(1.3, (vw - 44) / 800)) : Math.max(.6, Math.min(1.35, (raiz.clientWidth - 36 - 350) / 800, (window.innerHeight - 220) / 450)); raiz.style.setProperty('--z', z.toFixed(3)); }
   escala(); window.addEventListener('resize', escala);

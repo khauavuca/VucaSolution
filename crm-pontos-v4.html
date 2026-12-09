@@ -337,6 +337,29 @@ body{background:#fff}
 </style>
 <link rel="stylesheet" href="assets/v120-barra-solta.css" id="v120-barra">
 <script src="assets/v120-barra-solta.js" defer></script>
+<link rel="stylesheet" href="assets/demo-totem.css">
+<link rel="stylesheet" href="assets/demo-financeiro.css">
+<link rel="stylesheet" href="assets/demo-pontos.css">
+<style id="v96-produto">
+/* v96: página de produto com a dor do mercado e a tela para mexer */
+:root .t96-mk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;margin:28px auto 26px;text-align:left}
+:root .t96-mk>div{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 14px 34px -26px rgba(0,0,0,.35)}
+:root .t96-mk b{flex:none;font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#DC2626}
+:root .t96-mk span{font-size:15px;line-height:1.38;color:#1D1D1F}
+:root .t96-mk small{display:block;margin-top:4px;font-size:12px;color:rgba(29,29,31,.5)}
+:root .t96-lead{max-width:760px;margin:14px auto 0;font-size:18px;line-height:1.5;color:rgba(29,29,31,.72);text-align:center}
+:root .t96-aj{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1160px;margin:30px auto 0;text-align:left}
+:root .t96-aj>div{padding:22px 20px;border-radius:20px;background:#fff;border:1px solid rgba(0,0,0,.08)}
+:root .t96-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#2a2a2e,#0b0b0d)}
+:root .t96-ic .ms{font-size:23px;color:#fff}
+:root .t96-aj h3{margin:14px 0 6px;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:#1D1D1F}
+:root .t96-aj p{margin:0;font-size:15px;line-height:1.5;color:rgba(29,29,31,.72)}
+@media (max-width:1000px){:root .t96-aj{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){:root .t96-mk{grid-template-columns:1fr}:root .t96-aj{grid-template-columns:1fr}:root .t96-lead{font-size:16px}}
+:root .t96-mk.t96-2{grid-template-columns:repeat(2,1fr);max-width:820px}
+@media (max-width:760px){:root .t96-mk.t96-2{grid-template-columns:1fr}}
+:root .t96-mexa .p67-in{max-width:1440px}
+</style>
 </head>
 <body data-page="crm-pontos" style="--c:#DC2626">
 <nav class="nav" aria-label="Principal">
@@ -361,26 +384,37 @@ body{background:#fff}
     <p class="p67-eb"><span class="tile"><span class="ms f">stars</span></span>Programa de pontos</p>
     <h1 class="p67-h1">Programa de pontos pelo celular.<br><span>Sem cartão e sem app à parte.</span></h1>
     <p class="p67-line">Sem cartão, sem carimbo e sem app à parte. O cliente informa o celular, o VUCA calcula os pontos, e ele troca por um prato ou por desconto na conta.</p>
-    <div class="p67-cta"><a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Programa%20de%20pontos." target="_blank" rel="noopener">Quero esse produto</a><a class="lnk" href="#como">Ver como funciona<span class="ms">keyboard_arrow_down</span></a></div>
+    <div class="p67-cta"><a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Programa%20de%20pontos." target="_blank" rel="noopener">Quero esse produto</a><a class="lnk" href="#mexa">Mexer na tela<span class="ms">keyboard_arrow_down</span></a></div>
   </div>
   <div class="p67-stage st-pho-pho"><span class="p67-d p67-pho d0"><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><video muted loop playsinline autoplay preload="metadata" poster="media/ref/clube.webp" aria-label="Clube de pontos da Lifebox no celular do cliente"><source src="media/ref/clube.mp4" type="video/mp4"></video></span></span><span class="p67-d p67-pho d1"><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><img src="media/ref/catalogo.webp" alt="Recompensas que o cliente troca pelos pontos" loading="lazy"></span></span><div class="p67-feed" aria-hidden="true"><span class="p67-fd q0"><span class="tile"><span class="ms f">stars</span></span><span><b>Pontos creditados</b><small>R$ 1 gasto vira 10 pontos</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q1"><span class="tile"><span class="ms f">bolt</span></span><span><b>Pontos em dobro</b><small>na tardezinha, das 14h às 16h</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q2"><span class="tile"><span class="ms f">redeem</span></span><span><b>Recompensa liberada</b><small>o cliente troca no caixa</small></span><span class="ms ok">check_circle</span></span></div></div>
   <p class="p67-nota">Tela real do sistema</p>
 </section>
 <nav class="p67-sub" aria-label="Seções do Programa de pontos"><div class="p67-sub-in">
   <a class="p67-sn" href="#visao"><span class="tile"><span class="ms f">stars</span></span>Programa de pontos</a>
-  <ul><li><a href="#dor">A dor</a></li><li><a href="#como">Como funciona</a></li><li><a href="#dif">Diferenciais</a></li><li><a href="#detalhes">Em detalhes</a></li><li><a href="#preco">Preço</a></li></ul>
+  <ul><li><a href="#dor">A dor</a></li><li><a href="#mexa">Mexa na tela</a></li><li><a href="#como">Como ajuda</a></li><li><a href="#dif">Vantagens</a></li><li><a href="#detalhes">Em detalhes</a></li><li><a href="#preco">Preço</a></li></ul>
   <a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Programa%20de%20pontos." target="_blank" rel="noopener">Quero</a>
 </div></nav>
 <section class="p67-sec p67-dor" id="dor"><div class="p67-in">
   <p class="p67-k rv">A dor que resolve</p>
-  <h2 class="p67-h2 rv">Por que o Programa de pontos.</h2>
+  <h2 class="p67-h2 rv">O cliente gostou da casa.<br><span>E não tem um motivo para voltar esta semana.</span></h2>
   <div class="p67-ad rv"><div class="p67-antes"><small>Antes</small><p>O cliente gosta da casa, mas não tem um motivo para voltar esta semana.</p></div><span class="p67-seta"><span class="ms">arrow_forward</span></span><div class="p67-depois"><small><span class="ms f">check_circle</span>Com o VUCA</small><p>Cada visita vira pontos, e os pontos só valem na sua casa.</p></div></div>
   <div class="p67-facts q2"><div class="p67-fact rv"><b>88,3%</b><span>dos brasileiros usam algum programa de fidelidade</span></div><div class="p67-fact rv"><b>84,8%</b><span>preferem comprar de marcas que dão pontos ou benefícios</span></div></div><p class="p67-fonte">ABEMF e Valuenet, pesquisa com 2.313 brasileiros, outubro de 2025.</p>
 </div></section>
-<section class="p67-sec p67-como" id="como"><div class="p67-in">
-  <p class="p67-k rv">Passo a passo</p>
-  <h2 class="p67-h2 rv">Como funciona.</h2>
-  <div class="p67-cg"><div class="p67-cv rv"><span class="p67-d p67-pho "><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><video muted loop playsinline autoplay preload="metadata" poster="media/ref/multiplicadores.webp" aria-label="Horários com pontos em dobro"><source src="media/ref/multiplicadores.mp4" type="video/mp4"></video></span></span></div><ol class="p67-steps"><li class="rv on"><b>01</b><span><strong>Acumular</strong><small>O cliente informa o celular e os pontos caem sozinhos.</small></span></li><li class="rv"><b>02</b><span><strong>Multiplicar</strong><small>Pontos em dobro no horário, no dia e no canal que você escolher.</small></span></li><li class="rv"><b>03</b><span><strong>Trocar</strong><small>Produto grátis ou desconto na conta, aplicado pelo caixa.</small></span></li><li class="rv"><b>04</b><span><strong>Acompanhar</strong><small>Membros, resgates e o custo de cada recompensa no painel.</small></span></li></ol></div>
+<section class="p67-sec t96-mexa" id="mexa"><div class="p67-in">
+  <p class="p67-k rv">Mexa na tela</p>
+  <h2 class="p67-h2 rv">Monte o programa de pontos da casa.<br><span>E veja a conta se refazer na hora.</span></h2>
+  <p class="t96-lead rv">A tela abaixo é Pontos, do CRM, na Retaguarda. Veja o painel, mude a regra de troca, publique uma recompensa do cardápio e ponha pontos em dobro num dia fraco.</p>
+  <div class="dt" data-demo="pontos"></div>
+</div></section>
+<section class="p67-sec t96-como" id="como"><div class="p67-in">
+  <p class="p67-k rv">Como ele ajuda</p>
+  <h2 class="p67-h2 rv">O que muda quando cada visita<br><span>deixa um motivo para a próxima.</span></h2>
+  <div class="t96-aj">
+    <div class="rv"><span class="t96-ic"><span class="ms f">stars</span></span><h3>Dez pontos por real, sem cartão</h3><p>Cada real gasto vale 10 pontos, no salão, no balcão, no totem e no delivery pelo VUCA Food. Taxa de serviço, gorjeta e entrega não pontuam.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">redeem</span></span><h3>Troca por produto ou por desconto</h3><p>O cliente troca por uma recompensa do cardápio ou por desconto em reais, que o operador digita no fechamento da conta, com mínimo e máximo por resgate.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">bolt</span></span><h3>Pontos em dobro no dia fraco</h3><p>O multiplicador vale por dia da semana, faixa de horário, canal ou produto. E há bônus no aniversário e a cada avaliação com foto.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">query_stats</span></span><h3>O programa medido no painel</h3><p>Membros com saldo, pontos emitidos e resgatados, taxa de resgate, faturamento das visitas com resgate e os pontos que vencem em 30 dias.</p></div>
+  </div>
 </div></section>
 <section class="p67-sec p67-caps" id="por-dentro"><div class="p67-in">
   <p class="p67-k rv">Por dentro</p>
@@ -388,7 +422,7 @@ body{background:#fff}
   <div class="p67-cap rv"><div class="p67-cap-v"><span class="p67-d p67-pho "><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><video muted loop playsinline autoplay preload="metadata" poster="media/ref/clube.webp" aria-label="Clube de pontos da Lifebox no celular do cliente"><source src="media/ref/clube.mp4" type="video/mp4"></video></span></span></div><div class="p67-cap-t"><p class="p67-k">Acumular</p><h3>Pontos que caem sozinhos.</h3><p>Sem cartão, sem carimbo, sem app à parte. O cliente informa o celular e o VUCA calcula e credita.</p><ul><li><span class="ms f">check_circle</span><span><b>Você define quanto vale</b><small>Por exemplo, cada R$ 1 gasto vira 10 pontos.</small></span></li><li><span class="ms f">check_circle</span><span><b>Salão, balcão, totem e delivery</b><small>No fechamento da conta e nos pedidos pelo VUCA Food.</small></span></li><li><span class="ms f">check_circle</span><span><b>A próxima recompensa à vista</b><small>O cliente vê o saldo e quanto falta.</small></span></li></ul></div></div><div class="p67-cap rv inv"><div class="p67-cap-v"><span class="p67-d p67-pho "><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><video muted loop playsinline autoplay preload="metadata" poster="media/ref/multiplicadores.webp" aria-label="Horários com pontos em dobro"><source src="media/ref/multiplicadores.mp4" type="video/mp4"></video></span></span></div><div class="p67-cap-t"><p class="p67-k">Multiplicadores</p><h3>Pontos em dobro onde falta movimento.</h3><p>Você leva o cliente para o horário, o dia, o canal e o produto que quiser.</p><ul><li><span class="ms f">check_circle</span><span><b>Horário</b><small>Tardezinha das 14h às 16h valendo 2x.</small></span></li><li><span class="ms f">check_circle</span><span><b>Dia da semana</b><small>Quarta fraca? Quarta em dobro.</small></span></li><li><span class="ms f">check_circle</span><span><b>Indicação e aniversário</b><small>Pontos por amigo indicado e presente no aniversário.</small></span></li></ul></div></div><div class="p67-cap rv"><div class="p67-cap-v"><span class="p67-d p67-pho "><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><img src="media/ref/catalogo.webp" alt="Recompensas que o cliente troca pelos pontos" loading="lazy"></span></span></div><div class="p67-cap-t"><p class="p67-k">Trocar</p><h3>Produto grátis ou desconto na conta.</h3><p>Um benefício que só vale na sua casa: para usar, o cliente precisa voltar.</p><ul><li><span class="ms f">check_circle</span><span><b>Recompensas do seu cardápio</b><small>Foto, pontos e quanto falta de cada uma.</small></span></li><li><span class="ms f">check_circle</span><span><b>Desconto com regra</b><small>Mínimo e máximo por vez, nos dias e horários que você definir.</small></span></li><li><span class="ms f">check_circle</span><span><b>O caixa aplica sozinho</b><small>O PDV reconhece o cliente pelo celular.</small></span></li></ul></div></div>
 </div></section>
 <section class="p67-sec p67-difs" id="dif"><div class="p67-in">
-  <p class="p67-k rv">Diferenciais</p>
+  <p class="p67-k rv">Vantagens</p>
   <h2 class="p67-h2 rv">O que faz a diferença.</h2>
   <div class="p67-dg"><article class="p67-dif rv"><span class="tile"><span class="ms f">group</span></span><h3>Membros</h3><p>Com saldo, novos no período e quem já pode trocar.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">trending_up</span></span><h3>Faturamento extra</h3><p>Quanto venderam as contas com resgate, por recompensa e unidade.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">sync_alt</span></span><h3>Taxa de resgate</h3><p>Pontos emitidos, trocados e a vencer.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">receipt_long</span></span><h3>Custo em CMV</h3><p>Custo real de cada recompensa e provisão dos pontos em aberto.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">campaign</span></span><h3>Público pronto</h3><p>Campanha para quem está perto de trocar ou tem pontos vencendo.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">tune</span></span><h3>Tudo configurável</h3><p>Cotação, validade, canais, itens fora da regra e multiplicadores.</p></article></div>
 </div></section>
@@ -399,8 +433,8 @@ body{background:#fff}
   <div class="p67-rows"><div class="p67-row rv"><h3>Para o cliente</h3><ul><li><span class="ms">check</span>Pontos por real gasto, sem cartão</li><li><span class="ms">check</span>Saldo e próxima recompensa no app</li><li><span class="ms">check</span>Recompensas com foto e pontos</li><li><span class="ms">check</span>Extrato com o que ganhou e trocou</li><li><span class="ms">check</span>Validade clara dos pontos</li></ul></div><div class="p67-row rv"><h3>Para a casa</h3><ul><li><span class="ms">check</span>Cotação e validade dos pontos</li><li><span class="ms">check</span>Multiplicadores por horário, dia e canal</li><li><span class="ms">check</span>Pontos por indicação e aniversário</li><li><span class="ms">check</span>Itens fora da regra</li><li><span class="ms">check</span>Pontos manuais com registro de quem fez</li><li><span class="ms">check</span>Um programa para a rede, por loja ou por marca</li></ul></div></div>
 </div></section>
 <section class="p67-sec p67-links"><div class="p67-in">
-  <p class="p67-k rv">Tudo integrado</p>
-  <h2 class="p67-h2 rv">Funciona junto com.</h2>
+  <p class="p67-k rv">Onde ele se encaixa</p>
+  <h2 class="p67-h2 rv">O caixa pontua e o app mostra o saldo.<br><span>A campanha chama quem está perto de trocar.</span></h2>
   <div class="p67-lg q2"><a class="p67-lk rv" href="crm-campanhas-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">stars</span></span><i></i><span class="tile"><span class="ms f">campaign</span></span></span><b>Campanhas</b><small>público pronto para campanha</small><em>Saiba mais<span class="ms">chevron_right</span></em></a><a class="p67-lk rv" href="food-delivery-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">stars</span></span><i></i><span class="tile"><img src="media/vuca-icones/amb-vucafood-w.svg" alt=""></span></span><b>Delivery pelo VUCA Food</b><small>os pontos aparecem na carteira do app</small><em>Saiba mais<span class="ms">chevron_right</span></em></a></div>
 </div></section>
 <section class="p67-end" id="preco"><div class="p67-end-in">
@@ -486,5 +520,6 @@ body{background:#fff}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => bs.forEach(fit));
 })();
 </script>
+<script src="assets/demo-pontos.js"></script>
 </body>
 </html>

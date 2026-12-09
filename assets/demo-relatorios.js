@@ -37,7 +37,7 @@
   var N = function (v) { return v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
   var mil = function (v) { return 'R$ ' + (v >= 1000 ? (v / 1000).toFixed(1).replace('.', ',') + ' mil' : N(v)); };
 
-  raiz.classList.add('fi'); raiz.classList.add('rl');
+  raiz.classList.add('fi'); raiz.classList.add('rl'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><div class="rl-abas"><button data-vai="dre">' + ms('receipt_long') + 'DRE</button><button data-vai="prod">' + ms('restaurant') + 'Produtos</button></div><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela" role="application" aria-label="Relatórios de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +

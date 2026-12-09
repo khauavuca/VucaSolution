@@ -171,3 +171,190 @@
 .cc-dica{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:13px !important;color:rgba(29,29,31,.6)}
 .cc-dica .ms{font-size:17px !important}
 }
+.cc-mab{display:none}
+
+/* ===== v121: versão de celular. A tela vira um app de celular em pé, sem arrastar para o lado ===== */
+@media (max-width:700px){
+.cc-rol{overflow:visible;padding:0;margin:0;max-width:100%}
+.cc-dica{display:none !important}
+.cc .dt-ap{width:100%;height:auto;display:flex;justify-content:center}
+.cc-tela{position:relative;width:100%;max-width:360px;height:min(640px,calc(100svh - 120px));min-height:520px;transform:none;border-radius:30px;display:flex;flex-direction:column;
+  box-shadow:0 0 0 7px #17171a,0 0 0 8px #3a3a40,0 30px 60px -24px rgba(0,0,0,.5)}
+.cc-tela .ms{font-size:18px !important}
+.cc-tela .ci{font-size:0 !important}
+.cc-tela .ci .ms{font-size:22px !important}
+
+/* topo */
+.cc-top{position:relative;left:auto;right:auto;top:auto;flex:none;height:54px;padding:0 14px !important;gap:14px}
+.cc-vt{position:static;margin-right:auto}
+.cc-vt .ms{font-size:26px !important}
+.cc-lg{top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;font-size:11px !important}
+.cc-lg i{width:28px;height:28px;margin:0;border-radius:7px;font-size:9px !important}
+
+/* lista: cabeçalho, botões numa faixa que corre para o lado e as abas */
+.cc-cab{position:relative;left:auto;right:auto;top:auto;flex:none;height:auto;gap:10px;padding:12px 14px 0}
+.cc-cab h6{font-size:20px !important}
+.cc-cab span{font-size:10px !important;gap:4px}
+.cc-cab span b{font-size:15px !important}
+.cc-cab span .ms{font-size:16px !important}
+.cc-bts{position:relative;left:auto;top:auto;flex:none;gap:8px;overflow-x:auto;padding:12px 14px 2px;scrollbar-width:none}
+.cc-bts button{flex:none;height:38px;padding:0 12px !important;border-radius:10px;gap:6px;font-size:12px !important}
+.cc-bts button .ms{font-size:18px !important}
+.cc-bts button i{font-size:11px !important;padding:2px 7px;border-radius:9px}
+.cc-abas{position:relative;left:auto;right:auto;top:auto;flex:none;height:46px;margin:10px 14px 0}
+.cc-abas button{font-size:12.5px !important;gap:5px;white-space:nowrap}
+.cc-abas button i{font-size:11px !important;padding:2px 7px;border-radius:9px}
+.cc-abas button.on{border-bottom-width:2px !important}
+.cc-bus{position:relative;left:auto;right:auto;top:auto;flex:none;width:auto;margin:10px 14px 0;height:40px;border-radius:10px;padding:0 12px;font-size:14px !important}
+
+/* tabela vira lista de cartões */
+.cc-th{display:none}
+.cc-tb{position:relative;left:auto;right:auto;top:auto;bottom:auto;flex:1;min-height:0;margin-top:10px;padding:0 14px 14px;gap:8px}
+.cc-r,.cc-r.p{height:auto;padding:12px;border-radius:12px;gap:4px 10px;font-size:13px !important}
+.cc-r span{font-size:13px !important;white-space:normal}
+.cc-r span em{font-size:12px !important;gap:2px}
+.cc-r span em .ms,.cc-r span .ms{font-size:15px !important}
+.cc-r span u{font-size:11px !important;padding:3px 7px;border-radius:6px}
+.cc-r b{padding-right:0;font-size:15px !important}
+/* aba Cartões: número à esquerda, cliente e celular no meio, valor e tempo à direita */
+.cc-r:not(.p){grid-template-columns:58px 1fr auto 44px;grid-template-rows:auto auto}
+.cc-r:not(.p)>span:nth-child(1){grid-row:1/3;grid-column:1;height:52px;border-radius:10px;background:#2a2a2a;flex-direction:column;justify-content:center;gap:2px;font-size:19px !important;font-weight:800;color:#fff}
+.cc-r:not(.p)>span:nth-child(1):before{content:"CARTÃO";font-size:8.5px;font-weight:700;color:#9a9a9a;letter-spacing:.04em}
+.cc-r:not(.p)>span:nth-child(2){grid-row:1;grid-column:2;font-size:15px !important;font-weight:700;color:#fff}
+.cc-r:not(.p)>span:nth-child(3){grid-row:2;grid-column:2;font-size:12px !important;color:#9a9a9a}
+.cc-r:not(.p)>span.tp{grid-row:2;grid-column:3;justify-content:flex-end;font-size:12px !important}
+.cc-r:not(.p)>b{grid-row:1;grid-column:3}
+.cc-r .ac{grid-row:1/3;grid-column:4;width:44px;height:44px;border-radius:10px}
+.cc-r .ac .ms{font-size:22px !important}
+.cc-mn{right:64px;top:50%;transform:translateY(-50%);border-radius:10px;padding:4px}
+.cc-mn button{height:44px;padding:0 14px !important;gap:8px;font-size:14px !important;border-radius:8px}
+.cc-mn button .ms{font-size:20px !important}
+/* aba Pré-cadastro: nome e espera, celular e origem, botão embaixo */
+.cc-r.p{grid-template-columns:1fr auto}
+.cc-r.p>span:nth-child(1){font-size:15px !important;font-weight:700;color:#fff}
+.cc-r.p>span:nth-child(2){grid-column:1;grid-row:2;color:#9a9a9a;font-size:12px !important}
+.cc-r.p>span:nth-child(3){grid-column:2;grid-row:1;justify-content:flex-end}
+.cc-r.p>span:nth-child(4){grid-column:2;grid-row:2;justify-content:flex-end}
+.cc-r .et{grid-column:1/-1;height:46px;margin-top:8px;padding:0 14px !important;border-radius:10px;justify-content:center;gap:8px;font-size:14px !important}
+.cc-r .et .ms{font-size:20px !important}
+/* aba Posição: quatro colunas curtas, com o cabeçalho */
+.cc-tela[data-aba="2"] .cc-th{display:grid;position:relative;left:auto;right:auto;top:auto;flex:none;height:auto;margin:12px 14px 0;padding:0 12px}
+.cc-tela[data-aba="2"] .cc-th small{font-size:11px !important}
+.cc-tela[data-aba="2"] .cc-th,.cc-tela[data-aba="2"] .cc-r.p{grid-template-columns:1fr 1fr 1.4fr 1fr}
+.cc-tela[data-aba="2"] .cc-r.p>span{grid-column:auto;grid-row:auto;justify-content:flex-start;font-size:14px !important;color:#e6e6e6;font-weight:600}
+.cc-tela[data-aba="2"] .cc-tb{margin-top:6px}
+.cc-vz{font-size:14px !important}
+.cc-tela>.cc-vz{position:relative;top:auto;flex:1}
+.cc-pe{position:relative;left:auto;right:auto;bottom:auto;flex:none;height:auto}
+.cc-pe button{height:62px;gap:4px;font-size:13px !important}
+.cc-pe button .ms{font-size:22px !important}
+
+/* liberação: cada cartão pago vira um cartão com o cliente em destaque */
+.cc-lf{position:relative;left:auto;right:auto;top:auto;flex:none;grid-template-columns:1fr 1fr;gap:8px;margin:12px 14px 0}
+.cc-lf span{height:40px;border-radius:10px;padding:0 12px;font-size:13px !important}
+.cc-lb{position:relative;right:auto;top:auto;flex:none;display:flex;justify-content:flex-end;margin:10px 14px 0}
+.cc-lb>span{height:34px;padding:0 12px;border-radius:9px;gap:6px;font-size:12px !important}
+.cc-lb span .ms{height:auto;padding:0;border:0}
+.cc-ll{position:relative;left:auto;right:auto;top:auto;flex:1;min-height:0;overflow-y:auto;align-content:start;margin-top:10px;padding:0 14px 14px;gap:8px;scrollbar-width:none}
+.cc-ll>div{height:auto;grid-template-columns:repeat(4,1fr);gap:10px 8px;padding:12px;border-radius:12px}
+.cc-ll .cx{display:none}
+.cc-ll .cl{grid-column:1/-1;order:-1}
+.cc-ll .cl b{font-size:17px !important}
+.cc-ll small{font-size:10px !important;margin-bottom:4px}
+.cc-ll b{font-size:14px !important}
+.cc-ll button{width:auto;height:46px;border-radius:10px}
+.cc-ll button .ms{font-size:22px !important}
+.cc-ll .lb{grid-column:span 2}
+.cc-ll .lb .ms{font-size:26px !important}
+
+/* comanda: cabeçalho e abas, uma coluna por vez */
+.cc-ch{position:relative;left:auto;right:auto;top:auto;flex:none;height:60px;padding:0 14px;gap:10px}
+.cc-ch>button .ms{font-size:26px !important}
+.cc-ch .av{width:36px;height:36px}
+.cc-ch .av .ms{font-size:24px !important}
+.cc-ch>div b{font-size:15px !important}
+.cc-ch>div small{font-size:12px !important}
+.cc-ch .cl,.cc-ch>.q,.cc-ch .tr,.cc-ch>.ci{display:none}
+.cc-ch .sn{margin-right:0;margin-left:auto;text-align:right}
+.cc-ch .sn small{font-size:10px !important}
+.cc-ch .sn b{font-size:17px !important}
+.cc-mab{display:flex;flex:none;gap:4px;padding:8px 10px;background:#111;border-bottom:1px solid #262626}
+.cc-mab button{flex:1;height:44px;border-radius:10px !important;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px !important;font-weight:700 !important;color:#9a9a9a !important}
+.cc-mab button .ms{font-size:18px !important}
+.cc-mab button.on{background:#262626 !important;color:#fff !important}
+.cc-mab .n{display:none;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ci);color:#000;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.cc-mab .n.on{display:inline-block}
+.cc-es,.cc-me,.cc-di{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;width:auto !important;border:0 !important;display:none !important}
+.cc-tela[data-mab="prod"] .cc-es,.cc-tela[data-mab="car"] .cc-me,.cc-tela[data-mab="com"] .cc-di{display:flex !important;flex-direction:column;flex:1;min-height:0}
+
+/* cardápio */
+.cc-bp{position:relative;left:auto;right:auto;top:auto;flex:none;margin:12px 12px 0;height:44px;border-radius:10px;padding:0 12px;gap:8px}
+.cc-bp input{height:42px;font-size:16px !important}
+.cc-cats{position:relative;left:auto;top:auto;bottom:auto;width:auto;flex:none;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:12px;scrollbar-width:none}
+.cc-cats button{flex:none;height:36px;padding:0 14px !important;border-radius:18px !important;font-size:12px !important}
+.cc-cats button .ms{display:none}
+.cc-prods{position:relative;left:auto;right:auto;top:auto;bottom:auto;flex:1;min-height:0;padding:0 12px 12px;gap:6px;scrollbar-width:none}
+.cc-prods button{height:auto;min-height:52px;padding:0 12px !important;border-radius:10px;gap:8px;font-size:13px !important}
+.cc-prods button em{font-size:13px !important}
+.cc-prods button .ms{font-size:20px !important;color:var(--ci)}
+
+/* carrinho */
+.cc-ci{display:none}
+.cc-nd{margin:30px 0 0;font-size:14px !important;color:#8d8d8d;font-weight:500}
+.cc-cr{flex:1;min-height:0;overflow-y:auto;align-content:start;margin:0;padding:12px;gap:8px}
+.cc-cr>div{height:auto;min-height:50px;padding:0 10px 0 12px;border-radius:10px;gap:10px;font-size:13px !important}
+.cc-cr>div b{font-size:14px !important}
+.cc-cr>div button{width:34px;height:34px;border-radius:8px}
+.cc-cr>div button .ms{font-size:20px !important}
+.cc-cr p{margin-top:6px;font-size:15px !important}
+.cc-rd{position:relative;left:auto;right:auto;bottom:auto;flex:none;height:auto;margin-top:auto;padding:12px;gap:8px;background:#000}
+.cc-rd .q{width:52px;height:52px;border-radius:10px}
+.cc-rd button{min-height:52px;border-radius:10px;padding:0 14px !important;font-size:13px !important}
+.cc-rd .ms{font-size:22px !important}
+
+/* comanda e pagamento */
+.cc-tela[data-mab="com"] .cc-di{overflow-y:auto;padding:12px 12px 0;scrollbar-width:none}
+.cc-ct{flex:none;gap:6px;margin-bottom:12px}
+.cc-ct b{font-size:12px !important}
+.cc-ct span{height:30px;padding:0 9px;border-radius:8px;font-size:11px !important}
+.cc-ct .ms{display:none}
+.cc-its{max-height:none;overflow:visible;gap:6px;flex:none}
+.cc-its>div{padding:12px 14px;border-radius:10px;gap:4px 10px}
+.cc-its b,.cc-its em{font-size:13px !important}
+.cc-its small{font-size:11px !important;gap:4px}
+.cc-its small .ms{font-size:13px !important}
+.cc-tt{margin-top:10px;flex:none}
+.cc-tt p{height:34px;font-size:14px !important}
+.cc-tt .tx{font-size:14px !important;gap:8px}
+.cc-tt .tx i{width:20px;height:20px;border-radius:5px}
+.cc-ip{margin:14px 0 10px;font-size:14px !important}
+.cc-fs{gap:6px;flex:none}
+.cc-fs button{height:46px;border-radius:10px;font-size:12px !important}
+.cc-di .cc-rd{position:sticky;bottom:0;margin:auto -12px 0;padding:12px}
+.cc-di .cc-nd{margin-bottom:20px}
+
+/* janelas: sobem de baixo, como no celular */
+.cc-fu{border-radius:inherit}
+.cc-nv,.cc-en{left:0;right:0;top:auto;bottom:0;width:auto;max-height:88%;overflow-y:auto;border-radius:22px 22px 0 0;border-width:1px 0 0;padding:20px 18px 18px}
+.cc-nv h6,.cc-en h6{font-size:18px !important;margin-bottom:14px}
+.cc-nv .x{right:16px;top:16px}
+.cc-nv .x .ms{font-size:26px !important}
+.cc-nv .g{flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.cc-nv label{flex:1 1 40%;font-size:11px !important;white-space:nowrap}
+.cc-nv label.w2{flex:1 0 100%}
+.cc-nv .g:last-of-type label{flex:1 1 0;min-width:0;font-size:10px !important}
+.cc-nv label>span,.cc-nv label>input{white-space:nowrap;overflow:hidden;height:44px !important;margin-top:6px;border-radius:10px !important;padding:0 12px !important;font-size:16px !important}
+.cc-nv .ab{width:100%;height:52px;margin-top:16px;border-radius:10px;font-size:15px !important}
+.cc-en .x{right:16px;top:16px;width:28px;height:28px}
+.cc-en>b{font-size:16px !important}
+.cc-en>small{font-size:12px !important;margin-top:4px}
+.cc-en input{height:50px !important;margin-top:14px;border-radius:10px !important;font-size:16px !important}
+.cc-en .dc{margin-top:8px}
+.cc-en p{margin:14px 0 10px;font-size:14px !important}
+.cc-en .ps{gap:8px}
+.cc-en .ps button{height:58px;border-radius:10px}
+.cc-en .ps button b{font-size:18px !important}
+.cc-en .ps button small{font-size:9px !important;margin-top:4px}
+.cc-en .sp{margin-top:14px;font-size:14px !important;min-height:40px}
+.cc-av{top:118px;bottom:auto;font-size:13px !important;padding:10px 18px;border-radius:20px;max-width:90%;white-space:normal;text-align:center}
+}

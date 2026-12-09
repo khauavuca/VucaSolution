@@ -63,3 +63,87 @@
 .fi-jn.es-jn{width:440px}
 .es-cp{padding:10px 10px 0;display:grid;gap:8px}
 .es-cp label>span.op{flex-wrap:wrap;height:auto;overflow:visible}
+
+/* ===== v121: Estoque no celular (por cima da base .fi-cel de demo-financeiro.css) ===== */
+@media (max-width:700px){
+.fi.fi-cel .es-abas{display:flex;width:100%;max-width:360px;margin:0 auto 18px}
+.fi.fi-cel .es-abas button{flex:1;justify-content:center;padding:0 6px}
+/* abas internas da Retaguarda: faixa que corre para o lado */
+.fi.fi-cel .es-tb{width:auto;gap:16px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+.fi.fi-cel .es-tb button{flex:none;padding:8px 2px !important;font-size:13px !important;white-space:nowrap;border-bottom-width:2px !important}
+.fi.fi-cel .fi-bx.es-bx{padding:12px}
+.fi.fi-cel .es-h{margin:12px 2px 8px !important;font-size:11px !important}
+.fi.fi-cel .es-h.g{font-size:16px !important}
+/* faixa de demonstração */
+.fi.fi-cel .es-dm{flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:12px;margin-bottom:12px}
+.fi.fi-cel .es-dm>span:first-child{flex:1 0 100%;gap:6px;font-size:12px !important}
+.fi.fi-cel .es-dm button{flex:1;justify-content:center;height:44px;padding:0 14px !important;font-size:14px !important;gap:6px}
+.fi.fi-cel .es-dm em{min-width:64px;font-size:13px !important}
+/* produto de venda e custo */
+.fi.fi-cel .es-pr{flex-direction:column;align-items:stretch;gap:10px}
+.fi.fi-cel .es-pr label{font-size:10px !important}
+.fi.fi-cel .es-pr .op button{margin-left:0;border-radius:8px !important}
+.fi.fi-cel .es-pr p{font-size:13px !important}
+.fi.fi-cel .es-pr p b{font-size:17px !important}
+
+/* linhas de tabela viram cartões */
+.fi.fi-cel .es-l{gap:4px 10px;min-height:0;padding:12px;margin-bottom:8px;border-radius:10px;background:#f7f7f7;font-size:12px !important;color:#555}
+.fi.fi-cel .es-l:not(.h):nth-child(even){background:#f2f2f2}
+.fi.fi-cel .es-l.h{display:none}
+.fi.fi-cel .es-l>span{min-width:0}
+.fi.fi-cel .es-l b{font-size:14px !important;color:#222}
+/* ficha técnica: insumo, tipo, quantidade da ficha e estoque */
+.fi.fi-cel .es-l.fc{grid-template-columns:auto auto 1fr;grid-template-areas:"p p p" "t t t" "q un e";gap:4px 4px}
+.fi.fi-cel .es-l.fc>span:nth-child(1){grid-area:p}
+.fi.fi-cel .es-l.fc>span:nth-child(2){grid-area:t;font-size:11px !important;color:#888}
+.fi.fi-cel .es-l.fc>span:nth-child(3){grid-area:q}
+.fi.fi-cel .es-l.fc>span:nth-child(3):before{content:"Na ficha: "}
+.fi.fi-cel .es-l.fc>span:nth-child(4){grid-area:un}
+.fi.fi-cel .es-l.fc>span:nth-child(5){grid-area:e;justify-self:end;font-weight:700;color:#222;font-size:13px !important}
+.fi.fi-cel .es-l.fc>span:nth-child(5):before{content:"Estoque ";font-weight:400;color:#555}
+.fi.fi-cel .es-l.fc>span:nth-child(6),.fi.fi-cel .es-l.fc>span:nth-child(7){display:none}
+.fi.fi-cel .es-l.fc .pk u{font-size:11px !important;padding:2px 6px}
+/* resumo da contagem: 2 por linha */
+.fi.fi-cel .es-cs{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+.fi.fi-cel .es-cs>div{padding:10px 12px;border-radius:10px}
+.fi.fi-cel .es-cs small{font-size:10px !important}
+.fi.fi-cel .es-cs b{margin-top:6px;font-size:15px !important}
+.fi.fi-cel .es-cs b em{font-size:11px !important}
+/* contagem: produto, números do sistema e a contagem com − e + */
+.fi.fi-cel .es-l.ct{grid-template-columns:1fr auto 44px;grid-template-areas:"p p l" "e m m" "u t t" "c d k";border-left-width:4px}
+.fi.fi-cel .es-l.ct>span:nth-child(1){grid-area:p;font-weight:700;font-size:14px !important;color:#222}
+.fi.fi-cel .es-l.ct>span:first-child u{font-size:9.5px !important;padding:2px 5px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.fi.fi-cel .es-l.ct>span:nth-child(2){grid-area:l;justify-self:end;font-size:11px !important;color:#888}
+.fi.fi-cel .es-l.ct>span:nth-child(3){grid-area:u}
+.fi.fi-cel .es-l.ct>span:nth-child(3):before{content:"Unitário ";color:#555}
+.fi.fi-cel .es-l.ct .ms{font-size:13px !important}
+.fi.fi-cel .es-l.ct>span:nth-child(4){grid-area:t}
+.fi.fi-cel .es-l.ct>span:nth-child(4):before{content:"Total "}
+.fi.fi-cel .es-l.ct>span:nth-child(5){grid-area:e;font-weight:700}
+.fi.fi-cel .es-l.ct>span:nth-child(5):before{content:"Sistema ";font-weight:400;color:#555}
+.fi.fi-cel .es-l.ct>span:nth-child(6){grid-area:m}
+.fi.fi-cel .es-l.ct>span:nth-child(7){grid-area:c;margin-top:6px}
+.fi.fi-cel .es-l.ct>span:nth-child(8){grid-area:d;margin-top:6px;align-self:center;text-align:center !important;font-size:14px !important}
+.fi.fi-cel .es-l.ct>span:nth-child(8):not(:empty):before{content:"Diverg. ";font-weight:400;font-size:11px;color:#555}
+.fi.fi-cel .es-l.ct>span:nth-child(9){grid-area:k;margin-top:6px}
+.fi.fi-cel .es-l .pm{height:44px;border-radius:10px;max-width:190px}
+.fi.fi-cel .es-l .pm button{width:44px;height:42px;font-size:22px !important}
+.fi.fi-cel .es-l .pm i{font-size:15px !important}
+.fi.fi-cel .es-l .cf{width:44px;height:44px;border-radius:10px !important}
+.fi.fi-cel .es-l .cf .ms{font-size:22px !important}
+/* desperdícios: motivos e lista */
+.fi.fi-cel .es-mt{grid-template-columns:1fr auto;grid-template-areas:"n v" "b b";gap:5px 10px;padding:6px 2px;font-size:12px !important}
+.fi.fi-cel .es-mt span{grid-area:n}
+.fi.fi-cel .es-mt b{grid-area:v}
+.fi.fi-cel .es-mt div{grid-area:b;height:8px;border-radius:4px}
+.fi.fi-cel .es-tt{margin:12px 2px !important;font-size:13px !important}
+.fi.fi-cel .es-tt b{font-size:16px !important}
+.fi.fi-cel .es-l.dp{grid-template-columns:1fr auto;grid-template-areas:"p v" "q d" "m m"}
+.fi.fi-cel .es-l.dp>span:nth-child(1){grid-area:d;justify-self:end;color:#888}
+.fi.fi-cel .es-l.dp>span:nth-child(2){grid-area:p}
+.fi.fi-cel .es-l.dp>span:nth-child(3){grid-area:q}
+.fi.fi-cel .es-l.dp>span:nth-child(4){grid-area:m;font-size:11px !important;color:#888}
+.fi.fi-cel .es-l.dp>span:nth-child(5){grid-area:v;font-size:14px !important}
+/* janela do desperdício */
+.fi.fi-cel .es-cp{padding:14px 16px 0;gap:12px}
+}

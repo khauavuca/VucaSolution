@@ -30,7 +30,7 @@
   var soma = function (s) { return C.reduce(function (t, c) { return t + (!s || c.st === s ? c.v : 0); }, 0); };
   function log(t) { st.log.unshift(t); if (st.log.length > 5) st.log.pop(); }
 
-  raiz.classList.add('fi');
+  raiz.classList.add('fi'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela" role="application" aria-label="Contas a pagar de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
@@ -84,8 +84,12 @@
     var c = raiz.querySelector('.dt-coz'); c.hidden = !st.log.length;
     c.querySelector('ul').innerHTML = st.log.map(function (l) { return '<li><span>' + l[0] + '</span>' + (l[1] ? '<b>' + l[1] + '</b>' : '') + '</li>'; }).join('');
   }
+  var vAnt = null;
   function mostra() {
+    // celular (v121): o conteúdo rola dentro da tela; na mesma página, a rolagem fica onde estava
+    var sc = tela.querySelector('.fi-c'), y = sc && st.v === vAnt ? sc.scrollTop : 0; vAnt = st.v;
     tela.innerHTML = moldura(st.v === 'lista' ? lista() : st.v === 'aberta' ? aberta() : despesa()) + '<div class="fi-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
+    if (y) tela.querySelector('.fi-c').scrollTop = y;
     painel();
   }
 

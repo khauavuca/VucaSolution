@@ -26,7 +26,7 @@
   var st = { v: 'col', fs: 'ATIVO', fc: '', jn: null, f: {}, cal: {}, fer: 'programadas', aviso: '', ver: null, fez: {},
     ferias: [['DIEGO EXEMPLO', '07/12/2026', '21/12/2026', 15, 'programadas'], ['ANA EXEMPLO', '04/01/2027', '02/02/2027', 30, 'programadas'], ['BRUNO EXEMPLO', '', '', 0, 'vencidas', 'período vencido há 42 dias'], ['FÁBIO EXEMPLO', '03/11/2026', '17/11/2026', 15, 'enviadas']] };
 
-  raiz.classList.add('fi'); raiz.classList.add('rh');
+  raiz.classList.add('fi'); raiz.classList.add('rh'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><div class="rh-abas"><button data-vai="col">' + ms('badge') + 'Colaboradores</button><button data-vai="cal">' + ms('calendar_month') + 'Calendário</button><button data-vai="fer">' + ms('beach_access') + 'Férias</button></div><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela" role="application" aria-label="RH de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +

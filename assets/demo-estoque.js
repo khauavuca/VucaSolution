@@ -22,7 +22,7 @@
   var st = { v: 'ficha', pr: 'BURGER PICANHA', vend: 0, pisca: {}, cnt: {}, ok: {}, div: {}, jn: false, f: {}, aviso: '', ver: null, fez: {},
     desp: [['19/11', 'CEBOLA ROXA', 0.4, 'kg', MOT[0], 2.6], ['18/11', 'PÃO BRIOCHE', 6, 'und', MOT[2], 10.8], ['18/11', 'HAMBÚRGUER 150G', 2, 'und', MOT[1], 12.4]] };
 
-  raiz.classList.add('fi'); raiz.classList.add('es');
+  raiz.classList.add('fi'); raiz.classList.add('es'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><div class="es-abas"><button data-vai="ficha">' + ms('menu_book') + 'Ficha técnica</button><button data-vai="cont">' + ms('fact_check') + 'Contagem</button><button data-vai="desp">' + ms('delete') + 'Desperdícios</button></div><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela" role="application" aria-label="Estoque de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +

@@ -26,7 +26,7 @@
   var num = function (k) { return 1606298 + k; };
   var rel = function (s) { return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + s % 60).slice(-2); };
 
-  raiz.classList.add('fi');
+  raiz.classList.add('fi'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela dq rt" role="application" aria-label="Rotas de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
@@ -93,9 +93,10 @@
     [].forEach.call(raiz.querySelectorAll('[data-passo]'), function (li, i) { li.className = (i < cur || fim ? 'ok ' : '') + (i === (st.ver === null ? cur : st.ver) ? 'on' : ''); });
   }
   function mostra(guarda) {
-    var sc = tela.querySelector('[data-sc]'), y = guarda && sc ? sc.scrollTop : 0;
+    var sc = tela.querySelector('[data-sc]'), y = guarda && sc ? sc.scrollTop : 0, rc = tela.querySelector('.rt-c'), y2 = guarda && rc ? rc.scrollTop : 0;
     tela.innerHTML = corpo() + '<div class="fi-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     if (y && tela.querySelector('[data-sc]')) tela.querySelector('[data-sc]').scrollTop = y;
+    if (y2 && tela.querySelector('.rt-c')) tela.querySelector('.rt-c').scrollTop = y2; // celular (v121): quem rola é o quadro inteiro
     painel();
   }
   function despacha() {

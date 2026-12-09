@@ -37,7 +37,7 @@
   var feito = function (o) { return o.lan.reduce(function (t, l) { return t + l.q; }, 0); };
   function pct(s) { var a = 0, b = 0; doSetor(s).forEach(function (o) { a += Math.min(feito(o), o.q); b += o.q; }); return b ? Math.round(a / b * 100) : 0; }
 
-  raiz.classList.add('fi'); raiz.classList.add('pd');
+  raiz.classList.add('fi'); raiz.classList.add('pd'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><div class="pd-abas"><button data-vai="ordem">' + ms('list_alt') + 'Ordem de Produção</button><button data-vai="sep">' + ms('inventory') + 'Separação</button><button data-vai="prod">' + ms('soup_kitchen') + 'Produção</button></div><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela" role="application" aria-label="Produção de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +

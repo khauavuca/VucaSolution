@@ -70,3 +70,76 @@
 .rl-cn span:not(:first-child){text-align:right}
 .rl-cn span:first-child{font-weight:700;display:flex;align-items:center;gap:4px}
 .rl-abc{display:block;width:100%;height:auto}
+
+/* ===== v121: Relatórios no celular (por cima da base .fi-cel de demo-financeiro.css) ===== */
+@media (max-width:700px){
+.fi.fi-cel .rl-abas{display:flex;width:100%;max-width:360px;margin:0 auto 18px}
+.fi.fi-cel .rl-abas button{flex:1;justify-content:center;padding:0 6px}
+.fi.fi-cel .fi-tela .rl-sc{padding-bottom:18px}
+/* abas do relatório correm para o lado */
+.fi.fi-cel .rl-tb{width:auto;gap:16px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+.fi.fi-cel .rl-tb button{flex:none;padding:8px 2px !important;font-size:13px !important;white-space:nowrap;border-bottom-width:2px !important}
+/* filtros: um embaixo do outro, botões grandes */
+.fi.fi-cel .fi-fil.rl-f>div{flex-direction:column;align-items:stretch;gap:8px}
+.fi.fi-cel .fi-fil.rl-f span{margin:0}
+.fi.fi-cel .fi-fil.rl-f span.op{height:auto;gap:6px;overflow:visible}
+.fi.fi-cel .fi-fil.rl-f span.op button{flex:1;min-height:40px;padding:6px 8px !important;margin-left:0;border-radius:8px !important;font-size:12px !important;white-space:normal;line-height:1.2}
+
+/* DRE: o nome da linha em cima e os valores embaixo, em colunas */
+.fi.fi-cel .fi-bx.rl-dre{padding:6px 12px 10px}
+.fi.fi-cel .rl-l{flex-wrap:wrap;height:auto;padding:9px 0;gap:4px 6px;border-bottom:1px solid #eee;font-size:12px !important}
+.fi.fi-cel .rl-l>span{width:100%;gap:6px;white-space:normal;font-size:13px !important}
+.fi.fi-cel .rl-l>span i{width:8px;height:8px;border-radius:2px}
+.fi.fi-cel .rl-l>span .ms{font-size:22px !important}
+.fi.fi-cel .rl-l>b{flex:1 1 0;min-width:0;width:auto;height:auto;min-height:30px;flex-wrap:wrap;justify-content:flex-end;gap:2px 6px;padding:5px 8px;margin-left:0;border-radius:6px;font-size:13px !important}
+.fi.fi-cel .rl-l>b em{width:auto;font-size:11px !important}
+.fi.fi-cel .rl-l.h{padding:4px 0 8px;border-bottom:1px solid #999}
+.fi.fi-cel .rl-l.h>span{display:none}
+.fi.fi-cel .rl-l.h>b{gap:5px;padding:0;font-size:12px !important}
+.fi.fi-cel .rl-l.h>b u{padding:5px 0;border-radius:5px;font-size:10px !important}
+.fi.fi-cel .rl-l.cl{min-height:44px}
+.fi.fi-cel .rl-l.sub{padding:7px 0 7px 14px}
+.fi.fi-cel .rl-l.sub>span{padding-left:0;font-size:12px !important}
+
+/* Produtos: resumos em 2 colunas, os três primeiros em linha inteira */
+.fi.fi-cel .rl-cs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.fi.fi-cel .rl-cs>div:nth-child(-n+3){grid-column:1/-1}
+.fi.fi-cel .rl-cs>div{padding:12px;border-radius:12px}
+.fi.fi-cel .rl-cs small{gap:5px;font-size:10px !important}
+.fi.fi-cel .rl-cs u,.fi.fi-cel .rl-cn u{width:8px;height:8px}
+.fi.fi-cel .rl-cs b{margin:6px 0 6px;font-size:19px !important}
+.fi.fi-cel .rl-cs b em{font-size:12px !important}
+.fi.fi-cel .rl-cs p{gap:8px;font-size:12px !important;line-height:1.6}
+.fi.fi-cel .rl-cs>div>i{height:4px;margin-top:8px}
+.fi.fi-cel .fi-cd.rl-at>em,.fi.fi-cel .rl-2 .fi-cd>em{flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:15px !important}
+.fi.fi-cel .rl-at>div{grid-template-columns:minmax(0,1fr);gap:8px}
+.fi.fi-cel .rl-at p{padding:10px 12px;border-radius:10px;font-size:12.5px !important}
+.fi.fi-cel .rl-at p u{padding:4px 7px;border-radius:5px;font-size:10px !important;margin-bottom:7px}
+.fi.fi-cel .fi-2c.rl-2{grid-template-columns:minmax(0,1fr);gap:0}
+.fi.fi-cel .rl-2 .op button{height:36px;padding:0 12px !important;font-size:12.5px !important}
+.fi.fi-cel .rl-2 .op button:first-child{border-radius:8px 0 0 8px !important}
+.fi.fi-cel .rl-2 .op button:last-child{border-radius:0 8px 8px 0 !important}
+.fi.fi-cel .rl-mv{gap:10px;padding:10px 0}
+.fi.fi-cel .rl-mv>i{width:16px;font-size:12px !important}
+.fi.fi-cel .rl-mv span b{font-size:13px !important}
+.fi.fi-cel .rl-mv span small{margin-top:2px;font-size:11px !important}
+.fi.fi-cel .rl-mv>b{font-size:15px !important}
+.fi.fi-cel .rl-bar{height:8px;border-radius:4px;margin-bottom:8px}
+/* canais viram cartões */
+.fi.fi-cel .rl-cn.h{display:none}
+.fi.fi-cel .rl-cn:not(.h){grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"cn cn cn" "rc pc it" "pm cv .";gap:8px 10px;padding:12px;margin-top:8px;border:0;border-radius:10px;background:#f6f6f6;font-size:13px !important}
+.fi.fi-cel .rl-cn>span{min-width:0;text-align:left !important}
+.fi.fi-cel .rl-cn>span:nth-child(1){grid-area:cn;gap:6px;font-size:14px !important}
+.fi.fi-cel .rl-cn>span:nth-child(2){grid-area:rc}
+.fi.fi-cel .rl-cn>span:nth-child(3){grid-area:pc}
+.fi.fi-cel .rl-cn>span:nth-child(4){grid-area:it}
+.fi.fi-cel .rl-cn>span:nth-child(5){grid-area:pm}
+.fi.fi-cel .rl-cn>span:nth-child(6){grid-area:cv}
+.fi.fi-cel .rl-cn>span:nth-child(n+2):before{display:block;margin-bottom:2px;font-size:10px;color:#888}
+.fi.fi-cel .rl-cn>span:nth-child(2):before{content:"Receita"}
+.fi.fi-cel .rl-cn>span:nth-child(3):before{content:"% da receita"}
+.fi.fi-cel .rl-cn>span:nth-child(4):before{content:"Itens"}
+.fi.fi-cel .rl-cn>span:nth-child(5):before{content:"Preço médio"}
+.fi.fi-cel .rl-cn>span:nth-child(6):before{content:"CMV"}
+.fi.fi-cel .rl-abc text{font-size:9px}
+}

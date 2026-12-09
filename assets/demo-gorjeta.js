@@ -24,7 +24,7 @@
   ];
   var st = { turno: '', stat: '', exp: null, aviso: '', ver: null, fez: {} };
 
-  raiz.classList.add('fi'); raiz.classList.add('gj');
+  raiz.classList.add('fi'); raiz.classList.add('gj'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela" role="application" aria-label="Caixas de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
@@ -93,7 +93,7 @@
     else if ('fx' in d) st.exp = null;
     else if ('abrir' in d) aviso('No sistema, este botão abre o caixa do turno; aqui ele não abre.');
     mostra(true);
-    if (('card' in d || 'cx' in d) && tela.querySelector('.gj-dm')) { var sc = tela.querySelector('[data-sc]'), dm = tela.querySelector('.gj-dm'); if ('cx' in d) sc.scrollTop = Math.max(0, dm.offsetTop - 8); }
+    if (('card' in d || 'cx' in d) && tela.querySelector('.gj-dm')) { var sc = tela.querySelector('[data-sc]'), dm = tela.querySelector('.gj-dm'); if ('cx' in d || window.matchMedia('(max-width:700px)').matches) sc.scrollTop = Math.max(0, dm.offsetTop - 8); } // celular (v121): a conta fica embaixo dos cartões; rola até ela também
   });
   function escala() { var vw = window.innerWidth, z = vw <= 1000 ? Math.max(.8, Math.min(1.3, (vw - 44) / 800)) : Math.max(.6, Math.min(1.35, (raiz.clientWidth - 36 - 350) / 800, (window.innerHeight - 220) / 450)); raiz.style.setProperty('--z', z.toFixed(3)); }
   escala(); window.addEventListener('resize', escala);

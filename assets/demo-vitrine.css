@@ -1,0 +1,118 @@
+/* Vitrine para mexer: Parâmetros › Vuca Food. Usa demo-financeiro.css (moldura fi-tela 800x450) */
+.fi-tela.vt{display:flex;background:#f3f3f4;user-select:auto}
+.fi-tela.vt .fi-av{bottom:auto;top:26px}
+.fi-tela.vt .vt-rl{flex:none;width:16px;background:linear-gradient(#2a2a2e,#0b0b0d);color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:4px}
+.fi-tela.vt .vt-rl b{font-size:4px !important;font-weight:900;line-height:1;margin-bottom:3px}
+.fi-tela.vt .vt-rl i{opacity:.55}
+.fi-tela.vt .vt-rl i.on{opacity:1}
+.fi-tela.vt .vt-rl .ms{font-size:8px !important}
+.fi-tela.vt .vt-b{flex:1;min-width:0;display:flex;flex-direction:column;padding:0 8px 6px}
+.fi-tela.vt .vt-bc{flex:none;display:flex;align-items:center;gap:3px;height:18px;font-size:5.5px !important;color:#8a8a91}
+.fi-tela.vt .vt-bc b{display:flex;align-items:center;gap:3px;margin-left:10px;font-size:6px !important;font-weight:600;color:#33333a}
+.fi-tela.vt .vt-bc .ms{font-size:8px !important}
+.fi-tela.vt .vt-ck{flex:none;display:flex;align-items:flex-start;gap:0;padding:7px 8px 5px;border-radius:5px;background:#fff}
+.fi-tela.vt .vt-ck .pc{flex:none;width:22px;height:22px;margin-right:6px;border-radius:50%;border:2px solid #f59e0b;display:grid;place-items:center;font-size:5.5px !important;font-weight:800}
+.fi-tela.vt .vt-ck .pc.ok{border-color:#22c55e}
+.fi-tela.vt .vt-ck button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:5px !important;line-height:1.15;color:#77777e;text-align:center}
+.fi-tela.vt .vt-ck button::before{content:"";position:absolute;left:-50%;right:50%;top:5px;height:1px;background:#22c55e}
+.fi-tela.vt .vt-ck button:first-of-type::before{display:none}
+.fi-tela.vt .vt-ck button.no::before,.fi-tela.vt .vt-ck button.no+button::before{background:#d4d4d8}
+.fi-tela.vt .vt-ck button i{position:relative;width:11px;height:11px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center}
+.fi-tela.vt .vt-ck button.no i{background:#f59e0b;animation:vtp 1.3s infinite}
+@keyframes vtp{50%{box-shadow:0 0 0 3px rgba(245,158,11,.3)}}
+.fi-tela.vt .vt-ck button.no{color:#b45309;font-weight:700}
+.fi-tela.vt .vt-ck .ms{font-size:7px !important}
+.fi-tela.vt .vt-g{flex:1;min-height:0;display:flex;gap:7px;margin-top:6px}
+.fi-tela.vt .vt-mn{flex:none;width:84px;display:flex;flex-direction:column}
+.fi-tela.vt .vt-mn b{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 4px;font-size:6.5px !important;font-weight:600;color:#33333a}
+.fi-tela.vt .vt-mn button{padding:5px 6px 5px 12px !important;border-left:1.5px solid transparent !important;font-size:6px !important;color:#77777e;text-align:left}
+.fi-tela.vt .vt-mn button.on{border-left-color:#DC2626 !important;background:#fff !important;color:#DC2626}
+.fi-tela.vt .vt-m{flex:1;min-width:0;overflow-y:auto;scrollbar-width:thin;padding:0 2px 10px;background:#fff;border-radius:5px}
+.fi-tela.vt .vt-m section{margin:8px 8px 0;padding:8px 9px 9px;border:1px solid #ececef;border-radius:5px}
+.fi-tela.vt .vt-m h6{margin-bottom:6px;font-size:6px !important;font-weight:700;letter-spacing:.06em;color:#33333a}
+.fi-tela.vt .tx{margin-bottom:6px;font-size:5.5px !important;line-height:1.5;color:#8a8a91}
+.fi-tela.vt .tx b{color:#33333a}
+.fi-tela.vt .mk{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #f0f0f2;font-size:6px !important;color:#33333a}
+.fi-tela.vt .mk b{width:44px;font-weight:600}
+.fi-tela.vt .mk u{padding:2px 5px;border-radius:2px;background:#dcfce7;color:#16a34a;font-size:5px !important;font-weight:700}
+.fi-tela.vt .mk u.n{background:#fef3c7;color:#b45309}
+.fi-tela.vt .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fi-tela.vt .vt-m label{font-size:6px !important;color:#33333a}
+.fi-tela.vt .vt-ti{display:block;width:100%;height:18px;margin-top:4px;padding:0 6px;border:1px solid #d4d4d8;border-radius:3px;background:#fff;font:inherit;font-size:6.5px !important;color:#222;outline:0}
+.fi-tela.vt .vt-ti:focus{border-color:#DC2626}
+.fi-tela.vt label>span.rg{display:flex;align-items:center;gap:4px;height:18px;margin-top:4px;padding:0;border:0;background:none;overflow:visible}
+.fi-tela.vt .rg small{font-size:4.5px !important;color:#a0a0a8}
+.fi-tela.vt .rg b{font-size:6.5px !important}
+.fi-tela.vt .vt-ni{flex:1;min-width:0;height:10px;margin:0;accent-color:#DC2626;cursor:pointer}
+.fi-tela.vt .vt-m label em{display:block;margin-top:3px;font-size:5px !important;color:#a0a0a8}
+.fi-tela.vt .md{padding:6px;border:1px solid #f0f0f2;border-radius:4px;text-align:center}
+.fi-tela.vt .md small{display:block;margin-bottom:5px;font-size:4.5px !important;letter-spacing:.06em;color:#a0a0a8;text-align:left}
+.fi-tela.vt .lg{display:grid;place-items:center;border-radius:50%;background:linear-gradient(160deg,#2a2a2e,#0b0b0d);color:#fff;font-weight:800;line-height:1.05;text-align:center}
+.fi-tela.vt .md .lg{width:34px;height:34px;margin:0 auto;font-size:5.5px !important}
+.fi-tela.vt .md img{display:block;width:70px;height:34px;margin:0 auto;border-radius:3px;object-fit:cover}
+.fi-tela.vt .md .vz{display:flex;align-items:center;justify-content:center;gap:3px;width:70px;height:34px;margin:0 auto;border:1px dashed #c4c4cb;border-radius:3px;font-size:5px !important;color:#a0a0a8}
+.fi-tela.vt .md p{display:flex;justify-content:center;gap:8px;margin-top:5px}
+.fi-tela.vt .md button{display:flex;align-items:center;gap:2px;font-size:5.5px !important;color:#55555c}
+.fi-tela.vt .md button.r{color:#DC2626}
+.fi-tela.vt .md button.pr{height:15px;padding:0 8px !important;border-radius:3px !important;background:#DC2626 !important;color:#fff !important;font-weight:700}
+.fi-tela.vt .md .ms{font-size:7px !important}
+.fi-tela.vt .fn{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.fi-tela.vt .fn>div{display:flex;align-items:center;gap:6px;padding:6px 7px;border:1px solid #e4e4e8;border-radius:4px}
+.fi-tela.vt .fn>div.on{border-color:#86efac}
+.fi-tela.vt .fn .tg{flex:none;width:18px;height:10px;border-radius:99px !important;background:#d4d4d8 !important;position:relative;transition:.15s}
+.fi-tela.vt .fn .tg i{position:absolute;left:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#fff;transition:.15s}
+.fi-tela.vt .fn .on .tg{background:#DC2626 !important}
+.fi-tela.vt .fn .on .tg i{left:9px}
+.fi-tela.vt .fn .ic{flex:none;width:15px;height:15px;border-radius:3px;background:#f1f1f3;color:#a0a0a8;display:grid;place-items:center}
+.fi-tela.vt .fn .on .ic{background:#dcfce7;color:#16a34a}
+.fi-tela.vt .fn .nm{flex:1;min-width:0}
+.fi-tela.vt .fn b{display:block;font-size:6.5px !important;font-weight:600}
+.fi-tela.vt .fn small{display:block;font-size:5px !important;color:#a0a0a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-tela.vt .fn .qr{flex:none;width:15px;height:15px;border:1px solid #e4e4e8 !important;border-radius:3px !important;display:grid;place-items:center}
+.fi-tela.vt .dg{margin-top:8px}
+.fi-tela.vt .dg>b{display:block;font-size:7px !important;font-weight:600}
+.fi-tela.vt .dg>small{display:block;margin:1px 0 4px;font-size:5px !important;color:#a0a0a8}
+.fi-tela.vt .dg>div{display:flex;gap:5px}
+.fi-tela.vt .dg>div>span,.fi-tela.vt .dg .ad{position:relative;width:40px;height:70px;border:1px dashed #d4d4d8 !important;border-radius:4px !important;background:#f6f6f7 !important;overflow:hidden}
+.fi-tela.vt .dg .ad{font-size:12px !important;color:#DC2626 !important;border-color:#DC2626 !important;background:#fef2f2 !important}
+.fi-tela.vt .dg span.on{border:1.5px solid #22c55e !important}
+.fi-tela.vt .dg img{display:block;width:100%;height:100%;object-fit:cover}
+.fi-tela.vt .dg u{position:absolute;left:2px;right:2px;bottom:2px;padding:2px 0;border-radius:2px;background:#dcfce7;color:#16a34a;font-size:4.5px !important;font-weight:700;text-align:center}
+.fi-tela.vt .dg span button{position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50% !important;background:rgba(0,0,0,.55) !important;color:#fff !important;display:grid;place-items:center}
+.fi-tela.vt .dg span button .ms{font-size:7px !important}
+.fi-tela.vt .vt-pv{flex:none;width:158px;display:flex;flex-direction:column;padding:6px 8px 0;border-radius:5px;background:#f8f8f9}
+.fi-tela.vt .vt-pv>p{display:flex;justify-content:space-between;font-size:5px !important;color:#8a8a91}
+.fi-tela.vt .vt-pv>p em{color:#DC2626}
+.fi-tela.vt .vt-pv .ab{display:flex;margin:5px 0;padding:2px;border-radius:4px;background:#ececef}
+.fi-tela.vt .vt-pv .ab button{flex:1;height:13px;border-radius:3px !important;font-size:5.5px !important;color:#8a8a91}
+.fi-tela.vt .vt-pv .ab button.on{background:#fff !important;color:#222;font-weight:600}
+.fi-tela.vt .ph{flex:1;min-height:0;display:flex;flex-direction:column;margin:0 6px;border:3px solid #17171a;border-bottom:0;border-radius:11px 11px 0 0;overflow:hidden;background:#fff}
+.fi-tela.vt .ph .tp{flex:none;display:flex;align-items:center;gap:4px;height:17px;padding:0 5px;background:#DC2626;color:#fff}
+.fi-tela.vt .ph .tp b{flex:1;font-size:5.5px !important;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-tela.vt .ph .tp .ms{font-size:8px !important}
+.fi-tela.vt .ph .sc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:6px}
+.fi-tela.vt .ph .cv{height:44px;overflow:hidden;background:#e4e4e8;display:grid;place-items:center}
+.fi-tela.vt .ph .cv img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.fi-tela.vt .ph .cv span{display:flex;align-items:center;gap:3px;font-size:5px !important;color:#a0a0a8}
+.fi-tela.vt .ph .id{display:flex;align-items:flex-end;gap:5px;margin-top:-9px;padding:0 7px;position:relative}
+.fi-tela.vt .ph .id .lg{flex:none;width:26px;height:26px;font-size:4.5px !important;box-shadow:0 0 0 1.5px #fff}
+.fi-tela.vt .ph .id b{display:flex;align-items:center;gap:2px;font-size:6.5px !important;font-weight:700}
+.fi-tela.vt .ph .id b .ms{font-size:6px !important;color:#DC2626}
+.fi-tela.vt .ph .id small{display:block;font-size:4px !important;font-weight:700;color:#16a34a}
+.fi-tela.vt .ph .sg{display:block;margin:5px 7px 0;padding:4px 0;border-radius:99px;background:#DC2626;color:#fff;font-size:5.5px !important;font-weight:700;text-align:center}
+.fi-tela.vt .ph .bo{display:flex;justify-content:space-between;margin:6px 8px 2px}
+.fi-tela.vt .ph .bo span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:4px !important;color:#a0a0a8}
+.fi-tela.vt .ph .bo i{width:20px;height:20px;border-radius:50%;overflow:hidden;background:#f1f1f3;display:grid;place-items:center}
+.fi-tela.vt .ph .bo .on{color:#222}
+.fi-tela.vt .ph .bo .on i{box-shadow:0 0 0 1px #fff,0 0 0 2px #DC2626}
+.fi-tela.vt .ph .bo img{width:100%;height:100%;object-fit:cover}
+.fi-tela.vt .ph .cn{display:flex;gap:2px;width:max-content;margin:5px auto 0;padding:1.5px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.fi-tela.vt .ph .cn i{padding:2.5px 6px;border-radius:99px;font-size:5px !important;font-weight:700}
+.fi-tela.vt .ph .cn i.on{background:#DC2626;color:#fff}
+.fi-tela.vt .ph .bt{display:flex;align-items:center;justify-content:center;gap:3px;margin:5px 7px 0;padding:4.5px 0;border-radius:5px;background:#DC2626;color:#fff;font-size:5.5px !important;font-weight:700}
+.fi-tela.vt .ph .ln{display:flex;align-items:center;gap:5px;margin:4px 7px 0;padding:4px 5px;border-radius:5px;box-shadow:0 1px 5px rgba(0,0,0,.14)}
+.fi-tela.vt .ph .ln span:not(.ms){flex:1}
+.fi-tela.vt .ph .ln b{display:block;font-size:5.5px !important;font-weight:700}
+.fi-tela.vt .ph .ln small{display:block;font-size:4.5px !important;color:#8a8a91}
+.fi-tela.vt .ph .ln .ms,.fi-tela.vt .ph .bt .ms{font-size:7px !important}
+.fi-tela.vt .ph .sem{margin:8px 9px 0;font-size:5px !important;line-height:1.4;color:#a0a0a8;text-align:center}

@@ -41,3 +41,64 @@
 .gj-dm>div i.r{background:linear-gradient(160deg,#2a2a2e,#0b0b0d);color:#ccc}
 .gj-dm>div i.r b{color:#fff}
 .gj-dm>button{width:15px;height:15px;font-size:10px !important;color:#777 !important}
+
+/* ===== v121: Gorjeta no celular (por cima da base .fi-cel de demo-financeiro.css) ===== */
+@media (max-width:700px){
+/* sem janela dentro do .fi-c; relative porque o JS rola até a conta com offsetTop */
+.fi.fi-cel .fi-tela .gj-sc{position:relative;padding-bottom:18px}
+/* filtros: turno e status em linha inteira */
+.fi.fi-cel .fi-fil.gj-f{padding-top:12px}
+.fi.fi-cel .fi-fil.gj-f>div{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.fi.fi-cel .fi-fil.gj-f label:nth-child(3),.fi.fi-cel .fi-fil.gj-f label:nth-child(4),.fi.fi-cel .fi-fil.gj-f label:nth-child(5){grid-column:1/-1}
+.fi.fi-cel .fi-fil.gj-f label>span.op{height:auto;gap:6px;flex-wrap:nowrap}
+.fi.fi-cel .fi-fil.gj-f .op button{flex:1;height:38px;margin-left:0;border-radius:8px !important;font-size:13px !important}
+/* cartões de venda: um embaixo do outro */
+.fi.fi-cel .gj-cs{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
+.fi.fi-cel .fi-tela .gj-cd{padding:14px !important;border-radius:12px !important;border-width:2px !important}
+.fi.fi-cel .gj-cd>b{margin-bottom:10px;font-size:15px !important}
+.fi.fi-cel .gj-cd>b em{font-size:17px !important}
+.fi.fi-cel .gj-cd>div{grid-template-columns:1.3fr 1fr 1.2fr;gap:6px;min-height:26px;font-size:12px !important}
+.fi.fi-cel .gj-cd>div i{text-align:right}
+.fi.fi-cel .gj-cd>div span small{font-size:10px !important}
+.fi.fi-cel .gj-cd>div.h{min-height:20px;font-size:11px !important}
+.fi.fi-cel .gj-cd>div.g{margin:6px -6px 0;padding:6px;border-radius:8px}
+/* conta do percentual: 2 por linha */
+.fi.fi-cel .gj-dm{flex-wrap:wrap;gap:10px;padding:12px;border-radius:12px;margin-bottom:12px;position:relative}
+.fi.fi-cel .gj-dm>span{flex:1 0 100%;padding-right:34px;gap:6px;font-size:12.5px !important}
+.fi.fi-cel .gj-dm>span .ms{font-size:18px !important}
+.fi.fi-cel .gj-dm>div{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fi.fi-cel .gj-dm>div i{padding:8px 10px;border-radius:8px;font-size:10.5px !important;white-space:normal}
+.fi.fi-cel .gj-dm>div i b{margin-top:4px;font-size:15px !important}
+.fi.fi-cel .gj-dm>button{position:absolute;right:6px;top:6px;width:40px;height:40px;font-size:22px !important}
+/* resumo da lista: 2 por linha */
+.fi.fi-cel .fi-bx.gj-bx{padding:12px}
+.fi.fi-cel .gj-rs{grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.fi.fi-cel .gj-rs i{padding:10px 12px;border-radius:10px;font-size:10px !important}
+.fi.fi-cel .gj-rs i b{margin-top:6px;font-size:15px !important}
+.fi.fi-cel .gj-rs i small{font-size:10px !important}
+/* caixas viram cartões */
+.fi.fi-cel .fi-tela div.gj-l.h{display:none}
+.fi.fi-cel .fi-tela .gj-l{grid-template-columns:1fr 1fr auto;grid-template-areas:"d c s" "u u p" "t g p" "x f z";gap:5px 10px;min-height:0;padding:12px !important;margin-top:8px;border-radius:10px !important;border-left-width:4px !important;background:#f7f7f7;font-size:12px !important;color:#555}
+.fi.fi-cel .fi-tela button.gj-l:nth-child(odd){background:#f2f2f2}
+.fi.fi-cel .fi-tela button.gj-l.on{background:#eef2ff;box-shadow:inset 0 0 0 2px #222}
+.fi.fi-cel .gj-l>span{min-width:0}
+.fi.fi-cel .gj-l>span:nth-child(1){grid-area:d;font-weight:700;font-size:13px !important;color:#222}
+.fi.fi-cel .gj-l>span:nth-child(2){grid-area:c;font-weight:700}
+.fi.fi-cel .gj-l>span:nth-child(2):before{content:"Cód. ";font-weight:400;color:#555}
+.fi.fi-cel .gj-l>span:nth-child(3){grid-area:u}
+.fi.fi-cel .gj-l>span:nth-child(3) b{display:inline;margin-left:6px;color:#222}
+.fi.fi-cel .gj-l>span:nth-child(4){grid-area:s;justify-self:end}
+.fi.fi-cel .gj-l>span:nth-child(5){grid-area:x}
+.fi.fi-cel .gj-l>span:nth-child(5):before{content:"Desc. "}
+.fi.fi-cel .gj-l>span:nth-child(6){grid-area:f}
+.fi.fi-cel .gj-l>span:nth-child(6):before{content:"Fundo "}
+.fi.fi-cel .gj-l>span:nth-child(7){grid-area:t}
+.fi.fi-cel .gj-l>span:nth-child(7):before{content:"Total "}
+.fi.fi-cel .gj-l>span:nth-child(8){grid-area:g;font-weight:700;color:#222}
+.fi.fi-cel .gj-l>span:nth-child(8):before{content:"Gorjeta ";font-weight:400;color:#555}
+.fi.fi-cel .gj-l>span:nth-child(9){grid-area:p;justify-self:end;align-self:center;font-size:17px !important;font-weight:800;color:#222}
+.fi.fi-cel .gj-l>span:nth-child(10){grid-area:z;justify-self:end}
+.fi.fi-cel .gj-l>span:nth-child(10):before{content:"Dif. ";color:#555}
+.fi.fi-cel .gj-l>span:nth-child(11){display:none}
+.fi.fi-cel .gj-vz{padding:24px 8px;font-size:13px !important}
+}

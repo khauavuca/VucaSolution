@@ -71,3 +71,88 @@
 .np-ob{display:flex;gap:6px;align-items:flex-start;margin:10px 12px 0 !important;padding:7px 9px;border-radius:4px;background:#fff7ed;font-size:6.6px !important;line-height:1.5;color:#333}
 .np-ob .ms{font-size:10px !important;color:#f59e0b}
 .np-ok{display:flex;align-items:center;gap:4px;margin-right:auto;color:#15803d;font-size:6.6px !important;font-weight:700}
+
+/* ===== v121: NPS no celular (por cima da base .fi-cel de demo-financeiro.css) ===== */
+@media (max-width:700px){
+.fi.fi-cel .np-abas{display:flex;width:100%;max-width:360px;margin:0 auto 18px}
+.fi.fi-cel .np-abas button{flex:1;justify-content:center;padding:0 6px}
+/* pesquisa do cliente: o cartão ocupa a tela do celular */
+.fi.fi-cel .np-fd{position:relative;inset:auto;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;justify-content:center;padding:16px 14px;background:#f1f1f1}
+.fi.fi-cel .np-cd{width:100%;padding:18px 16px;border-radius:20px}
+.fi.fi-cel .np-tp{gap:10px;margin-bottom:16px}
+.fi.fi-cel .np-tp>i{width:36px;height:36px;font-size:9px !important}
+.fi.fi-cel .fi-tela .np-tp b{font-size:15px !important}
+.fi.fi-cel .fi-tela .np-tp small{font-size:11.5px !important}
+.fi.fi-cel .fi-tela .np-tp button{width:40px;height:40px;font-size:22px !important}
+.fi.fi-cel .np-pt{margin-bottom:18px}
+.fi.fi-cel .np-pt i{width:30px;height:30px;font-size:11px !important}
+.fi.fi-cel .np-pt i.ok{font-size:10px !important}
+.fi.fi-cel .fi-tela .np-k{font-size:11px !important}
+.fi.fi-cel .np-cd h5{margin:6px 0 14px !important;font-size:22px !important}
+.fi.fi-cel .np-es{gap:4px}
+.fi.fi-cel .fi-tela .np-es button{width:48px;height:48px;display:grid;place-items:center}
+.fi.fi-cel .fi-tela .np-es button .ms{font-size:44px !important}
+.fi.fi-cel .fi-tela .np-so{margin:8px 0 16px;font-size:13px !important}
+.fi.fi-cel .fi-tela .np-cd .pr,.fi.fi-cel .fi-tela .np-cd .sc{height:48px;font-size:14px !important}
+.fi.fi-cel .np-cm{gap:8px}
+.fi.fi-cel .fi-tela .np-cm button{min-height:46px;padding:12px 14px !important;border-radius:12px !important;font-size:14px !important;line-height:1.3}
+.fi.fi-cel .np-fim>.ms{font-size:56px !important}
+.fi.fi-cel .fi-tela .np-fim p{font-size:14px !important}
+.fi.fi-cel .np-fim button{margin-top:10px}
+
+/* relatório: abas que correm para o lado, filtros em 2 colunas */
+.fi.fi-cel .np-tb{width:auto;gap:16px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+.fi.fi-cel .fi-tela .np-tb button{flex:none;padding:8px 2px !important;font-size:13px !important;white-space:nowrap;border-bottom-width:2px !important}
+.fi.fi-cel .fi-fil.np-f{padding-top:0}
+.fi.fi-cel .fi-fil.np-f label.g2{grid-column:1/-1}
+.fi.fi-cel .fi-fil.np-f label>span.op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;height:auto;overflow:visible}
+.fi.fi-cel .fi-fil.np-f .op button{height:38px;margin-left:0;border-radius:8px !important;font-size:13px !important}
+.fi.fi-cel .fi-bx.np-bx{padding:12px}
+/* visitas viram cartões */
+.fi.fi-cel .np-l.h{display:none}
+.fi.fi-cel .np-l{grid-template-columns:repeat(3,minmax(0,1fr)) auto;grid-template-areas:"cl cl cl lp" "av rt rt ob" "dt tp ms ps" "tn pg nt qv";align-items:start;gap:8px 10px;min-height:0;padding:12px;margin-top:8px;border-radius:10px;background:#f7f7f7;font-size:12px !important;color:#555}
+.fi.fi-cel .np-l:not(.h):nth-child(even){background:#f2f2f2}
+.fi.fi-cel .np-l.nv{box-shadow:inset 4px 0 0 #e11d2e}
+.fi.fi-cel .np-l>span{min-width:0}
+.fi.fi-cel .np-l small{font-size:11px !important}
+.fi.fi-cel .np-l>span:nth-child(1){grid-area:dt}
+.fi.fi-cel .np-l>span:nth-child(2){grid-area:cl;color:#222}
+.fi.fi-cel .np-l>span:nth-child(2) b{font-size:14px !important}
+.fi.fi-cel .np-l>span:nth-child(3){grid-area:tp}
+.fi.fi-cel .np-l>span:nth-child(4){grid-area:ms}
+.fi.fi-cel .np-l>span:nth-child(5){grid-area:ps}
+.fi.fi-cel .np-l>span:nth-child(6){grid-area:tn}
+.fi.fi-cel .np-l>span:nth-child(7){grid-area:pg}
+.fi.fi-cel .np-l>span:nth-child(8){grid-area:nt}
+.fi.fi-cel .np-l>span:nth-child(9){grid-area:av}
+.fi.fi-cel .np-l>span:nth-child(10){grid-area:qv}
+.fi.fi-cel .np-l>span:nth-child(11){grid-area:rt}
+.fi.fi-cel .np-l>span:nth-child(12){grid-area:ob;justify-self:end;align-self:center}
+.fi.fi-cel .np-l>span:nth-child(13){grid-area:lp;align-self:start}
+.fi.fi-cel .np-l>span:nth-child(-n+11):not(:nth-child(2)):before{display:block;margin-bottom:2px;font-size:10px;color:#888}
+.fi.fi-cel .np-l>span:nth-child(1):before{content:"Data"}
+.fi.fi-cel .np-l>span:nth-child(3):before{content:"Tipo"}
+.fi.fi-cel .np-l>span:nth-child(4):before{content:"Mesa"}
+.fi.fi-cel .np-l>span:nth-child(5):before{content:"Pessoas"}
+.fi.fi-cel .np-l>span:nth-child(6):before{content:"Turno"}
+.fi.fi-cel .np-l>span:nth-child(7):before{content:"Pagamento"}
+.fi.fi-cel .np-l>span:nth-child(8):before{content:"Notas"}
+.fi.fi-cel .np-l>span:nth-child(10):before{content:"Visitas"}
+.fi.fi-cel .np-l>span:nth-child(9):before{content:"Média"}
+.fi.fi-cel .np-l>span:nth-child(11):before{content:"Retorno avaliação"}
+.fi.fi-cel .np-l u{padding:4px 8px;border-radius:5px;font-size:12px !important}
+.fi.fi-cel .np-l .ob .ms{font-size:20px !important}
+.fi.fi-cel .np-lp{width:42px;height:42px;border-radius:10px !important}
+.fi.fi-cel .np-lp .ms{font-size:22px !important}
+.fi.fi-cel .np-vz{padding:24px 8px;font-size:13px !important}
+/* janela da visita */
+.fi.fi-cel .np-rs{gap:6px;margin:14px 16px 10px !important}
+.fi.fi-cel .np-rs span{padding:6px 10px;border-radius:6px;font-size:12px !important}
+.fi.fi-cel .np-ts{margin:0 16px;grid-template-columns:minmax(0,1fr)}
+.fi.fi-cel .np-ts div{min-height:36px;font-size:14px !important}
+.fi.fi-cel .np-ts i{font-size:18px !important}
+.fi.fi-cel .np-ob{gap:8px;margin:12px 16px 0 !important;padding:10px 12px;border-radius:10px;font-size:13px !important}
+.fi.fi-cel .np-ob .ms{font-size:18px !important}
+.fi.fi-cel .np-ok{flex:1 0 100%;justify-content:center;gap:6px;font-size:14px !important}
+.fi.fi-cel .np-ok .ms{font-size:20px !important}
+}

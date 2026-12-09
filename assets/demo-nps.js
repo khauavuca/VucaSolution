@@ -26,7 +26,7 @@
   var media = function (n) { return n.reduce(function (a, b) { return a + b; }, 0) / n.length; };
   var tipo = function (m) { return m >= 4.5 ? 'P' : m >= 3.5 ? 'N' : 'D'; };
 
-  raiz.classList.add('fi'); raiz.classList.add('np');
+  raiz.classList.add('fi'); raiz.classList.add('np'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><div class="np-abas"><button data-vai="cli">' + ms('star') + 'O cliente avalia</button><button data-vai="rel">' + ms('table_rows') + 'A casa lê</button></div><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela" role="application" aria-label="Avaliação de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +

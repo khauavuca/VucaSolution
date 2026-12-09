@@ -83,3 +83,74 @@
 .bq-dica{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:13px !important;color:rgba(29,29,31,.6)}
 .bq-dica .ms{font-size:17px !important}
 }
+
+/* ===== v121: versão de celular. A tela vira um app de celular em pé, sem arrastar para o lado ===== */
+@media (max-width:700px){
+.bq-rol{overflow:visible;padding:0;margin:0;max-width:100%;display:flex;flex-direction:column;align-items:center}
+.bq-dica{display:none !important}
+.bq .dt-ap{width:100%;height:auto;display:flex;justify-content:center}
+.bq-tela{position:relative;width:100%;max-width:360px;height:min(640px,calc(100svh - 120px));min-height:520px;transform:none;border-radius:30px;
+  box-shadow:0 0 0 7px #17171a,0 0 0 8px #3a3a40,0 30px 60px -24px rgba(0,0,0,.5)}
+.bq-tela .ms{font-size:18px !important}
+
+/* Retaguarda: barra lateral sai, a tabela vira lista de cartões */
+.bq-r{display:flex;flex-direction:column}
+.bq-rt{position:relative;flex:none;height:52px;padding:0 16px}
+.bq-rt i{width:30px;height:30px;border-radius:7px;font-size:8px !important}
+.bq-rt b{font-size:14px !important}
+.bq-rt span{gap:14px}
+.bq-rt span .ms{font-size:22px !important}
+.bq-rs{display:none}
+.bq-rc{position:relative;left:auto;right:auto;top:auto;bottom:auto;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:16px 16px 20px}
+.bq-rc::-webkit-scrollbar{display:none}
+.bq-rc>small{font-size:12px !important}
+.bq-add{display:block;width:100%;margin-top:14px;height:46px;border-radius:10px !important;font-size:14px !important}
+.bq-fil{margin-top:14px;border-radius:12px;padding:0 14px 16px}
+.bq-fil em{margin:0 -14px 12px;padding:10px 14px;font-size:11px !important}
+.bq-fil em u{width:16px;height:16px;margin-left:6px;font-size:10px}
+.bq-fil label{font-size:11px !important;margin-bottom:6px}
+.bq-fil span{width:100%;height:44px;padding:0 12px;border-radius:8px;font-size:15px !important}
+.bq-tb{margin-top:14px;border-radius:12px;padding:4px 0}
+.bq-tb>div.h{display:none}
+.bq-tb>div{height:auto;min-height:64px;gap:10px;padding:10px 12px 10px 14px;font-size:15px !important}
+.bq-tb>div:not(.h):nth-child(even){background:none}
+.bq-tb>div+div:not(:nth-child(2)){border-top:1px solid #eee}
+.bq-tb span{flex:none;width:auto;min-width:30px;height:30px;padding:0 6px;border-radius:8px;background:#f1f1f1;display:grid;place-items:center;font-size:12px !important;font-weight:700;color:#777}
+.bq-tb button{width:40px;height:40px;border-radius:9px !important}
+.bq-tb button .ms{font-size:20px !important}
+.bq-tb p{padding:20px 14px;font-size:14px !important}
+
+/* janela de cadastro: sobe de baixo */
+.bq-veu{place-items:end center;border-radius:inherit}
+.bq-jn{width:100%;border-radius:22px 22px 0 0;padding:22px 18px 18px}
+.bq-jn h6{font-size:20px !important;margin-bottom:16px}
+.bq-jn label{font-size:12px !important;margin-bottom:6px}
+.bq-jn input,.bq-jn span{height:46px;padding:0 12px;border-radius:8px;font-size:16px !important;margin-bottom:14px}
+.bq-jn div{gap:8px;margin-top:6px}
+.bq-jn button{flex:1;height:50px;border-radius:10px !important;font-size:15px !important}
+
+/* Frente de Loja */
+.bq-p{display:flex;flex-direction:column}
+.bq-pt{position:relative;flex:none;height:52px;padding:0 16px;gap:14px}
+.bq-pt .vt{left:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center}
+.bq-pt .vt .ms{font-size:26px !important}
+.bq-pt .lg{left:50px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font-size:11px !important}
+.bq-pt .lg i{width:28px;height:28px;margin:0;border-radius:7px;font-size:7px !important}
+.bq-pt .ci{font-size:0 !important}
+.bq-pt .ci .ms,.bq-pt .cz .ms{font-size:22px !important}
+.bq-p h6{position:relative;left:auto;top:auto;margin:22px 16px 0;font-size:22px !important}
+.bq-ch{position:relative;left:auto;top:auto;height:48px;margin:16px 16px 0;gap:12px;font-size:15px !important}
+.bq-ch i{width:44px;height:26px;border-radius:13px !important}
+.bq-ch i:after{left:3px;top:3px;width:20px;height:20px}
+.bq-ch.on i:after{left:21px}
+.bq-sel{position:relative;left:auto;top:auto;width:auto;height:48px;margin:12px 16px 0;border-radius:10px !important;font-size:15px !important}
+.bq-tela .bq-sel{padding:0 10px 0 14px !important}
+.bq-sel .ms{font-size:26px !important}
+.bq-op{position:relative;left:auto;top:auto;width:auto;margin:0 16px;border-radius:0 0 10px 10px;overflow:hidden}
+.bq-op button{height:46px;padding:0 14px !important;font-size:15px !important}
+.bq-sv{position:relative;left:auto;top:auto;height:50px;margin:16px 16px 0;justify-content:center;gap:8px;border-radius:10px !important;font-size:15px !important}
+.bq-sv .ms{font-size:20px !important}
+
+/* aviso no topo, sem cobrir os botões */
+.bq-av{top:62px;bottom:auto;font-size:13px !important;padding:10px 18px;border-radius:20px;width:max-content;max-width:88%;white-space:normal;text-align:center}
+}

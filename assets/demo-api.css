@@ -99,3 +99,91 @@
 .ap-rs pre i{font-style:normal;font-size:inherit !important}
 .ap-rs pre .k{color:#222}.ap-rs pre .s{color:#0369a1}.ap-rs pre .n{color:#c2410c}
 .ap-rs small{display:block;padding:5px 5px 2px;font-size:5.2px !important;color:#777}
+
+.fi-tela .ap-vt{display:none}
+
+/* ===== v121: VUCA API no celular (por cima da base .fi-cel de demo-financeiro.css) ===== */
+@media (max-width:700px){
+.fi.fi-cel .ap-abas{display:flex;width:100%;max-width:360px;margin:0 auto 18px}
+.fi.fi-cel .ap-abas button{flex:1;justify-content:center;padding:0 8px}
+/* lista de assinaturas */
+.fi.fi-cel .fi-bt button.br{background:#fff !important}
+.fi.fi-cel .fi-bx.ap-bx{padding:12px;margin-bottom:12px}
+.fi.fi-cel .ap-l{grid-template-columns:minmax(0,1fr) auto;gap:10px;min-height:44px;padding:8px 4px;font-size:13px !important}
+.fi.fi-cel .ap-l.h{min-height:30px;font-size:10.5px !important}
+.fi.fi-cel .ap-l b{font-size:14px !important}
+.fi.fi-cel .ap-l b i{width:9px;height:9px;margin-right:6px}
+.fi.fi-cel .ap-l small{gap:5px;margin-top:6px;font-size:11px !important}
+.fi.fi-cel .ap-l small u{gap:3px;padding:3px 7px;border-radius:6px}
+.fi.fi-cel .ap-l small u .ms{font-size:14px !important}
+.fi.fi-cel .ap-vz{padding:24px 8px;font-size:13px !important}
+/* contratação: planos em duas colunas, unidades empilhadas */
+.fi.fi-cel .ap-h{margin:0 0 8px !important;font-size:13px !important}
+.fi.fi-cel .ap-h small{font-size:10.5px !important}
+.fi.fi-cel .ap-p{margin:0 0 10px !important;font-size:12.5px !important}
+.fi.fi-cel .ap-pls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fi.fi-cel .fi-tela .ap-pl{padding:10px !important;border-top-width:3px !important;border-radius:10px !important}
+.fi.fi-cel .ap-pl small{font-size:11px !important}
+.fi.fi-cel .ap-pl>b{margin:5px 0 7px;padding-bottom:7px;font-size:16px !important;white-space:normal}
+.fi.fi-cel .ap-pl>b i{font-size:10.5px !important}
+.fi.fi-cel .ap-pl span{align-items:flex-start;gap:4px;min-height:0;margin-top:4px;font-size:11px !important;line-height:1.3}
+.fi.fi-cel .ap-pl span .ms{font-size:14px !important}
+.fi.fi-cel .ap-g2{grid-template-columns:minmax(0,1fr);gap:14px}
+.fi.fi-cel .ap-g2 .lb,.fi.fi-cel .ap-cx{font-size:12px !important}
+.fi.fi-cel .ap-g2 .lb small{margin-top:6px;font-size:11px !important}
+.fi.fi-cel .ap-ch{gap:6px;margin-top:6px}
+.fi.fi-cel .ap-ch button{height:44px;gap:8px;padding:0 12px !important;border-radius:9px !important;font-size:13px !important}
+.fi.fi-cel .ap-ch button .ms{font-size:20px !important}
+.fi.fi-cel .ap-ch em{height:44px;padding:0 12px;border-radius:9px;font-size:11.5px !important}
+.fi.fi-cel .ap-cx{width:100%;margin-top:14px}
+.fi.fi-cel .ap-cx span{height:42px;margin-top:5px;padding:0 12px;border-radius:9px;font-size:13px !important}
+.fi.fi-cel .ap-tm{padding:10px 12px 10px 28px !important;border-radius:9px;font-size:12px !important}
+.fi.fi-cel .ap-tm li{margin-bottom:4px;font-size:12px !important}
+.fi.fi-cel .fi-tela .ap-ac{align-items:flex-start;gap:10px;padding:12px !important;border-radius:10px !important;font-size:12.5px !important;line-height:1.4}
+.fi.fi-cel .ap-ac .ms{font-size:22px !important}
+.fi.fi-cel .fi-tela .ap-sc.rd{padding-bottom:18px}
+/* rodapé com o total: faixa presa embaixo da tela */
+.fi.fi-cel .fi-tot.ap-rd{position:relative;left:auto;right:auto;bottom:auto;margin:0;flex-wrap:wrap;gap:8px 12px;overflow:visible;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));border-radius:0;font-size:12px !important}
+.fi.fi-cel .fi-tot.ap-rd>span{flex:1 0 100%;font-size:12px !important}
+.fi.fi-cel .fi-tot.ap-rd button .ms{flex:none;font-size:18px !important}
+.fi.fi-cel .fi-tot.ap-rd>b{flex:1;align-self:center;font-size:17px !important}
+.fi.fi-cel .fi-tot.ap-rd button{flex:none;height:44px;padding:0 18px !important;border-radius:10px !important;font-size:14px !important;gap:6px}
+/* janela da chave */
+.fi.fi-cel .fi-jn.ap-jn p{margin:16px 16px 12px !important;font-size:13px !important}
+.fi.fi-cel .ap-kv{flex-wrap:wrap;gap:8px;margin:0 16px}
+.fi.fi-cel .ap-kv code{flex:1 1 100%;height:44px;padding:0 12px;border-radius:9px;font-size:12.5px !important;overflow:hidden}
+.fi.fi-cel .ap-kv button{flex:1;justify-content:center;height:44px;border-radius:9px !important;font-size:13px !important;gap:6px}
+/* documentação: lista de áreas em cima e a página embaixo; com uma consulta aberta, só a página */
+.fi.fi-cel .ap-dc{display:flex;flex-direction:column;font-size:13px !important}
+.fi.fi-cel .ap-ds{flex:none;max-height:52%;padding:20px 12px 8px;border-right:0;border-bottom:1px solid #e8e8e8;scrollbar-width:none}
+.fi.fi-cel .ap-dc.ep .ap-ds{display:none}
+.fi.fi-cel .ap-ds .bs{height:36px;gap:6px;margin:0 0 8px !important;padding:0 12px;border-radius:9px;font-size:13px !important}
+.fi.fi-cel .ap-ds .bs .ms{font-size:18px !important}
+.fi.fi-cel .fi-tela .ap-ds .ar{min-height:40px;padding:0 10px !important;border-radius:8px !important;font-size:14px !important}
+.fi.fi-cel .ap-ds .ar .ms{font-size:20px !important}
+.fi.fi-cel .fi-tela .ap-ds .ep{min-height:38px;gap:8px;padding:4px 10px 4px 20px !important;border-radius:8px !important;font-size:12.5px !important}
+.fi.fi-cel .ap-ds .ep i,.fi.fi-cel .ap-op i,.fi.fi-cel .ap-cl p i{font-size:10px !important}
+.fi.fi-cel .ap-dm{flex:1;min-height:0;padding:18px 16px 22px;scrollbar-width:none}
+.fi.fi-cel .fi-tela .ap-vt{display:flex;align-items:center;gap:6px;height:40px;margin:0 0 12px;padding:0 14px 0 10px !important;border-radius:20px !important;background:#f0f0f1 !important;font-size:13px !important;font-weight:600}
+.fi.fi-cel .ap-vt .ms{font-size:18px !important}
+.fi.fi-cel .ap-dm h4{margin:0 0 10px !important;font-size:18px !important;line-height:1.25}
+.fi.fi-cel .ap-dm h5{margin:14px 0 8px !important;font-size:13px !important}
+.fi.fi-cel .ap-dm p{margin:0 0 8px !important;font-size:12.5px !important}
+.fi.fi-cel .ap-op{max-width:none;margin-top:12px;border-radius:10px;padding:6px}
+.fi.fi-cel .ap-op small{padding:4px 6px 8px;font-size:12px !important}
+.fi.fi-cel .fi-tela .ap-op button{min-height:40px;gap:8px;margin-bottom:4px;padding:6px 10px !important;border-radius:7px !important;font-size:11.5px !important;line-height:1.3;word-break:break-all}
+.fi.fi-cel .ap-d2{grid-template-columns:minmax(0,1fr);gap:14px}
+.fi.fi-cel .ap-dm .qp b,.fi.fi-cel .ap-dm .rp b{font-size:12px !important}
+.fi.fi-cel .ap-dm .qp small{margin-top:3px;font-size:11.5px !important}
+.fi.fi-cel .ap-dm .au .ms{font-size:16px !important}
+.fi.fi-cel .ap-cl{border-radius:10px;padding:10px}
+.fi.fi-cel .ap-cl p{flex-wrap:wrap;gap:6px;margin:0 0 8px !important;font-size:11.5px !important;line-height:1.3;white-space:normal;word-break:break-all}
+.fi.fi-cel .ap-cl p span{font-size:10.5px !important}
+.fi.fi-cel .ap-cl pre,.fi.fi-cel .ap-rs pre{padding:9px 10px;border-radius:7px;font-size:11px !important;white-space:pre-wrap;word-break:break-all}
+.fi.fi-cel .fi-tela .ap-cl button{height:42px;margin-top:10px;padding:0 16px !important;border-radius:9px !important;font-size:13px !important;gap:4px}
+.fi.fi-cel .ap-cl button .ms{font-size:18px !important}
+.fi.fi-cel .ap-rs{margin-top:10px;border-radius:10px;padding:6px}
+.fi.fi-cel .ap-rs .t{gap:12px;padding:4px 6px 8px;font-size:12.5px !important}
+.fi.fi-cel .ap-rs pre.vz{font-size:12px !important}
+.fi.fi-cel .ap-rs small{padding:8px 6px 3px;font-size:11px !important}
+}

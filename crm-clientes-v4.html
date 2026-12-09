@@ -337,6 +337,29 @@ body{background:#fff}
 </style>
 <link rel="stylesheet" href="assets/v120-barra-solta.css" id="v120-barra">
 <script src="assets/v120-barra-solta.js" defer></script>
+<link rel="stylesheet" href="assets/demo-totem.css">
+<link rel="stylesheet" href="assets/demo-financeiro.css">
+<link rel="stylesheet" href="assets/demo-clientes.css">
+<style id="v96-produto">
+/* v96: página de produto com a dor do mercado e a tela para mexer */
+:root .t96-mk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;margin:28px auto 26px;text-align:left}
+:root .t96-mk>div{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 14px 34px -26px rgba(0,0,0,.35)}
+:root .t96-mk b{flex:none;font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#DC2626}
+:root .t96-mk span{font-size:15px;line-height:1.38;color:#1D1D1F}
+:root .t96-mk small{display:block;margin-top:4px;font-size:12px;color:rgba(29,29,31,.5)}
+:root .t96-lead{max-width:760px;margin:14px auto 0;font-size:18px;line-height:1.5;color:rgba(29,29,31,.72);text-align:center}
+:root .t96-aj{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1160px;margin:30px auto 0;text-align:left}
+:root .t96-aj>div{padding:22px 20px;border-radius:20px;background:#fff;border:1px solid rgba(0,0,0,.08)}
+:root .t96-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#2a2a2e,#0b0b0d)}
+:root .t96-ic .ms{font-size:23px;color:#fff}
+:root .t96-aj h3{margin:14px 0 6px;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:#1D1D1F}
+:root .t96-aj p{margin:0;font-size:15px;line-height:1.5;color:rgba(29,29,31,.72)}
+@media (max-width:1000px){:root .t96-aj{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){:root .t96-mk{grid-template-columns:1fr}:root .t96-aj{grid-template-columns:1fr}:root .t96-lead{font-size:16px}}
+:root .t96-mk.t96-2{grid-template-columns:repeat(2,1fr);max-width:820px}
+@media (max-width:760px){:root .t96-mk.t96-2{grid-template-columns:1fr}}
+:root .t96-mexa .p67-in{max-width:1440px}
+</style>
 </head>
 <body data-page="crm-clientes" style="--c:#DC2626">
 <nav class="nav" aria-label="Principal">
@@ -361,29 +384,40 @@ body{background:#fff}
     <p class="p67-eb"><span class="tile"><span class="ms f">person_search</span></span>Clientes</p>
     <h1 class="p67-h1">A ficha de cada cliente:<br><span>última visita, ticket e prato preferido.</span></h1>
     <p class="p67-line">Última visita, ticket e pratos preferidos de cada cliente, em grupos prontos para chamar de volta. Por unidade e consolidado.</p>
-    <div class="p67-cta"><a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Clientes." target="_blank" rel="noopener">Quero esse produto</a><a class="lnk" href="#como">Ver como funciona<span class="ms">keyboard_arrow_down</span></a></div>
+    <div class="p67-cta"><a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Clientes." target="_blank" rel="noopener">Quero esse produto</a><a class="lnk" href="#mexa">Mexer na tela<span class="ms">keyboard_arrow_down</span></a></div>
   </div>
   <div class="p67-stage st-mac"><span class="p67-d p67-mac d0"><img class="dv-f" src="media/devs22/dev-macbook.webp" alt=""><span class="dv-s" style="left:5.85%;top:3.62%;width:88.22%;height:88.96%"><video muted loop playsinline autoplay preload="metadata" poster="media/b-crm.jpg" aria-label="Base de clientes separada em segmentos no CRM VUCA"><source src="media/b-crm.mp4" type="video/mp4"></video></span></span><div class="p67-feed" aria-hidden="true"><span class="p67-fd q0"><span class="tile"><span class="ms f">person_search</span></span><span><b>Ficha do cliente</b><small>última visita e ticket</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q1"><span class="tile"><span class="ms f">trending_down</span></span><span><b>Esfriando</b><small>61 a 120 dias sem vir</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q2"><span class="tile"><span class="ms f">emoji_events</span></span><span><b>Campeões</b><small>segmento RFM</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q3"><span class="tile"><span class="ms f">bookmark</span></span><span><b>Recorte salvo</b><small>atualiza sozinho</small></span><span class="ms ok">check_circle</span></span></div></div>
   <p class="p67-nota">Tela real do sistema</p>
 </section>
 <nav class="p67-sub" aria-label="Seções do Clientes"><div class="p67-sub-in">
   <a class="p67-sn" href="#visao"><span class="tile"><span class="ms f">person_search</span></span>Clientes</a>
-  <ul><li><a href="#dor">A dor</a></li><li><a href="#como">Como funciona</a></li><li><a href="#dif">Diferenciais</a></li><li><a href="#detalhes">Em detalhes</a></li><li><a href="#preco">Preço</a></li></ul>
+  <ul><li><a href="#dor">A dor</a></li><li><a href="#mexa">Mexa na tela</a></li><li><a href="#como">Como ajuda</a></li><li><a href="#dif">Vantagens</a></li><li><a href="#detalhes">Em detalhes</a></li><li><a href="#preco">Preço</a></li></ul>
   <a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Clientes." target="_blank" rel="noopener">Quero</a>
 </div></nav>
 <section class="p67-sec p67-dor" id="dor"><div class="p67-in">
   <p class="p67-k rv">A dor que resolve</p>
-  <h2 class="p67-h2 rv">Por que conhecer cada cliente.</h2>
+  <h2 class="p67-h2 rv">O cliente que vinha toda semana parou de vir.<br><span>E ninguém na casa percebeu.</span></h2>
   <div class="p67-ad rv"><div class="p67-antes"><small>Antes</small><p>A casa tem milhares de clientes, mas não sabe quem vem sempre e quem sumiu.</p></div><span class="p67-seta"><span class="ms">arrow_forward</span></span><div class="p67-depois"><small><span class="ms f">check_circle</span>Com o VUCA</small><p>Cada cliente com a ficha dele, em grupos que se atualizam sozinhos.</p></div></div>
   <div class="p67-facts q3"><div class="p67-fact rv"><b>11</b><span>segmentos RFM</span></div><div class="p67-fact rv"><b>24</b><span>meses de histórico na saúde da base</span></div><div class="p67-fact rv"><b>8</b><span>lojas da Lifebox na mesma base</span></div></div><p class="p67-fonte">Base de Clientes do VUCA CRM. Painel de campanhas do VUCA CRM, todas as unidades Lifebox, julho a novembro de 2026.</p>
 </div></section>
-<section class="p67-sec p67-como" id="como"><div class="p67-in">
-  <p class="p67-k rv">Passo a passo</p>
-  <h2 class="p67-h2 rv">Como funciona.</h2>
-  <div class="p67-cg"><div class="p67-cv rv"><span class="p67-d p67-mac "><img class="dv-f" src="media/devs22/dev-macbook.webp" alt=""><span class="dv-s" style="left:5.85%;top:3.62%;width:88.22%;height:88.96%"><video muted loop playsinline autoplay preload="metadata" poster="media/b-crm.jpg" aria-label="Base de clientes separada em segmentos no CRM VUCA"><source src="media/b-crm.mp4" type="video/mp4"></video></span></span></div><ol class="p67-steps"><li class="rv on"><b>01</b><span><strong>O caixa identifica</strong><small>O celular informado na conta alimenta a base.</small></span></li><li class="rv"><b>02</b><span><strong>A base se organiza</strong><small>Ativos, esfriando, perdidos e abandonados.</small></span></li><li class="rv"><b>03</b><span><strong>Os segmentos se calculam</strong><small>11 segmentos RFM, perfil e canal.</small></span></li><li class="rv"><b>04</b><span><strong>Você chama de volta</strong><small>Um recorte salvo vira o público da campanha.</small></span></li></ol></div>
+<section class="p67-sec t96-mexa" id="mexa"><div class="p67-in">
+  <p class="p67-k rv">Mexa na tela</p>
+  <h2 class="p67-h2 rv">Filtre a base como o dono da casa.<br><span>E ache quem está deixando de vir.</span></h2>
+  <p class="t96-lead rv">A tela abaixo é a Base de Clientes do CRM, na Retaguarda. Toque nos cards para filtrar, abra um cliente pela lupa e transforme o filtro em recorte ou em campanha.</p>
+  <div class="dt" data-demo="clientes"></div>
+</div></section>
+<section class="p67-sec t96-como" id="como"><div class="p67-in">
+  <p class="p67-k rv">Como ele ajuda</p>
+  <h2 class="p67-h2 rv">O que muda quando a casa<br><span>sabe quem veio e quem sumiu.</span></h2>
+  <div class="t96-aj">
+    <div class="rv"><span class="t96-ic"><span class="ms f">monitor_heart</span></span><h3>Quem sumiu aparece no card</h3><p>Ativos até 60 dias, esfriando de 61 a 120, perdidos de 121 dias a 1 ano e abandonados há mais de 1 ano. O card mostra quantos são e filtra a lista.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">donut_large</span></span><h3>11 segmentos por comportamento</h3><p>Recência, frequência e valor separam campeões, leais, em risco, hibernando e os outros. Perfil e canal dizem quem tem login no app, pontos e onde compra.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">badge</span></span><h3>Cada cliente numa linha</h3><p>Segmento, última visita, ritmo de volta, ticket médio, valor total, canal e pontos. A busca acha por nome, telefone ou e-mail.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">bookmark</span></span><h3>Recorte que se recalcula</h3><p>O recorte salvo guarda só os filtros e se atualiza com os dados do dia. Ele vira o público da campanha, sem montar a lista de novo.</p></div>
+  </div>
 </div></section>
 <section class="p67-sec p67-difs" id="dif"><div class="p67-in">
-  <p class="p67-k rv">Diferenciais</p>
+  <p class="p67-k rv">Vantagens</p>
   <h2 class="p67-h2 rv">O que faz a diferença.</h2>
   <div class="p67-dg"><article class="p67-dif rv"><span class="tile"><span class="ms f">badge</span></span><h3>Ficha de cada cliente</h3><p>Última visita, ticket, visitas e pratos preferidos.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">monitor_heart</span></span><h3>Saúde da base</h3><p>Ativos até 60 dias, esfriando de 61 a 120, perdidos e abandonados.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">donut_large</span></span><h3>11 segmentos RFM</h3><p>Campeões, leais, em risco, hibernando e outros.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">storefront</span></span><h3>Loja, delivery ou omni</h3><p>Quem só vem à loja, quem só pede e quem faz os dois.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">bookmark</span></span><h3>Recortes salvos</h3><p>Filtros que se atualizam sozinhos e viram público de campanha.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">domain</span></span><h3>Por unidade e consolidado</h3><p>Uma loja ou a rede toda na mesma base.</p></article></div>
 </div></section>
@@ -394,8 +428,8 @@ body{background:#fff}
   <div class="p67-rows"><div class="p67-row rv"><h3>Base</h3><ul><li><span class="ms">check</span>Saúde da base dos últimos 24 meses</li><li><span class="ms">check</span>Identificados e não identificados</li><li><span class="ms">check</span>Origem loja, delivery ou omni</li><li><span class="ms">check</span>Por unidade e consolidado</li><li><span class="ms">check</span>Exportar CSV</li><li><span class="ms">check</span>Lista de quem não recebe campanhas</li></ul></div><div class="p67-row rv"><h3>Segmentos</h3><ul><li><span class="ms">check</span>11 segmentos RFM: Campeões, Clientes Leais, Potenciais Leais, Recentes, Promissores, Precisam de Atenção, Não Pode Perdê-los, Prestes a Dormir, Em Risco, Hibernando e Perdidos</li><li><span class="ms">check</span>Perfil: login no app, endereço, acompanhantes, pontos</li><li><span class="ms">check</span>Canal: só loja, só delivery, omni</li><li><span class="ms">check</span>Recência, recorrência, ticket, dia e turno preferido, aniversário</li></ul></div><div class="p67-row rv"><h3>Ficha</h3><ul><li><span class="ms">check</span>Última visita</li><li><span class="ms">check</span>Ticket</li><li><span class="ms">check</span>Visitas</li><li><span class="ms">check</span>Pratos preferidos</li></ul></div><div class="p67-row rv"><h3>Gestão</h3><ul><li><span class="ms">check</span>Recortes salvos que se atualizam</li><li><span class="ms">check</span>Inteligência da base</li><li><span class="ms">check</span>Leads</li><li><span class="ms">check</span>Relatório de clientes</li></ul></div></div>
 </div></section>
 <section class="p67-sec p67-links"><div class="p67-in">
-  <p class="p67-k rv">Tudo integrado</p>
-  <h2 class="p67-h2 rv">Funciona junto com.</h2>
+  <p class="p67-k rv">Onde ele se encaixa</p>
+  <h2 class="p67-h2 rv">A base que alimenta<br><span>as campanhas e o programa de pontos.</span></h2>
   <div class="p67-lg q3"><a class="p67-lk rv" href="crm-campanhas-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">person_search</span></span><i></i><span class="tile"><span class="ms f">campaign</span></span></span><b>Campanhas</b><small>o recorte vira o público da campanha</small><em>Saiba mais<span class="ms">chevron_right</span></em></a><a class="p67-lk rv" href="crm-pontos-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">person_search</span></span><i></i><span class="tile"><span class="ms f">stars</span></span></span><b>Programa de pontos</b><small>quem tem pontos aparece no perfil da base</small><em>Saiba mais<span class="ms">chevron_right</span></em></a><a class="p67-lk rv" href="food-marketplace-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">person_search</span></span><i></i><span class="tile"><span class="ms f">travel_explore</span></span></span><b>Marketplace</b><small>quem chega pelo app fica na base da casa</small><em>Saiba mais<span class="ms">chevron_right</span></em></a></div>
 </div></section>
 <section class="p67-end" id="preco"><div class="p67-end-in">
@@ -467,5 +501,6 @@ body{background:#fff}
   go(); addEventListener("resize", go); addEventListener("load", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
+<script src="assets/demo-clientes.js"></script>
 </body>
 </html>

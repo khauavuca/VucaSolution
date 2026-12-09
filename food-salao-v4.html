@@ -337,6 +337,29 @@ body{background:#fff}
 </style>
 <link rel="stylesheet" href="assets/v120-barra-solta.css" id="v120-barra">
 <script src="assets/v120-barra-solta.js" defer></script>
+<link rel="stylesheet" href="assets/demo-totem.css">
+<link rel="stylesheet" href="assets/demo-papafila.css">
+<link rel="stylesheet" href="assets/demo-zap.css">
+<link rel="stylesheet" href="assets/demo-salao.css">
+<style id="v96-produto">
+/* v96: página de produto com a dor do mercado e a tela para mexer */
+:root .t96-mk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;margin:28px auto 26px;text-align:left}
+:root .t96-mk>div{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 14px 34px -26px rgba(0,0,0,.35)}
+:root .t96-mk b{flex:none;font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#DC2626}
+:root .t96-mk span{font-size:15px;line-height:1.38;color:#1D1D1F}
+:root .t96-mk small{display:block;margin-top:4px;font-size:12px;color:rgba(29,29,31,.5)}
+:root .t96-lead{max-width:760px;margin:14px auto 0;font-size:18px;line-height:1.5;color:rgba(29,29,31,.72);text-align:center}
+:root .t96-aj{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1160px;margin:30px auto 0;text-align:left}
+:root .t96-aj>div{padding:22px 20px;border-radius:20px;background:#fff;border:1px solid rgba(0,0,0,.08)}
+:root .t96-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#2a2a2e,#0b0b0d)}
+:root .t96-ic .ms{font-size:23px;color:#fff}
+:root .t96-aj h3{margin:14px 0 6px;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:#1D1D1F}
+:root .t96-aj p{margin:0;font-size:15px;line-height:1.5;color:rgba(29,29,31,.72)}
+@media (max-width:1000px){:root .t96-aj{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){:root .t96-mk{grid-template-columns:1fr}:root .t96-aj{grid-template-columns:1fr}:root .t96-lead{font-size:16px}}
+:root .t96-mk.t96-2{grid-template-columns:repeat(2,1fr);max-width:820px}
+@media (max-width:760px){:root .t96-mk.t96-2{grid-template-columns:1fr}}
+</style>
 </head>
 <body data-page="food-salao" style="--c:#DC2626">
 <nav class="nav" aria-label="Principal">
@@ -361,26 +384,37 @@ body{background:#fff}
     <p class="p67-eb"><span class="tile"><span class="ms f">restaurant</span></span>VUCA Food no salão</p>
     <h1 class="p67-h1">O cliente pede pelo QR da mesa.<br><span>E chama o garçom pelo celular.</span></h1>
     <p class="p67-line">Pelo QR da mesa, o cliente vê o cardápio, pede, chama o garçom e ganha pontos. Reserva e fila no mesmo app.</p>
-    <div class="p67-cta"><a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20VUCA%20Food%20no%20sal%C3%A3o." target="_blank" rel="noopener">Quero esse produto</a><a class="lnk" href="#como">Ver como funciona<span class="ms">keyboard_arrow_down</span></a></div>
+    <div class="p67-cta"><a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20VUCA%20Food%20no%20sal%C3%A3o." target="_blank" rel="noopener">Quero esse produto</a><a class="lnk" href="#mexa">Mexer na tela<span class="ms">keyboard_arrow_down</span></a></div>
   </div>
   <div class="p67-stage st-pho"><span class="p67-d p67-pho d0"><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><img src="media/p/vf-salao-lifebox.jpg" alt="Cardápio da mesa no salão, pelo VUCA Food" loading="lazy"></span></span><div class="p67-feed" aria-hidden="true"><span class="p67-fd q0"><span class="tile"><span class="ms f">qr_code_2</span></span><span><b>Pedir na mesa</b><small>pelo QR, direto da mesa</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q1"><span class="tile"><span class="ms f">room_service</span></span><span><b>Chamar garçom</b><small>com o motivo do chamado</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q2"><span class="tile"><span class="ms f">stars</span></span><span><b>Pontos do clube</b><small>no salão também</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q3"><span class="tile"><span class="ms f">event_available</span></span><span><b>Reserva feita</b><small>pelo app</small></span><span class="ms ok">check_circle</span></span></div></div>
   <p class="p67-nota">Tela real do sistema</p>
 </section>
 <nav class="p67-sub" aria-label="Seções do VUCA Food no salão"><div class="p67-sub-in">
   <a class="p67-sn" href="#visao"><span class="tile"><span class="ms f">restaurant</span></span>Salão</a>
-  <ul><li><a href="#dor">A dor</a></li><li><a href="#como">Como funciona</a></li><li><a href="#dif">Diferenciais</a></li><li><a href="#detalhes">Em detalhes</a></li><li><a href="#preco">Preço</a></li></ul>
+  <ul><li><a href="#dor">A dor</a></li><li><a href="#mexa">Mexa na tela</a></li><li><a href="#como">Como ajuda</a></li><li><a href="#dif">Vantagens</a></li><li><a href="#detalhes">Em detalhes</a></li><li><a href="#preco">Preço</a></li></ul>
   <a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20VUCA%20Food%20no%20sal%C3%A3o." target="_blank" rel="noopener">Quero</a>
 </div></nav>
 <section class="p67-sec p67-dor" id="dor"><div class="p67-in">
   <p class="p67-k rv">A dor que resolve</p>
-  <h2 class="p67-h2 rv">Por que o VUCA Food no salão.</h2>
+  <h2 class="p67-h2 rv">A casa está cheia e o garçom não dá conta.<br><span>O cliente fica de braço levantado.</span></h2>
   <div class="p67-ad rv"><div class="p67-antes"><small>Antes</small><p>O cliente esperando o garçom para ver o cardápio, pedir e fechar a conta.</p></div><span class="p67-seta"><span class="ms">arrow_forward</span></span><div class="p67-depois"><small><span class="ms f">check_circle</span>Com o VUCA</small><p>Pelo QR da mesa, ele pede, chama o garçom e pede a conta pelo celular.</p></div></div>
   <div class="p67-facts q1"><div class="p67-fact rv"><b>3 em 4</b><span>clientes aceitam trocar de horário em troca de um incentivo</span></div></div><p class="p67-fonte">Cornell, incentivos para mudar o horário da visita (367 clientes).</p>
 </div></section>
-<section class="p67-sec p67-como" id="como"><div class="p67-in">
-  <p class="p67-k rv">Passo a passo</p>
-  <h2 class="p67-h2 rv">Como funciona.</h2>
-  <div class="p67-cg"><div class="p67-cv rv"><span class="p67-d p67-pho "><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><img src="media/p/vf-salao-lifebox.jpg" alt="Cardápio da mesa no salão, pelo VUCA Food" loading="lazy"></span></span></div><ol class="p67-steps"><li class="rv on"><b>01</b><span><strong>Lê o QR da mesa</strong><small>O cardápio abre no celular, com ou sem cadastro.</small></span></li><li class="rv"><b>02</b><span><strong>Pede</strong><small>O pedido cai na comanda e vai direto para a cozinha.</small></span></li><li class="rv"><b>03</b><span><strong>Chama o garçom</strong><small>E pede a conta pelo celular.</small></span></li><li class="rv"><b>04</b><span><strong>Ganha pontos</strong><small>Os pontos do clube valem no salão também.</small></span></li></ol></div>
+<section class="p67-sec t96-mexa" id="mexa"><div class="p67-in">
+  <p class="p67-k rv">Mexa na tela</p>
+  <h2 class="p67-h2 rv">Faça a visita inteira como o seu cliente.<br><span>E atenda como a sua loja.</span></h2>
+  <p class="t96-lead rv">O celular abaixo é o do cliente: ele reserva, entra na mesa pelo QR, chama o garçom, pede a conta e avalia. A faixa ao lado faz o papel da loja, que confirma, atende e fecha a comanda.</p>
+  <div class="dt" data-demo="salao"></div>
+</div></section>
+<section class="p67-sec t96-como" id="como"><div class="p67-in">
+  <p class="p67-k rv">Como ele ajuda</p>
+  <h2 class="p67-h2 rv">O que muda quando o salão<br><span>também está no celular do cliente.</span></h2>
+  <div class="t96-aj">
+    <div class="rv"><span class="t96-ic"><span class="ms f">event_available</span></span><h3>Reserva que cai na Frente de Loja</h3><p>O cliente escolhe dia, horário, ambiente e pessoas. A casa confirma em Reservas, ele é avisado e, no dia, Sentar Cliente leva a reserva para a mesa.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">qr_code_2</span></span><h3>Mesa aberta pelo próprio cliente</h3><p>Ele escaneia o QR e entra na mesa sem o atendente digitar nada. Os amigos entram pelo celular deles e pedem na mesma conta.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">notifications_active</span></span><h3>Chamado com o tempo correndo</h3><p>Chamar garçom e Pedir a conta avisam a loja no alto do mapa de mesas e na comanda. O chamado fica lá até alguém tocar em Atender.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">stars</span></span><h3>Visita que vira pontos e nota</h3><p>Com o celular validado na mesa, a visita gera pontos. No fim, o cliente recebe o convite para avaliar, com estrelas, pergunta por pergunta.</p></div>
+  </div>
 </div></section>
 <section class="p67-sec p67-caps" id="por-dentro"><div class="p67-in">
   <p class="p67-k rv">Por dentro</p>
@@ -388,7 +422,7 @@ body{background:#fff}
   <div class="p67-cap rv"><div class="p67-cap-v"><span class="p67-d p67-pho "><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><img src="media/p/vf-salao-lifebox.jpg" alt="Cardápio da mesa no salão, pelo VUCA Food" loading="lazy"></span></span></div><div class="p67-cap-t"><p class="p67-k">Pedir na mesa</p><h3>O cardápio da mesa pelo QR.</h3><p>O pedido cai na comanda e vai direto para a cozinha.</p><ul><li><span class="ms f">check_circle</span><span><b>QR fixo na mesa</b><small>Para pedir e para entrar na mesa.</small></span></li><li><span class="ms f">check_circle</span><span><b>Com ou sem cadastro</b><small>A casa escolhe se exige cadastro para pedir.</small></span></li><li><span class="ms f">check_circle</span><span><b>Nome do cliente no pedido</b><small>Na observação, para a equipe saber quem pediu.</small></span></li></ul></div></div><div class="p67-cap rv inv"><div class="p67-cap-v"><span class="p67-d p67-pho "><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><img src="media/ref/reserva.webp" alt="Reserva de mesa com desconto por horário" loading="lazy"></span></span></div><div class="p67-cap-t"><p class="p67-k">Reserva com desconto</p><h3>Mesa cheia no horário vazio.</h3><p>O cliente reserva pelo app e ganha o desconto que você definir, nos pedidos do horário da reserva.</p><ul><li><span class="ms f">check_circle</span><span><b>Desconto por horário</b><small>Mais desconto onde sobra mesa, menos onde já enche.</small></span></li><li><span class="ms f">check_circle</span><span><b>Vagas por horário</b><small>Janelas por área, com dias, horários e pessoas.</small></span></li><li><span class="ms f">check_circle</span><span><b>Aceite automático</b><small>A casa pode aceitar as reservas sozinha.</small></span></li></ul></div></div><div class="p67-cap rv"><div class="p67-cap-v"><span class="p67-d p67-pho "><img class="dv-f" src="media/devs22/dev-phone.webp" alt=""><span class="dv-s" style="left:2.8%;top:1.07%;width:94.46%;height:98.0%"><video muted loop playsinline autoplay preload="metadata" poster="media/ref/clube.webp" aria-label="Clube de pontos da Lifebox no celular do cliente"><source src="media/ref/clube.mp4" type="video/mp4"></video></span></span></div><div class="p67-cap-t"><p class="p67-k">Pontos</p><h3>Pontos do clube no salão também.</h3><p>O cliente informa o celular e os pontos caem no fechamento da conta.</p><ul><li><span class="ms f">check_circle</span><span><b>Saldo no app</b><small>Com a próxima recompensa à vista.</small></span></li><li><span class="ms f">check_circle</span><span><b>Pontos em dobro</b><small>No horário e no dia que você escolher.</small></span></li><li><span class="ms f">check_circle</span><span><b>Presentes na carteira</b><small>Das suas campanhas, com quanto ele já economizou.</small></span></li></ul></div></div>
 </div></section>
 <section class="p67-sec p67-difs" id="dif"><div class="p67-in">
-  <p class="p67-k rv">Diferenciais</p>
+  <p class="p67-k rv">Vantagens</p>
   <h2 class="p67-h2 rv">O que faz a diferença.</h2>
   <div class="p67-dg"><article class="p67-dif rv"><span class="tile"><span class="ms f">qr_code_2</span></span><h3>Cardápio da mesa pelo QR</h3><p>O cliente abre o cardápio no celular, sem esperar.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">soup_kitchen</span></span><h3>Pedido direto para a cozinha</h3><p>Cai na comanda da mesa.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">room_service</span></span><h3>Chamar o garçom</h3><p>Com o motivo do chamado, e a conta pedida pelo celular.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">stars</span></span><h3>Pontos no salão</h3><p>Os pontos do clube valem na mesa também.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">event_available</span></span><h3>Reserva com desconto</h3><p>Nos dias e horários vazios.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">hourglass_top</span></span><h3>Fila de espera</h3><p>Nos horários cheios, o cliente entra na fila pelo celular.</p></article></div>
 </div></section>
@@ -399,8 +433,8 @@ body{background:#fff}
   <div class="p67-rows"><div class="p67-row rv"><h3>Na mesa</h3><ul><li><span class="ms">check</span>Pedir na mesa pelo QR fixo</li><li><span class="ms">check</span>Entrar na mesa pelo QR</li><li><span class="ms">check</span>Exigir cadastro para pedir pelo QR</li><li><span class="ms">check</span>Nome do cliente na observação</li><li><span class="ms">check</span>Chamar garçom com motivos</li><li><span class="ms">check</span>Pedir a conta</li></ul></div><div class="p67-row rv"><h3>Reserva e fila</h3><ul><li><span class="ms">check</span>Reserva por área, com vagas por horário</li><li><span class="ms">check</span>Aceitar reservas automaticamente</li><li><span class="ms">check</span>Desconto por horário na reserva</li><li><span class="ms">check</span>Fila de espera virtual</li><li><span class="ms">check</span>Papa fila: peça antes de chegar</li></ul></div><div class="p67-row rv"><h3>Para a casa</h3><ul><li><span class="ms">check</span>Horário do salão separado do delivery</li><li><span class="ms">check</span>QR de cada funcionalidade para imprimir</li><li><span class="ms">check</span>Pontos do clube no fechamento da conta</li></ul></div></div>
 </div></section>
 <section class="p67-sec p67-links"><div class="p67-in">
-  <p class="p67-k rv">Tudo integrado</p>
-  <h2 class="p67-h2 rv">Funciona junto com.</h2>
+  <p class="p67-k rv">Onde ele se encaixa</p>
+  <h2 class="p67-h2 rv">O celular do cliente<br><span>ligado à comanda e ao mapa de mesas.</span></h2>
   <div class="p67-lg q3"><a class="p67-lk rv" href="food-cardapio-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">restaurant</span></span><i></i><span class="tile"><span class="ms f">restaurant_menu</span></span></span><b>Cardápio digital</b><small>o mesmo cardápio com foto e vídeo</small><em>Saiba mais<span class="ms">chevron_right</span></em></a><a class="p67-lk rv" href="crm-pontos-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">restaurant</span></span><i></i><span class="tile"><span class="ms f">stars</span></span></span><b>Programa de pontos</b><small>os pontos caem no fechamento da conta</small><em>Saiba mais<span class="ms">chevron_right</span></em></a><a class="p67-lk rv" href="food-vitrine-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">restaurant</span></span><i></i><span class="tile"><span class="ms f">storefront</span></span></span><b>Vitrine</b><small>reserva e fila no perfil da casa</small><em>Saiba mais<span class="ms">chevron_right</span></em></a></div>
 </div></section>
 <section class="p67-end" id="preco"><div class="p67-end-in">
@@ -486,5 +520,6 @@ body{background:#fff}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => bs.forEach(fit));
 })();
 </script>
+<script src="assets/demo-salao.js"></script>
 </body>
 </html>

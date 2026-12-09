@@ -79,3 +79,131 @@
 .fi-bt button.vd{background:#4cc23a !important;color:#fff !important}
 .pd-t{margin:4px 0 8px !important;padding-bottom:7px;border-bottom:1px solid #ddd;text-align:center;font-size:10px !important;font-weight:800;color:#333}
 .pd-q{margin:0 0 6px !important;text-align:center;font-size:7px !important;font-weight:700;color:#333}
+
+/* ===== v121: Produção no celular (por cima da base .fi-cel de demo-financeiro.css) ===== */
+@media (max-width:700px){
+.fi.fi-cel .pd-abas{display:flex;width:100%;max-width:360px;margin:0 auto 18px}
+.fi.fi-cel .pd-abas button{flex:1 1 auto;justify-content:center;padding:0 8px}
+.fi.fi-cel .fi-tela .pd-sc,.fi.fi-cel .fi-tela .pd-sc.rd{padding-bottom:18px}
+/* filtros: 2 colunas; Produzir por em linha inteira */
+.fi.fi-cel .fi-fil.pd-f{padding-top:0}
+.fi.fi-cel .fi-fil.pd-f:not(.s):not(.p) label:nth-child(4){grid-column:1/-1}
+.fi.fi-cel .fi-fil.pd-f label>span.op{flex-wrap:wrap;gap:6px;height:auto;overflow:visible}
+.fi.fi-cel .fi-fil.pd-f .op button{flex:1 1 auto;height:38px;margin-left:0;border-radius:8px !important;font-size:13px !important}
+.fi.fi-cel .fi-fil.pd-f label>span.bts{gap:6px !important;height:34px;overflow:visible}
+.fi.fi-cel .fi-fil.pd-f .bts button{flex:1;justify-content:center;height:34px;border-radius:8px !important;font-size:12.5px !important;gap:4px}
+.fi.fi-cel .fi-fil.pd-f .bts .ms{height:auto;margin:0;padding:0;border:0;background:none;color:inherit;font-size:18px !important}
+/* caixas, chips e avisos */
+.fi.fi-cel .fi-bx.pd-bx{padding:12px;margin-bottom:12px}
+.fi.fi-cel .pd-ch{gap:6px;padding:8px;border-radius:8px}
+.fi.fi-cel .pd-ch b,.fi.fi-cel .pd-ch span{padding:5px 9px;border-radius:6px;font-size:12px !important}
+.fi.fi-cel .pd-ch.j{margin:14px 16px 10px}
+.fi.fi-cel .pd-inf{gap:8px;margin-top:10px !important;padding:10px 12px;border-left-width:3px;border-radius:0 8px 8px 0;font-size:12px !important}
+.fi.fi-cel .pd-inf .ms{font-size:18px !important}
+.fi.fi-cel .pd-h{flex-wrap:wrap;gap:4px 8px;margin:0 2px 6px !important;font-size:15px !important}
+.fi.fi-cel .pd-h small{font-size:11.5px !important}
+.fi.fi-cel .pd-h.c{font-size:13px !important}
+.fi.fi-cel .pd-vz{padding:20px 12px;border-radius:8px;font-size:13px !important}
+.fi.fi-cel .pd-ok{gap:8px;margin:0 0 12px !important;padding:10px 12px;border-radius:10px;font-size:13px !important}
+.fi.fi-cel .pd-ok .ms{font-size:20px !important}
+/* linhas viram cartões (regras comuns) */
+.fi.fi-cel .pd-l{gap:8px 10px;align-items:start;min-height:0;padding:12px;margin-top:8px;border-radius:10px;background:#f7f7f7;font-size:12px !important;color:#555}
+.fi.fi-cel .pd-l:not(.h):nth-child(odd){background:#f2f2f2}
+.fi.fi-cel .pd-l>span{min-width:0}
+.fi.fi-cel .pd-l b{font-size:14px !important}
+.fi.fi-cel .pd-l small{margin-top:3px;font-size:11px !important}
+.fi.fi-cel .pd-l small i{width:7px;height:7px}
+.fi.fi-cel .pd-l u{padding:4px 7px;border-radius:5px;font-size:10.5px !important}
+.fi.fi-cel .pd-l .pm,.fi.fi-cel .pd-lq .pm{height:44px;border-radius:10px}
+.fi.fi-cel .pd-l .pm button,.fi.fi-cel .pd-lq .pm button{width:46px;height:42px;font-size:22px !important}
+.fi.fi-cel .pd-l .pm i,.fi.fi-cel .pd-lq .pm i{font-size:14px !important;font-weight:700}
+.fi.fi-cel .pd-l:not(.pj):not(.cj):not(.sp).h{display:none}
+/* ordem de produção */
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"pr st" "es sg" "es pe" "or or"}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(1){grid-area:pr}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(2){grid-area:es}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(3){grid-area:sg}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(4){grid-area:pe}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(5){grid-area:or}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(6){grid-area:st;justify-self:end;text-align:right}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(n+2):nth-child(-n+5):before{display:block;margin-bottom:3px;font-size:10px;color:#888}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(2):before{content:"Estoque atual"}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(3):before{content:"Sugestão"}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(4):before{content:"Pedidos unid."}
+.fi.fi-cel .pd-l:not(.sp):not(.so):not(.pj):not(.lj):not(.cj)>span:nth-child(5):before{content:"Ordem de produção"}
+/* rodapé Produzir: fora do .fi-c, preso embaixo da tela */
+.fi.fi-cel .fi-tot.pd-rd{position:relative;left:auto;right:auto;bottom:auto;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-size:12px !important;line-height:1.35;overflow:visible}
+.fi.fi-cel .fi-tot.pd-rd>span{flex:1;min-width:0}
+.fi.fi-cel .fi-tot.pd-rd b{min-width:20px;height:20px;font-size:12px !important}
+.fi.fi-cel .fi-tot.pd-rd button{gap:6px;padding:0 16px !important;font-size:14px !important}
+.fi.fi-cel .fi-tot.pd-rd button .ms{font-size:18px !important}
+/* janela Fechar produção */
+.fi.fi-cel .pd-l.pj{margin:0 16px;padding:8px 12px;font-size:11px !important;background:none}
+.fi.fi-cel .fi-jn .pd-vz{margin:0 16px !important}
+.fi.fi-cel .fi-jn.pd-jn h5{margin:16px 16px 6px !important;font-size:15px !important}
+/* separação: a linha de cabeçalho fica só com o Marcar todos */
+.fi.fi-cel .pd-l.sp.h{display:flex;border:0;justify-content:flex-end;align-items:center;margin-top:4px;padding:6px 12px;background:none;font-size:12px !important;color:#555}
+.fi.fi-cel .pd-l.sp.h>span:not(:last-child),.fi.fi-cel .pd-l.sp.h>span:empty{display:none}
+.fi.fi-cel .pd-l.sp.h>span:last-child:not(:empty){display:flex;align-items:center;gap:10px}
+.fi.fi-cel .pd-l.sp.h>span:last-child:before{content:"Marcar todos"}
+.fi.fi-cel .pd-l.sp:not(.h){grid-template-columns:repeat(3,minmax(0,1fr)) 32px;grid-template-areas:"pr pr pr ck" "og og og ck" "es or un un" "qs qs qs qs"}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(1){grid-area:pr}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(2){grid-area:og;margin-top:-6px;font-size:11px !important;color:#888}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(3){grid-area:un}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(4){grid-area:es}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(5){grid-area:or}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(6){grid-area:qs}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(7){grid-area:ck;justify-self:end}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(n+3):nth-child(-n+6):before{display:block;margin-bottom:3px;font-size:10px;color:#888}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(3):before{content:"Unidade medida"}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(4):before{content:"Estoque atual"}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(5):before{content:"Ordem"}
+.fi.fi-cel .pd-l.sp:not(.h)>span:nth-child(6):before{content:"Qtd separação"}
+.fi.fi-cel .pd-ck{width:26px;height:26px;border-width:2px !important;border-radius:6px !important}
+.fi.fi-cel .pd-ck.on{box-shadow:inset 0 0 0 3px #fff}
+/* o que sobrou */
+.fi.fi-cel .pd-l.so{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"pr pr pr" "un es or" "qs qs qs" "sb sb sb"}
+.fi.fi-cel .pd-l.so>span:nth-child(1){grid-area:pr}
+.fi.fi-cel .pd-l.so>span:nth-child(2){grid-area:un}
+.fi.fi-cel .pd-l.so>span:nth-child(3){grid-area:es}
+.fi.fi-cel .pd-l.so>span:nth-child(4){grid-area:or}
+.fi.fi-cel .pd-l.so>span:nth-child(5){grid-area:qs}
+.fi.fi-cel .pd-l.so>span:nth-child(6){grid-area:sb}
+.fi.fi-cel .pd-l.so>span:nth-child(n+2):before{display:block;margin-bottom:3px;font-size:10px;color:#888}
+.fi.fi-cel .pd-l.so>span:nth-child(2):before{content:"Unidade medida"}
+.fi.fi-cel .pd-l.so>span:nth-child(3):before{content:"Estoque atual"}
+.fi.fi-cel .pd-l.so>span:nth-child(4):before{content:"Ordem"}
+.fi.fi-cel .pd-l.so>span:nth-child(5):before{content:"Qtd separação"}
+.fi.fi-cel .pd-l.so>span:nth-child(6):before{content:"Sobra"}
+/* produção: cartões dos setores e dos produtos, um embaixo do outro */
+.fi.fi-cel .pd-cs{grid-template-columns:minmax(0,1fr);gap:10px}
+.fi.fi-cel .fi-tela .pd-cd{padding:14px !important;border-radius:12px !important}
+.fi.fi-cel .pd-cd b{font-size:15px !important}
+.fi.fi-cel .pd-cd b .ok{font-size:22px !important}
+.fi.fi-cel .pd-cd small{margin-top:5px;font-size:12px !important}
+.fi.fi-cel .pd-br{height:32px;margin-top:10px;border-radius:8px}
+.fi.fi-cel .pd-br i{inset:3px auto 3px 3px;max-width:calc(100% - 6px);border-radius:6px}
+.fi.fi-cel .pd-br em{left:12px;line-height:32px;font-size:13px !important}
+.fi.fi-cel .pd-br .ms{right:8px;top:6px;font-size:20px !important}
+.fi.fi-cel .pd-sn{margin:0 0 8px !important;font-size:12px !important}
+.fi.fi-cel .pd-tb{margin-bottom:12px}
+.fi.fi-cel .pd-tb button{padding:9px 14px !important;font-size:13px !important;border-radius:8px 8px 0 0 !important}
+.fi.fi-cel .pd-t{margin:4px 0 12px !important;padding-bottom:10px;font-size:18px !important}
+.fi.fi-cel .pd-q{margin:0 0 8px !important;font-size:15px !important}
+/* janela do produto: lançar o que foi produzido */
+.fi.fi-cel .pd-lq{flex-wrap:wrap;gap:10px;padding:14px 16px 10px}
+.fi.fi-cel .pd-lq label{flex:1 1 30%;font-size:11px !important}
+.fi.fi-cel .pd-lq label b{margin-top:6px;font-size:16px !important}
+.fi.fi-cel .pd-lq label:nth-child(2){flex:1 1 60%}
+.fi.fi-cel .pd-lq .td{flex:1;height:44px;padding:0 12px !important;border-radius:10px !important;font-size:13px !important}
+.fi.fi-cel .pd-lq .mais{width:56px;height:44px;border-radius:10px !important;font-size:24px !important}
+.fi.fi-cel .pd-l.lj{grid-template-columns:minmax(0,1fr) auto 40px;grid-template-areas:"dt qt x" "cb cb x";margin:8px 16px 0;align-items:center}
+.fi.fi-cel .pd-l.lj>span:nth-child(1){grid-area:dt;font-weight:700;color:#222}
+.fi.fi-cel .pd-l.lj>span:nth-child(2){grid-area:qt;font-weight:700;color:#222}
+.fi.fi-cel .pd-l.lj>span:nth-child(3){grid-area:cb;font-size:11px !important}
+.fi.fi-cel .pd-l.lj>span:nth-child(4){grid-area:x;justify-self:end}
+.fi.fi-cel .pd-l .x{width:38px;height:38px;border-radius:8px !important;font-size:20px !important}
+.fi.fi-cel .pd-l.cj{margin:0 16px;padding:10px 12px;border-radius:0;font-size:13px !important}
+.fi.fi-cel .pd-l.cj.h{padding:6px 12px;background:none;font-size:10.5px !important}
+.fi.fi-cel .fi-jn.pd-jn.g{padding-bottom:20px}
+}

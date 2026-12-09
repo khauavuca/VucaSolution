@@ -77,3 +77,111 @@
 .fi-jn.fs-jn{width:440px}
 .fs-cp{padding:10px 10px 0;display:grid;gap:8px}
 .fs-cp label>span.op{flex-wrap:wrap;height:auto;overflow:visible}
+
+/* ===== v121: Fiscal no celular (por cima da base .fi-cel de demo-financeiro.css) ===== */
+@media (max-width:700px){
+.fi.fi-cel .fs-abas{display:flex;width:100%;max-width:360px;margin:0 auto 18px}
+.fi.fi-cel .fs-abas button{flex:1;justify-content:center;padding:0 6px}
+/* a janela e o rodapé ficam fora do .fi-c, então ele pode ser relative (o JS usa offsetTop) */
+.fi.fi-cel .fi-tela .fs-sc{position:relative;padding-bottom:18px}
+.fi.fi-cel .fs-tb{width:auto;gap:16px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+.fi.fi-cel .fs-tb button{flex:none;padding:8px 2px !important;font-size:13px !important;white-space:nowrap;border-bottom-width:2px !important}
+
+/* configurações: lista dos cinco passos e, embaixo, o passo aberto */
+.fi.fi-cel .fs-cfg{grid-template-columns:minmax(0,1fr);gap:12px}
+.fi.fi-cel .fs-ps{border-radius:12px}
+.fi.fi-cel .fs-ps button{gap:10px;padding:11px 12px !important;border-left-width:3px !important}
+.fi.fi-cel .fs-ps button>i{width:28px;height:28px;font-size:12px !important}
+.fi.fi-cel .fs-ps button>i .ms{font-size:16px !important}
+.fi.fi-cel .fs-ps b{font-size:14px !important}
+.fi.fi-cel .fs-ps small,.fi.fi-cel .fs-ps em{margin-top:3px;font-size:11.5px !important}
+.fi.fi-cel .fs-ps button>.ms{font-size:20px !important}
+.fi.fi-cel .fs-pn{border-radius:12px;padding:14px}
+.fi.fi-cel .fs-pn h6{margin-bottom:12px !important;font-size:16px !important}
+.fi.fi-cel .fs-g{grid-template-columns:minmax(0,1fr);gap:12px}
+.fi.fi-cel .fs-g .g2,.fi.fi-cel .fs-sv{grid-column:auto}
+.fi.fi-cel .fs-g label{font-size:10.5px !important}
+.fi.fi-cel .fs-g label>span{height:40px}
+.fi.fi-cel .fs-g label>span button{font-size:13px !important;white-space:normal;text-align:left;line-height:1.25}
+.fi.fi-cel .fs-sv button{height:44px;padding:0 22px !important;border-radius:10px !important;font-size:14px !important}
+.fi.fi-cel .fs-ob{font-size:12px !important}
+.fi.fi-cel .fs-ob.al{padding:10px 12px;border-radius:8px}
+.fi.fi-cel .fs-ct{gap:10px;padding:12px;border-radius:10px}
+.fi.fi-cel .fs-ct .ms{font-size:26px !important}
+.fi.fi-cel .fs-ct b{font-size:14px !important}
+.fi.fi-cel .fs-ct small{font-size:12px !important}
+.fi.fi-cel .fs-cat{padding:10px 12px;border-radius:8px;font-size:12px !important}
+
+/* produtos: aviso e cartões */
+.fi.fi-cel .fs-bn{display:block;padding:10px 12px;border-radius:10px;margin:0 0 12px !important;font-size:12.5px !important;line-height:1.45}
+.fi.fi-cel .fs-bn .ms{font-size:18px !important;vertical-align:-4px;margin-right:6px}
+.fi.fi-cel .fs-bn.vm{margin-top:12px !important}
+.fi.fi-cel .fi-bx.fs-bx{padding:12px}
+.fi.fi-cel .fs-l{gap:5px 8px;min-height:0;padding:12px;margin-top:8px;border-radius:10px;background:#f7f7f7;font-size:12px !important;color:#555}
+.fi.fi-cel .fs-l:not(.h):nth-child(odd){background:#f2f2f2}
+.fi.fi-cel .fs-l.h{display:none}
+.fi.fi-cel .fs-l>span{min-width:0}
+.fi.fi-cel .fs-l b{font-size:14px !important}
+.fi.fi-cel .fs-l i{height:34px;padding:0 9px;border-radius:7px;line-height:32px;font-size:12px !important}
+.fi.fi-cel .fs-l small{font-size:11px !important}
+.fi.fi-cel .fs-ck{width:24px;height:24px;border-width:2px !important;border-radius:6px !important}
+.fi.fi-cel .fs-ck.on{box-shadow:inset 0 0 0 3px #fff}
+.fi.fi-cel .fs-l:not(.nt){grid-template-columns:30px repeat(4,minmax(0,1fr));grid-template-areas:"k t t t s" "k c g g p" "k i i i i" "k n n e e" "k f o q r"}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(1){grid-area:k;align-self:center}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(2){grid-area:c}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(3){grid-area:g}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(4){grid-area:t}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(5){grid-area:p;justify-self:end;white-space:nowrap}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(6){grid-area:s;justify-self:end}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(7){grid-area:i;margin-top:4px}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(8){grid-area:n}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(9){grid-area:e}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(10){grid-area:f}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(11){grid-area:o}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(12){grid-area:q}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(13){grid-area:r}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(n+7):before{display:block;margin-bottom:3px;font-size:10px;color:#888}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(7):before{content:"Cat. imposto"}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(8):before{content:"NCM"}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(9):before{content:"CEST"}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(10):before{content:"CFOP"}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(11):before{content:"CSOSN"}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(12):before{content:"PIS"}
+.fi.fi-cel .fs-l:not(.nt)>span:nth-child(13):before{content:"COFINS"}
+
+/* notas: filtros, resumo e cartões de pagamento */
+.fi.fi-cel .fs-f>div{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.fi.fi-cel .fi-fil.fs-f label:last-child{grid-column:1/-1}
+.fi.fi-cel .fi-fil.fs-f label>span.op{height:auto;gap:6px;flex-wrap:wrap}
+.fi.fi-cel .fi-fil.fs-f .op button{flex:1;height:36px;margin-left:0;border-radius:8px !important;font-size:12px !important}
+.fi.fi-cel .fs-rt{margin:12px 2px 6px !important;font-size:11px !important}
+.fi.fi-cel .fs-cs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.fi.fi-cel .fs-cs>div{width:auto;padding:10px 12px;border-radius:10px}
+.fi.fi-cel .fs-cs small{font-size:10px !important}
+.fi.fi-cel .fs-cs b{margin-top:6px;font-size:15px !important}
+.fi.fi-cel .fs-l.nt{grid-template-columns:30px minmax(0,1fr) auto 40px;grid-template-areas:"k t v m" "k a f f" "k c s s" "k x y y"}
+.fi.fi-cel .fs-l.nt>span:nth-child(1){grid-area:k;align-self:center}
+.fi.fi-cel .fs-l.nt>span:nth-child(2){grid-area:c}
+.fi.fi-cel .fs-l.nt>span:nth-child(2) small{display:inline;margin-left:5px;font-size:12px !important;color:#555}
+.fi.fi-cel .fs-l.nt>span:nth-child(3){grid-area:t;font-weight:700;font-size:14px !important;color:#222}
+.fi.fi-cel .fs-l.nt>span:nth-child(4){grid-area:a}
+.fi.fi-cel .fs-l.nt>span:nth-child(5){grid-area:s;justify-self:end}
+.fi.fi-cel .fs-l.nt>span:nth-child(6){grid-area:f;justify-self:end}
+.fi.fi-cel .fs-l.nt>span:nth-child(7){grid-area:v;font-size:15px !important;color:#222;align-self:center}
+.fi.fi-cel .fs-l.nt>span:nth-child(8){grid-area:x;display:flex;align-items:center;gap:4px;text-align:left}
+.fi.fi-cel .fs-l.nt>span:nth-child(8):before{content:"NFCe";font-size:11px;color:#555}
+.fi.fi-cel .fs-l.nt>span:nth-child(9){grid-area:y;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.fi.fi-cel .fs-l.nt>span:nth-child(9):before{content:"NFe";font-size:11px;color:#555}
+.fi.fi-cel .fs-l.nt>span:nth-child(10){grid-area:m;justify-self:end}
+.fi.fi-cel .fs-l.nt .ms{font-size:18px !important}
+.fi.fi-cel .fs-l.nt i{height:26px;line-height:24px;padding:0 7px;font-size:11px !important}
+.fi.fi-cel .fs-l .mn>button{width:40px;height:40px;border-radius:10px !important}
+.fi.fi-cel .fs-l .mn>button .ms{font-size:22px !important}
+.fi.fi-cel .fi-mn.fs-mn{right:0;top:44px}
+/* rodapé de emissão: fica embaixo da tela, fora da rolagem */
+.fi.fi-cel .fi-tot.fs-rd{position:relative;bottom:auto;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;font-size:13px !important;overflow:visible}
+.fi.fi-cel .fi-tot.fs-rd button{gap:6px;padding:0 14px !important;font-size:13px !important}
+.fi.fi-cel .fi-tot.fs-rd button .ms{font-size:18px !important}
+/* janela Editar em massa */
+.fi.fi-cel .fs-cp{padding:14px 16px 0;gap:12px}
+}

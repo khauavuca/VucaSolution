@@ -19,12 +19,12 @@
     vf: [['Cliente Exemplo B', 'Retirada', 'Pix/transf. bancária', [[1, 'SUCO DE LARANJA', 13, 'Sem gelo'], [1, 'BATATA DA CASA', 18, '']]],
          ['Cliente Exemplo D', 'Delivery', 'Cartão de crédito', [[1, 'SMASH DUPLO', 40, ''], [1, 'BATATA DA CASA', 18, '']]]]
   };
-  var st = { ped: [], num: 1578957, min: 30, aberta: true, jan: null, novo: null, aviso: '', ver: null, fez: {}, ix: { mk: 0, vf: 0 } };
+  var st = { col: 0, ped: [], num: 1578957, min: 30, aberta: true, jan: null, novo: null, aviso: '', ver: null, fez: {}, ix: { mk: 0, vf: 0 } };
   var hora = function () { var m = st.min; return (19 + Math.floor(m / 60)) + ':' + ('0' + m % 60).slice(-2); };
   var total = function (p) { return p.it.reduce(function (a, i) { return a + i[0] * i[2]; }, 0) + (p.taxa || 0); };
   var org = function (o) { return o === 'Vuca Food' ? '<i class="vf">VU<br>CA</i>' : ms('storefront'); };
 
-  raiz.classList.add('fi');
+  raiz.classList.add('fi'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela dq" role="application" aria-label="Quadro de pedidos de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
@@ -40,7 +40,9 @@
   }
   function quadro() {
     var cor = ['#ea580c', '#65a30d', '#0d9488', '#0284c7'];
-    return '<div class="dq-q">' + COL.map(function (c, k) {
+    // celular (v121): as quatro colunas viram abas; no computador as abas ficam escondidas
+    var abas = '<div class="dq-abas">' + COL.map(function (c, k) { return '<button class="' + (st.col === k ? 'on' : '') + '" data-col="' + k + '"><b style="background:' + cor[k] + '">' + st.ped.filter(function (p) { return p.s === k + 1; }).length + '</b>' + (k === 2 ? 'Em rota' : c) + '</button>'; }).join('') + '</div>';
+    return abas + '<div class="dq-q" data-col="' + st.col + '">' + COL.map(function (c, k) {
       var l = st.ped.filter(function (p) { return p.s === k + 1; });
       return '<div class="dq-co"><h6>' + c + '<b style="background:' + cor[k] + '">' + l.length + '</b></h6><div data-sc' + k + '>' + l.map(cartao).join('') + '</div></div>';
     }).join('') + '</div>';
@@ -121,7 +123,7 @@
   }
   function avanca(p) {
     if (p.s === 2 && p.mod === 'Delivery') { aviso('Pedido de entrega sai numa rota. Na faixa tracejada, toque em Entregador sai com a rota.'); return; }
-    st.min += 3; p.s = p.s === 2 && p.mod === 'Retirada' ? 4 : p.s + 1;
+    st.min += 3; p.s = p.s === 2 && p.mod === 'Retirada' ? 4 : p.s + 1; st.col = p.s - 1;
     if (p.s === 2) p.h[2] = hora(); if (p.s === 4) { p.h[2] = p.h[2] || hora(); p.h[3] = hora(); st.fez.fim = 1; }
     aviso(p.s === 4 ? 'Pedido ' + p.n + ' finalizado.' : 'Pedido ' + p.n + ' passou para ' + COL[p.s - 1] + '. O cliente acompanha.');
   }
@@ -134,12 +136,13 @@
       if (!st.aberta) { aviso('Loja fechada: nenhum pedido chega. Toque em Abrir para voltar a receber.'); st.fez.fechou = 1; }
       else { var q = FILA[d.vem], x = q[st.ix[d.vem]++ % q.length]; cria(d.vem === 'mk' ? 'Marketplace' : 'Vuca Food', x[0], x[1], x[2], x[3].map(function (i) { return i.slice(); }), x[1] === 'Delivery' ? 6 : 0); }
     }
-    else if ('ac' in d) { var p = acha(d.ac); p.s = 1; st.min += 1; p.h[1] = hora(); st.jan = null; st.fez[p.org === 'Marketplace' ? 'mk' : 'vf'] = 1; if (p.tel) st.fez.novo = 1; aviso('Pedido ' + p.n + ' aceito: foi para Em produção.'); }
+    else if ('ac' in d) { var p = acha(d.ac); p.s = 1; st.min += 1; p.h[1] = hora(); st.jan = null; st.col = 0; st.fez[p.org === 'Marketplace' ? 'mk' : 'vf'] = 1; if (p.tel) st.fez.novo = 1; aviso('Pedido ' + p.n + ' aceito: foi para Em produção.'); }
     else if ('rec' in d) { st.ped = st.ped.filter(function (p) { return p.n !== +d.rec; }); st.jan = null; aviso('Pedido recusado.'); }
     else if ('av' in d) { avanca(acha(d.av)); e.stopPropagation(); }
     else if ('rota' in d) aviso('Pedido de entrega sai numa rota. Na faixa tracejada, toque em Entregador sai com a rota.');
-    else if ('sai' in d) { var l = st.ped.filter(function (p) { return p.s === 2 && p.mod === 'Delivery'; }); if (!l.length) aviso('Nenhum pedido de entrega em Produzido ainda.'); else { st.min += 4; l.forEach(function (p) { p.s = 3; }); aviso(l.length + (l.length === 1 ? ' pedido saiu' : ' pedidos saíram') + ' em rota de entrega.'); } }
+    else if ('sai' in d) { var l = st.ped.filter(function (p) { return p.s === 2 && p.mod === 'Delivery'; }); if (!l.length) aviso('Nenhum pedido de entrega em Produzido ainda.'); else { st.min += 4; st.col = 2; l.forEach(function (p) { p.s = 3; }); aviso(l.length + (l.length === 1 ? ' pedido saiu' : ' pedidos saíram') + ' em rota de entrega.'); } }
     else if ('ag' in d) { var a = st.ped.filter(function (p) { return p.s === 0; })[0]; if (a) st.jan = { t: 'chegou', n: a.n }; else aviso('Nenhum pedido esperando a loja aceitar.'); }
+    else if ('col' in d) st.col = +d.col;
     else if ('ab' in d) st.jan = { t: 'ped', n: +d.ab };
     else if ('fx' in d) st.jan = null;
     else if ('imp' in d) aviso('No sistema, imprime o pedido na impressora da praça.');
@@ -149,7 +152,7 @@
     else if ('fn' in d) st.novo = null;
     else if ('org' in d) n.org = d.org;
     else if ('mod' in d) { n.mod = d.mod; n.taxa = d.mod === 'Delivery' ? 6 : 0; }
-    else if ('add' in d) { var c = CARD[+d.add], j = n.it.filter(function (i) { return i[1] === c[0]; })[0]; if (j) j[0]++; else n.it.push([1, c[0], c[1], '']); }
+    else if ('add' in d) { var c = CARD[+d.add], j = n.it.filter(function (i) { return i[1] === c[0]; })[0]; if (j) j[0]++; else n.it.push([1, c[0], c[1], '']); if (window.matchMedia('(max-width:700px)').matches) aviso(c[0] + ' no pedido'); } // celular: a lista de itens fica embaixo, o aviso confirma
     else if ('vt' in d) n.e--;
     else if ('px' in d) { if (n.e === 0 && !n.it.length) aviso(!n.org ? 'Escolha o canal do pedido.' : !n.mod ? 'Escolha a modalidade.' : 'Adicione pelo menos um item.'); else n.e++; }
     else if ('pag' in d) n.pag = d.pag;

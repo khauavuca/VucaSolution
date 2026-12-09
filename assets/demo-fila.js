@@ -26,7 +26,7 @@
     { h: '19:30', nome: 'DIEGO', obs: '', p: 4, mesa: 'Mesa 12', st: 'ok' },
     { h: '20:00', nome: 'ELISA', obs: 'aniversário', p: 6, mesa: 'sem mesa', st: 'ok' }
   ];
-  var st = { v: 'fila', jan: null, novo: {}, sentar: null, mesa: null, exc: 0, res: {}, passo: null, feitos: [], log: [], aviso: '' };
+  var st = { aba: 'fila', v: 'fila', jan: null, novo: {}, sentar: null, mesa: null, exc: 0, res: {}, passo: null, feitos: [], log: [], aviso: '' };
   var espera = function (c) { return c.min + Math.floor((Date.now() - (c.t || t0)) / 60000); };
   function log(t) { st.log.unshift(t); if (st.log.length > 6) st.log.pop(); }
 
@@ -44,7 +44,9 @@
     var g = { 2: 0, 4: 0, 6: 0, 8: 0 }; F.forEach(function (f) { var k = f.qtd <= 2 ? 2 : f.qtd <= 4 ? 4 : f.qtd <= 6 ? 6 : 8; g[k]++; });
     var s = st.sentar != null ? F[st.sentar] : null;
     var mesas = M.filter(function (m) { return !s || m.st === 'li'; });
-    return topo() +
+    return topo() + '<div class="fl-cx" data-aba="' + st.aba + '">' +
+      // celular: fila e mesas viram abas
+      '<div class="fl-abas"><button data-aba="fila" class="' + (st.aba === 'fila' ? 'on' : '') + '">' + ms('groups') + 'Fila<span class="n">' + F.length + '</span></button><button data-aba="mesas" class="' + (st.aba === 'mesas' ? 'on' : '') + '">' + ms('table_restaurant') + 'Mesas<span class="n">' + mesas.length + '</span></button></div>' +
       '<div class="fl-cab"><h6>Fila de Espera</h6><small>' + ms('hourglass_top') + (F.length ? espera(F[0]) : 0) + ' min</small><button data-qr>' + ms('qr_code_2') + 'QR da fila</button><button data-nova>' + ms('event') + 'Nova reserva</button><button data-exc>' + ms('filter_list') + 'excluídos <i>' + st.exc + '</i></button></div>' +
       '<div class="fl-ls">' + (F.length ? F.map(function (f, i) {
         return '<div class="fl-l' + (st.sentar === i ? ' sel' : '') + '"><div class="n"><small>CLIENTE</small><b>' + (i + 1) + 'º ' + f.nome + (f.nota ? ' <em>★ ' + f.nota + '</em>' : '') + (f.pri ? ' <u>Prioritário</u>' : '') + '</b></div><div class="q"><small>QTD</small><b>' + f.qtd + '</b></div><div class="e"><small>ESPERA</small><b>' + espera(f) + ' min</b></div><div class="bs">' +
@@ -54,28 +56,28 @@
       '<div class="fl-ms">' + mesas.map(function (m) {
         return '<div class="fl-l"><div class="a"><small>MESA</small><b>' + ms('table_restaurant', 1) + m.n + '</b></div><div class="a"><small>PESSOAS</small><b>' + ms('group', 1) + m.lug + '</b></div><div class="s s-' + m.st + '"><small>STATUS</small><b>' + ms(ST[m.st][1]) + ST[m.st][0] + '</b></div><div class="c"><small>CLIENTE</small><b>' + m.cli + '</b></div><div class="bs">' +
           (s ? '<button class="sl alvo" data-mesa="' + m.n + '">selecionar</button>' : m.st === 'fe' ? '<button data-nada><b>$</b></button>' : m.st === 'su' ? '<button data-limpa="' + m.n + '" title="Limpar mesa">' + ms('cleaning_services') + '</button>' : '') + '</div></div>';
-      }).join('') + '</div>' +
+      }).join('') + '</div></div>' +
       '<div class="fl-pe"><div class="on"><b>' + M.length + '</b><small>MESAS</small></div><div><b>' + c.li + '</b>' + ms('check_circle', 1) + '</div><div class="b2"><b>' + c.oc + '</b>' + ms('restaurant', 1) + '</div><div class="b3"><b>' + c.fe + '</b>' + ms('hourglass_top', 1) + '</div><div class="b3"><b>' + c.su + '</b>' + ms('cleaning_services', 1) + '</div>' +
         '<div class="on"><b>' + F.length + '</b><small>FILA</small></div>' + [2, 4, 6, 8].map(function (k) { return '<div class="b5"><b>' + g[k] + '</b><small>' + ms('table_restaurant', 1) + k + '</small></div>'; }).join('') + '<button class="mais' + (st.feitos[0] ? '' : ' alvo') + '" data-add aria-label="Pôr cliente na fila">' + ms('person_add', 1) + '</button></div>';
   }
   function reservas() {
     var at = RS.filter(function (r) { return r.st !== 'sentou'; }), pes = at.reduce(function (s, r) { return s + r.p; }, 0), ac = RS.filter(function (r) { return r.st === 'ac'; }).length, cf = RS.filter(function (r) { return r.st === 'ok'; }).length, sn = RS.filter(function (r) { return r.st === 'sentou'; }).length;
     var kp = function (t, v, s, c) { return '<div><small>' + t + '</small><b' + (c ? ' class="lj"' : '') + '>' + v + '</b><span>' + s + '</span></div>'; };
-    return topo(1) + '<div class="fl-rc"><div><h6>Reservas</h6><small>' + DATA.slice(0, 5) + ' · ' + RS.length + ' reservas</small></div><button data-nova>' + ms('add') + 'Nova reserva</button></div>' +
+    return topo(1) + '<div class="fl-cx"><div class="fl-rc"><div><h6>Reservas</h6><small>' + DATA.slice(0, 5) + ' · ' + RS.length + ' reservas</small></div><button data-nova>' + ms('add') + 'Nova reserva</button></div>' +
       '<div class="fl-kp">' + kp('PESSOAS ESPERADAS', pes, at.length ? '~' + Math.round(pes / at.length) + ' por reserva' : '—') + kp('RESERVAS', RS.length, sn + ' sentaram · ' + cf + ' confirmadas') + kp('A CONFIRMAR', ac, 'aguardando resposta', 1) + kp('COMPARECIMENTO', '86<i>%</i>', 'últimos 30 dias') + '</div>' +
       '<div class="fl-ab"><b>Hoje <i>' + RS.length + '</i></b><span>Amanhã <i>0</i></span><span>Próximas <i>0</i></span><span>Histórico <i>0</i></span></div>' +
       '<div class="fl-th"><small>HORÁRIO</small><small>CLIENTE</small><small>PESSOAS</small><small>MESA</small><small>STATUS</small></div>' +
       '<div class="fl-rl">' + RS.map(function (r, i) {
         return '<div><b class="h">' + r.h + '</b><div><b>' + r.nome + (r.obs ? ' <em>· ' + r.obs + '</em>' : '') + '</b><small>(00) 00000-0000</small></div><span>' + r.p + ' pessoas</span><span>' + r.mesa + '</span><u class="s-' + r.st + '">' + (r.st === 'ac' ? 'A CONFIRMAR' : r.st === 'ok' ? 'CONFIRMADA' : 'SENTOU') + '</u>' +
           (r.st === 'ac' ? '<button class="alvo" data-confirma="' + i + '">Confirmar</button>' : r.st === 'ok' ? '<button data-rsenta="' + i + '">Sentar</button>' : '<i></i>') + '<button data-nada>Reserva</button></div>';
-      }).join('') + '</div>';
+      }).join('') + '</div></div>';
   }
   function form() {
     var r = st.res;
-    return topo(1) + '<div class="fl-fc"><button data-lista>' + ms('chevron_left') + 'Voltar</button><button class="sv' + (r.cel ? ' alvo' : '') + '" data-salvares>' + ms('check') + 'Salvar</button></div>' +
+    return topo(1) + '<div class="fl-cx"><div class="fl-fc"><button data-lista>' + ms('chevron_left') + 'Voltar</button><button class="sv' + (r.cel ? ' alvo' : '') + '" data-salvares>' + ms('check') + 'Salvar</button></div>' +
       '<div class="fl-fm"><small>AGENDAMENTO</small><div class="g"><label>Data *<span>' + DATA + ' 21:00</span></label><label>Duração *<span class="sel" data-dur role="button">' + (r.dur || 90) + ' minutos' + ms('expand_more') + '</span></label></div>' +
       '<small>CLIENTE</small><div class="g"><label>Celular *<input data-rcel readonly placeholder="toque aqui" value="' + (r.cel || '') + '" aria-label="Celular"></label><label class="w2">Nome *<input data-rnome value="' + lim(r.nome || '') + '" maxlength="24" aria-label="Nome"></label><label>E-mail<span></span></label></div>' +
-      '<small>DETALHES</small><div class="g"><label>Mesa<span class="sel">Selecione' + ms('expand_more') + '</span></label><label>Pessoas<span class="stp"><button data-rp="-1" aria-label="Menos">' + ms('remove') + '</button><b>' + (r.p || 4) + '</b><button data-rp="1" aria-label="Mais">' + ms('add') + '</button></span></label><label class="w2">Observações<input data-robs value="' + lim(r.obs || '') + '" maxlength="30" placeholder="ex.: aniversário" aria-label="Observações"></label></div></div>';
+      '<small>DETALHES</small><div class="g"><label>Mesa<span class="sel">Selecione' + ms('expand_more') + '</span></label><label>Pessoas<span class="stp"><button data-rp="-1" aria-label="Menos">' + ms('remove') + '</button><b>' + (r.p || 4) + '</b><button data-rp="1" aria-label="Mais">' + ms('add') + '</button></span></label><label class="w2">Observações<input data-robs value="' + lim(r.obs || '') + '" maxlength="30" placeholder="ex.: aniversário" aria-label="Observações"></label></div></div></div>';
   }
   function janela() {
     if (st.jan === 'novo') {
@@ -93,7 +95,10 @@
     return '';
   }
   function mostra() {
+    // celular: guarda a rolagem da lista quando a tela é redesenhada
+    var cx = q('.fl-cx'), y = cx ? cx.scrollTop : 0, k = st.v + st.aba, mesma = k === mostra.k; mostra.k = k;
     tela.innerHTML = (st.v === 'fila' ? fila() : st.v === 'reservas' ? reservas() : form()) + janela() + '<div class="fl-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
+    cx = q('.fl-cx'); if (cx && mesma && y) cx.scrollTop = y;
     painel();
   }
   function painel() {
@@ -119,12 +124,13 @@
     if (d.passo !== undefined) { st.passo = +d.passo; return painel(); }
     st.passo = null;
     if (d.nada !== undefined) return;
+    if (d.aba !== undefined) { st.aba = d.aba; return mostra(); }
     if (d.fj !== undefined) { st.jan = null; return mostra(); }
     if (d.volta !== undefined) { if (st.v !== 'fila') { st.v = st.v === 'form' ? 'reservas' : 'fila'; st.jan = null; mostra(); } return; }
     if (d.info !== undefined) return aviso(INFO[d.info]);
     if (d.qr !== undefined) return aviso('Na casa, abre o QR para o cliente entrar na fila pelo celular');
     if (d.exc !== undefined) return aviso(st.exc ? st.exc + ' cliente(s) saíram da fila hoje' : 'Ninguém saiu da fila ainda');
-    if (d.add !== undefined) { st.jan = 'novo'; st.novo = { qtd: 2 }; st.sentar = null; return mostra(); }
+    if (d.add !== undefined) { st.jan = 'novo'; st.novo = { qtd: 2 }; st.sentar = null; st.aba = 'fila'; return mostra(); }
     if (d.zapnovo !== undefined) { if (!st.novo.zap) { st.novo.zap = '(00) 90000-0000'; st.novo.nome = 'Cliente Exemplo'; mostra(); aviso('Cliente já cadastrado: o nome veio sozinho'); } return; }
     if (d.np !== undefined) { st.novo.qtd = Math.max(1, Math.min(12, (st.novo.qtd || 2) + +d.np)); return mostra(); }
     if (d.pri !== undefined) { st.novo.pri = !st.novo.pri; return mostra(); }
@@ -136,9 +142,9 @@
     if (d.chama !== undefined) { f = F[+d.chama]; f.cham++; st.feitos[1] = 1; log('WhatsApp · aviso de mesa quase pronta para ' + f.nome); mostra(); return aviso('Aviso no WhatsApp: ele tem dez minutos para chegar'); }
     if (d.sentar !== undefined) {
       if (!M.some(function (m) { return m.st === 'li'; })) return aviso('Nenhuma mesa livre agora: limpe uma mesa suja');
-      st.sentar = st.sentar === +d.sentar ? null : +d.sentar; return mostra();
+      st.sentar = st.sentar === +d.sentar ? null : +d.sentar; if (st.sentar != null) st.aba = 'mesas'; return mostra();
     }
-    if (d.cancela !== undefined) { st.sentar = null; return mostra(); }
+    if (d.cancela !== undefined) { st.sentar = null; st.aba = 'fila'; return mostra(); }
     if (d.mesa !== undefined) { st.mesa = +d.mesa; st.jan = 'conf'; return mostra(); }
     if (d.encaminha !== undefined) {
       f = F.splice(st.sentar, 1)[0]; var m = M[st.mesa - 1]; m.st = 'oc'; m.cli = f.nome; st.sentar = null; st.jan = null; st.feitos[2] = 1;

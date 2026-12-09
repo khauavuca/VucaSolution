@@ -337,6 +337,29 @@ body{background:#fff}
 </style>
 <link rel="stylesheet" href="assets/v120-barra-solta.css" id="v120-barra">
 <script src="assets/v120-barra-solta.js" defer></script>
+<link rel="stylesheet" href="assets/demo-totem.css">
+<link rel="stylesheet" href="assets/demo-financeiro.css">
+<link rel="stylesheet" href="assets/demo-campanhas.css">
+<style id="v96-produto">
+/* v96: página de produto com a dor do mercado e a tela para mexer */
+:root .t96-mk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;margin:28px auto 26px;text-align:left}
+:root .t96-mk>div{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 14px 34px -26px rgba(0,0,0,.35)}
+:root .t96-mk b{flex:none;font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#DC2626}
+:root .t96-mk span{font-size:15px;line-height:1.38;color:#1D1D1F}
+:root .t96-mk small{display:block;margin-top:4px;font-size:12px;color:rgba(29,29,31,.5)}
+:root .t96-lead{max-width:760px;margin:14px auto 0;font-size:18px;line-height:1.5;color:rgba(29,29,31,.72);text-align:center}
+:root .t96-aj{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1160px;margin:30px auto 0;text-align:left}
+:root .t96-aj>div{padding:22px 20px;border-radius:20px;background:#fff;border:1px solid rgba(0,0,0,.08)}
+:root .t96-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#2a2a2e,#0b0b0d)}
+:root .t96-ic .ms{font-size:23px;color:#fff}
+:root .t96-aj h3{margin:14px 0 6px;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:#1D1D1F}
+:root .t96-aj p{margin:0;font-size:15px;line-height:1.5;color:rgba(29,29,31,.72)}
+@media (max-width:1000px){:root .t96-aj{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){:root .t96-mk{grid-template-columns:1fr}:root .t96-aj{grid-template-columns:1fr}:root .t96-lead{font-size:16px}}
+:root .t96-mk.t96-2{grid-template-columns:repeat(2,1fr);max-width:820px}
+@media (max-width:760px){:root .t96-mk.t96-2{grid-template-columns:1fr}}
+:root .t96-mexa .p67-in{max-width:1440px}
+</style>
 </head>
 <body data-page="crm-campanhas" style="--c:#DC2626">
 <nav class="nav" aria-label="Principal">
@@ -361,29 +384,40 @@ body{background:#fff}
     <p class="p67-eb"><span class="tile"><span class="ms f">campaign</span></span>Campanhas</p>
     <h1 class="p67-h1">Campanha só para quem parou de vir.<br><span>Com o retorno em reais.</span></h1>
     <p class="p67-line">O VUCA separa a base em segmentos, monta a campanha com sugestões da IA em cinco passos e mede o retorno em reais.</p>
-    <div class="p67-cta"><a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Campanhas." target="_blank" rel="noopener">Quero esse produto</a><a class="lnk" href="#como">Ver como funciona<span class="ms">keyboard_arrow_down</span></a></div>
+    <div class="p67-cta"><a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Campanhas." target="_blank" rel="noopener">Quero esse produto</a><a class="lnk" href="#mexa">Mexer na tela<span class="ms">keyboard_arrow_down</span></a></div>
   </div>
   <div class="p67-stage st-mac"><span class="p67-d p67-mac d0"><img class="dv-f" src="media/devs22/dev-macbook.webp" alt=""><span class="dv-s" style="left:5.85%;top:3.62%;width:88.22%;height:88.96%"><img src="media/dlv/crm-campanhas.jpg" alt="Painel de resultado das campanhas no CRM VUCA" loading="lazy"></span></span><div class="p67-feed" aria-hidden="true"><span class="p67-fd q0"><span class="tile"><span class="ms f">groups</span></span><span><b>Potenciais Leais</b><small>10 clientes no público</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q1"><span class="tile"><span class="ms f">sell</span></span><span><b>Desconto de 15%</b><small>campanha no ar</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q2"><span class="tile"><span class="ms f">point_of_sale</span></span><span><b>Resgate no caixa</b><small>o cliente voltou</small></span><span class="ms ok">check_circle</span></span><span class="p67-fd q3"><span class="tile"><span class="ms f">insights</span></span><span><b>Receita extra</b><small>medida em reais</small></span><span class="ms ok">check_circle</span></span></div></div>
   <p class="p67-nota">Tela real do sistema</p>
 </section>
 <nav class="p67-sub" aria-label="Seções do Campanhas"><div class="p67-sub-in">
   <a class="p67-sn" href="#visao"><span class="tile"><span class="ms f">campaign</span></span>Campanhas</a>
-  <ul><li><a href="#dor">A dor</a></li><li><a href="#como">Como funciona</a></li><li><a href="#dif">Diferenciais</a></li><li><a href="#detalhes">Em detalhes</a></li><li><a href="#preco">Preço</a></li></ul>
+  <ul><li><a href="#dor">A dor</a></li><li><a href="#mexa">Mexa na tela</a></li><li><a href="#como">Como ajuda</a></li><li><a href="#dif">Vantagens</a></li><li><a href="#detalhes">Em detalhes</a></li><li><a href="#preco">Preço</a></li></ul>
   <a class="btn red" href="https://wa.me/5562998021164?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Campanhas." target="_blank" rel="noopener">Quero</a>
 </div></nav>
 <section class="p67-sec p67-dor" id="dor"><div class="p67-in">
   <p class="p67-k rv">A dor que resolve</p>
-  <h2 class="p67-h2 rv">Por que o Campanhas.</h2>
+  <h2 class="p67-h2 rv">A promoção vai para a casa inteira.<br><span>E ninguém sabe se ela trouxe venda.</span></h2>
   <div class="p67-ad rv"><div class="p67-antes"><small>Antes</small><p>Você sabe que tem cliente que parou de vir, mas não sabe quem é nem como chamar de volta.</p></div><span class="p67-seta"><span class="ms">arrow_forward</span></span><div class="p67-depois"><small><span class="ms f">check_circle</span>Com o VUCA</small><p>Você vê quem sumiu, chama de volta com um presente e mede quanto voltou em vendas.</p></div></div>
   <div class="p67-facts q3"><div class="p67-fact rv"><b>11</b><span>segmentos RFM</span></div><div class="p67-fact rv"><b>24</b><span>meses de histórico na saúde da base</span></div><div class="p67-fact rv"><b>18,7%</b><span>das vendas da rede Lifebox em novembro vieram do CRM</span></div></div><p class="p67-fonte">Painel de campanhas do VUCA CRM, todas as unidades Lifebox, novembro de 2026.</p>
 </div></section>
-<section class="p67-sec p67-como" id="como"><div class="p67-in">
-  <p class="p67-k rv">Passo a passo</p>
-  <h2 class="p67-h2 rv">Como funciona.</h2>
-  <div class="p67-cg"><div class="p67-cv rv"><span class="p67-d p67-mac "><img class="dv-f" src="media/devs22/dev-macbook.webp" alt=""><span class="dv-s" style="left:5.85%;top:3.62%;width:88.22%;height:88.96%"><video muted loop playsinline autoplay preload="metadata" poster="media/b-crm.jpg" aria-label="Público da campanha montado pelos segmentos de clientes"><source src="media/b-crm.mp4" type="video/mp4"></video></span></span></div><ol class="p67-steps"><li class="rv on"><b>01</b><span><strong>Dados gerais</strong><small>Nome, período e onde a campanha vale: PDV, delivery ou VUCA Food.</small></span></li><li class="rv"><b>02</b><span><strong>Público</strong><small>Escolha os segmentos, como Campeões ou Em risco, ou um recorte salvo.</small></span></li><li class="rv"><b>03</b><span><strong>Incentivo</strong><small>Desconto em % ou em R$, ou um produto de presente.</small></span></li><li class="rv"><b>04</b><span><strong>Comunicação</strong><small>Como o cliente fica sabendo da campanha.</small></span></li><li class="rv"><b>05</b><span><strong>Resumo</strong><small>Confere tudo e coloca no ar. O caixa avisa e aplica.</small></span></li></ol></div>
+<section class="p67-sec t96-mexa" id="mexa"><div class="p67-in">
+  <p class="p67-k rv">Mexa na tela</p>
+  <h2 class="p67-h2 rv">Monte uma campanha em cinco passos.<br><span>E veja o resultado de cada uma.</span></h2>
+  <p class="t96-lead rv">A tela abaixo é Campanhas, do CRM, na Retaguarda. Abra o resultado de uma campanha, crie uma nova escolhendo o público pelos segmentos e ative.</p>
+  <div class="dt" data-demo="campanhas"></div>
+</div></section>
+<section class="p67-sec t96-como" id="como"><div class="p67-in">
+  <p class="p67-k rv">Como ele ajuda</p>
+  <h2 class="p67-h2 rv">O que muda quando a oferta vai<br><span>só para quem precisa dela.</span></h2>
+  <div class="t96-aj">
+    <div class="rv"><span class="t96-ic"><span class="ms f">groups</span></span><h3>O desconto não vai para todo mundo</h3><p>O público sai dos segmentos da base: recência, recorrência, ticket, turno, aniversário, produtos e outros. O total de clientes se atualiza a cada marcação.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">sell</span></span><h3>Desconto ou produto, com regra</h3><p>O incentivo é uma porcentagem, um valor em reais ou um produto do cardápio. Pedido mínimo, dias da semana, horários e vigência ficam definidos na campanha.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">point_of_sale</span></span><h3>O caixa aplica na hora</h3><p>A campanha pode valer só no PDV: o cliente se identifica e o operador aplica o incentivo. Ou sair também por mensagem para quem está no público.</p></div>
+    <div class="rv"><span class="t96-ic"><span class="ms f">query_stats</span></span><h3>O retorno em reais</h3><p>Cada campanha mostra os resgates, a taxa de conversão sobre os elegíveis, o desconto cedido, a receita e o ROI. Dá para pausar ou encerrar quando quiser.</p></div>
+  </div>
 </div></section>
 <section class="p67-sec p67-difs" id="dif"><div class="p67-in">
-  <p class="p67-k rv">Diferenciais</p>
+  <p class="p67-k rv">Vantagens</p>
   <h2 class="p67-h2 rv">O que faz a diferença.</h2>
   <div class="p67-dg"><article class="p67-dif rv"><span class="tile"><span class="ms f">monitor_heart</span></span><h3>Saúde da base</h3><p>Ativos, esfriando, perdidos e abandonados, de loja, delivery ou dos dois.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">donut_large</span></span><h3>Segmentos RFM e recortes</h3><p>Campeões, em risco, hibernando e outros, com recortes que se atualizam sozinhos.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">auto_awesome</span></span><h3>Campanha com sugestões da IA</h3><p>Público, presente, onde vale e por quanto tempo, em cinco passos.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">point_of_sale</span></span><h3>O caixa avisa</h3><p>Quando o cliente tem campanha, o PDV mostra e aplica o benefício.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">trending_up</span></span><h3>Retorno em reais</h3><p>Resgates, receita extra, desconto cedido, taxa de conversão e ROI de cada campanha.</p></article><article class="p67-dif rv"><span class="tile"><span class="ms f">block</span></span><h3>Quem não quer, fica de fora</h3><p>Lista de clientes que não entram em nenhuma campanha.</p></article></div>
 </div></section>
@@ -394,8 +428,8 @@ body{background:#fff}
   <div class="p67-rows"><div class="p67-row rv"><h3>Base</h3><ul><li><span class="ms">check</span>Saúde da base dos últimos 24 meses</li><li><span class="ms">check</span>Identificados e não identificados</li><li><span class="ms">check</span>Origem loja, delivery ou omni</li><li><span class="ms">check</span>Recortes salvos que se atualizam</li><li><span class="ms">check</span>Exportar CSV</li><li><span class="ms">check</span>Lista de quem não recebe campanhas</li></ul></div><div class="p67-row rv"><h3>Segmentos</h3><ul><li><span class="ms">check</span>11 segmentos RFM</li><li><span class="ms">check</span>Perfil: login no app, endereço, acompanhantes, pontos</li><li><span class="ms">check</span>Canal: só loja, só delivery, omni</li><li><span class="ms">check</span>Inteligência da base</li></ul></div><div class="p67-row rv"><h3>Campanhas</h3><ul><li><span class="ms">check</span>Assistente em 5 passos</li><li><span class="ms">check</span>Sugestões da IA</li><li><span class="ms">check</span>Desconto em % ou R$, ou produto de presente</li><li><span class="ms">check</span>Vale no PDV, no delivery ou no VUCA Food</li><li><span class="ms">check</span>O caixa avisa e aplica</li><li><span class="ms">check</span>Resgates, receita extra, conversão e ROI</li></ul></div></div>
 </div></section>
 <section class="p67-sec p67-links"><div class="p67-in">
-  <p class="p67-k rv">Tudo integrado</p>
-  <h2 class="p67-h2 rv">Funciona junto com.</h2>
+  <p class="p67-k rv">Onde ele se encaixa</p>
+  <h2 class="p67-h2 rv">A base diz quem chamar.<br><span>O caixa aplica e o painel mede.</span></h2>
   <div class="p67-lg q3"><a class="p67-lk rv" href="crm-pontos-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">campaign</span></span><i></i><span class="tile"><span class="ms f">stars</span></span></span><b>Programa de pontos</b><small>pontos e campanhas na mesma base</small><em>Saiba mais<span class="ms">chevron_right</span></em></a><a class="p67-lk rv" href="food-delivery-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">campaign</span></span><i></i><span class="tile"><img src="media/vuca-icones/amb-vucafood-w.svg" alt=""></span></span><b>Delivery pelo VUCA Food</b><small>o presente aparece na carteira do app</small><em>Saiba mais<span class="ms">chevron_right</span></em></a><a class="p67-lk rv" href="delivery-integracoes-v4.html"><span class="p67-lk-i"><span class="tile"><span class="ms f">campaign</span></span><i></i><span class="tile"><span class="ms f">hub</span></span></span><b>Integrações</b><small>quem pede no delivery entra na base</small><em>Saiba mais<span class="ms">chevron_right</span></em></a></div>
 </div></section>
 <section class="p67-end" id="preco"><div class="p67-end-in">
@@ -467,5 +501,6 @@ body{background:#fff}
   go(); addEventListener("resize", go); addEventListener("load", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
+<script src="assets/demo-campanhas.js"></script>
 </body>
 </html>

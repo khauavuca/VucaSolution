@@ -38,7 +38,7 @@
     { nome: 'Edu', pager: '', senha: 418, min: 2, e: 2, itens: itens(['k19']), pago: 1 }
   ];
   var t0 = Date.now();
-  var st = { v: 'lista', c: null, jan: null, car: {}, cat: '', busca: '', pag: false, forma: 0, novo: {}, vr: {}, vrcat: '', vrnome: '', vrforma: -1, so: false, feitos: [], log: [], aviso: '', senha: 845 };
+  var st = { mab: 'prod', v: 'lista', c: null, jan: null, car: {}, cat: '', busca: '', pag: false, forma: 0, novo: {}, vr: {}, vrcat: '', vrnome: '', vrforma: -1, so: false, feitos: [], log: [], aviso: '', senha: 845 };
   var espera = function (c) { return c.min + Math.floor((Date.now() - (c.t || t0)) / 60000); };
   var total = function (L) { return L.reduce(function (s, i) { return s + PID[i.id].preco; }, 0); };
   var grupo = function (o) { return Object.keys(o).filter(function (k) { return o[k] > 0; }).map(function (k) { return [PID[k], o[k]]; }); };
@@ -88,6 +88,7 @@
         '<div class="bc-rd"><button class="cz" data-nada>Imprimir parcial<br>(F10)' + ms('print') + '</button><button class="lj" data-fecha>Fechar comanda<br>(F3)' + ms('lock') + '</button></div>';
     return '<div class="bc-ch"><button data-sai aria-label="Voltar para o balcão">' + ms('close') + '</button><i class="av">' + ms('person', 1) + '</i><div><b>' + c.nome + '</b><small>Venda Balcão</small></div><span class="cl">' + ms('account_circle') + 'Clientes</span><div class="sn"><small>SENHA</small><b>' + c.senha + '</b></div>' +
         '<span class="q">' + ms('edit') + '</span><span class="q">' + ms('sell') + '</span><span class="q">' + ms('group_add') + '</span><span class="tr">Transferência Total <i>F11</i></span><span class="ci">' + ms('logout') + '</span><span class="ci">' + ms('menu') + '</span></div>' +
+      abas([['prod', 'restaurant_menu', 'Cardápio'], ['car', 'shopping_cart', 'Carrinho', g], ['com', 'receipt_long', st.pag ? 'Pagamento' : 'Comanda']]) +
       '<div class="bc-es"><div class="bc-bp">' + ms('search') + '<input data-busca placeholder="digite o código do produto (F4)" value="' + st.busca.replace(/[<>"&]/g, '') + '" aria-label="Buscar produto"></div>' +
         '<div class="bc-cats">' + CATS.map(function (k) { return '<button data-cat="' + k + '" class="' + (st.cat === k ? 'on' : '') + '">' + k.toUpperCase() + ms('chevron_right') + '</button>'; }).join('') + '</div><div class="bc-prods">' + prods() + '</div></div>' +
       '<div class="bc-me"><div class="bc-ci">' + ms('shopping_cart') + '<i>' + ms('open_in_new') + '</i></div>' + (g.length ? '<div class="bc-cr">' + g.map(function (x) { return '<div><b>' + x[1] + '×</b><span>' + x[0].nome.toUpperCase() + '</span><button data-menos="' + x[0].id + '" aria-label="Tirar">' + ms('remove') + '</button></div>'; }).join('') + '<p><span>Carrinho</span><b>' + R(soma(st.car)) + '</b></p></div>' : '<p class="bc-nd">Nenhum pedido no carrinho</p>') +
@@ -97,6 +98,7 @@
   function vrapida() {
     var g = grupo(st.vr), t = soma(st.vr);
     return '<div class="bc-vh"><button data-sai aria-label="Voltar para o balcão">' + ms('close') + '</button><span class="ci">' + ms('logout') + '</span><span class="ci">' + ms('menu') + '</span></div>' +
+      abas([['prod', 'fastfood', 'Produtos'], ['car', 'shopping_cart', 'Pedido', g]]) +
       '<div class="bc-vc"><div class="bc-vb">nome ou código (F1)</div>' + CATS.map(function (k) { return '<button data-vrcat="' + k + '" class="' + (st.vrcat === k ? 'on' : '') + '">' + k.toUpperCase() + ms('chevron_right') + '</button>'; }).join('') + '</div>' +
       '<div class="bc-vg">' + P.filter(function (p) { return !st.vrcat || p.cat === st.vrcat; }).map(function (p) { return '<div class="bc-vp"><i>' + ms(ICO[p.cat], 1) + '</i><b>' + p.cod + ' - ' + p.nome.toUpperCase() + '</b><em>' + R(p.preco) + '</em><div><button data-vrmais="' + p.id + '" aria-label="Adicionar ' + p.nome + '">' + ms('add') + (st.vr[p.id] ? '<sup>' + st.vr[p.id] + '</sup>' : '') + '</button><span>' + ms('list') + '</span></div></div>'; }).join('') + '</div>' +
       '<div class="bc-vd"><div class="bc-vi"><span>Celular (F2)</span><input data-vrnome placeholder="Nome do cliente" value="' + st.vrnome + '" maxlength="24" aria-label="Nome do cliente"></div>' +
@@ -104,6 +106,11 @@
         '<div class="bc-v2"><span>CPF/CNPJ</span><span>Desconto</span></div><div class="bc-vf">' + VRF.map(function (f, i) { return '<button data-vrforma="' + i + '" class="' + (st.vrforma === i ? 'on' : '') + '">' + f[0] + ' (' + f[1] + ')</button>'; }).join('') + '</div>' +
         '<button class="bc-vk' + (g.length && st.vrforma >= 0 ? ' on' : '') + '" data-vrfim>Concluir (F11)</button></div>';
   }
+  // celular: as colunas da comanda e da venda rápida viram abas (fora do celular ficam escondidas)
+  function abas(L) {
+    return '<div class="bc-mab">' + L.map(function (a) { var n = a[3] ? a[3].reduce(function (s, x) { return s + x[1]; }, 0) : 0; return '<button data-mab="' + a[0] + '" class="' + (st.mab === a[0] ? 'on' : '') + '">' + ms(a[1]) + a[2] + (a[3] ? '<span class="n' + (n ? ' on' : '') + '">' + (n || '') + '</span>' : '') + '</button>'; }).join('') + '</div>';
+  }
+  var celular = function () { return window.matchMedia('(max-width:700px)').matches; };
   function janela() {
     if (st.jan === 'novo') {
       var n = st.novo;
@@ -123,6 +130,7 @@
   }
   function mostra() {
     var a = tela.querySelector('.bc-prods,.bc-vg,.bc-ls'), sy = a ? a.scrollTop : 0, k = a ? a.className : '';
+    tela.setAttribute('data-mab', st.mab);
     tela.innerHTML = (st.v === 'lista' ? lista() : st.v === 'comanda' ? comanda() : vrapida()) + janela() + '<div class="bc-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     var n = tela.querySelector('.bc-prods,.bc-vg,.bc-ls'); if (n && n.className === k) n.scrollTop = sy;
     painel();
@@ -147,9 +155,15 @@
     var t = e.target.closest('button,[data-passo],[data-fj],[data-zapnovo]');
     if (!t || !raiz.contains(t)) return;
     var d = t.dataset, c;
-    if (d.passo !== undefined) { st.passo = +d.passo; return painel(); }
+    if (d.passo !== undefined) {
+      st.passo = +d.passo;
+      // celular: o passo fica embaixo da tela; sobe até ela para o cliente ver o que mudou
+      if (celular()) { var tl = tela.getBoundingClientRect(); if (tl.top < 60 || tl.bottom > innerHeight) scrollTo({ top: scrollY + tl.top - 80, behavior: 'smooth' }); }
+      return painel();
+    }
     st.passo = null;
     if (d.fj !== undefined) { st.jan = null; return mostra(); }
+    if (d.mab !== undefined) { st.mab = d.mab; return mostra(); }
     if (d.tv !== undefined) { st.jan = 'tv'; st.feitos[0] = 1; return mostra(); }
     if (d.so !== undefined) { st.so = !st.so; return mostra(); }
     if (d.qr !== undefined) return aviso('Na casa, abre o QR para o cliente entrar no balcão pelo celular');
@@ -158,25 +172,25 @@
     if (d.salva !== undefined) {
       var nm = (st.novo.nome || '').trim() || 'Cliente Exemplo';
       C.push({ nome: nm, pager: '', senha: ++st.senha, min: 0, t: Date.now(), e: 0, itens: [], pago: 0 });
-      st.c = C.length - 1; st.car = {}; st.cat = ''; st.busca = ''; st.pag = false; st.feitos[1] = 1; return ir('comanda');
+      st.c = C.length - 1; st.car = {}; st.cat = ''; st.busca = ''; st.pag = false; st.mab = 'prod'; st.feitos[1] = 1; return ir('comanda');
     }
-    if (d.abre !== undefined) { st.c = +d.abre; st.car = {}; st.cat = ''; st.busca = ''; st.pag = false; return ir('comanda'); }
-    if (d.cobra !== undefined) { st.c = +d.cobra; st.car = {}; st.cat = ''; st.busca = ''; st.pag = true; st.forma = 0; return ir('comanda'); }
+    if (d.abre !== undefined) { st.c = +d.abre; st.car = {}; st.cat = ''; st.busca = ''; st.pag = false; st.mab = C[st.c].itens.length ? 'com' : 'prod'; return ir('comanda'); }
+    if (d.cobra !== undefined) { st.c = +d.cobra; st.car = {}; st.cat = ''; st.busca = ''; st.pag = true; st.forma = 0; st.mab = 'com'; return ir('comanda'); }
     if (d.chama !== undefined) { c = C[+d.chama]; log('Chamada · senha ' + c.senha); mostra(); return aviso('Cliente chamado pela senha ' + c.senha); }
     if (d.zap !== undefined) return aviso('Na casa, abre a conversa com o cliente no WhatsApp');
     if (d.pronto !== undefined) { c = C[+d.pronto]; c.e = 3; log('Pedido pronto · senha ' + c.senha + ': cliente avisado'); mostra(); return aviso('Senha ' + c.senha + ' pronta: o cliente foi avisado'); }
     if (d.entrega !== undefined) { c = C.splice(+d.entrega, 1)[0]; st.feitos[4] = 1; log('Entregue · senha ' + c.senha); mostra(); return aviso('Lanche entregue: o cliente saiu da lista'); }
-    if (d.vr !== undefined) { st.vr = {}; st.vrcat = ''; st.vrnome = ''; st.vrforma = -1; return ir('vr'); }
+    if (d.vr !== undefined) { st.mab = 'prod'; st.vr = {}; st.vrcat = ''; st.vrnome = ''; st.vrforma = -1; return ir('vr'); }
     if (d.sai !== undefined) { if (st.v === 'comanda' && C[st.c] && C[st.c].e === 0) { C.splice(st.c, 1); } st.c = null; return ir('lista'); }
     if (d.cat !== undefined) { st.cat = st.cat === d.cat ? '' : d.cat; return mostra(); }
-    if (d.mais !== undefined) { st.car[d.mais] = (st.car[d.mais] || 0) + 1; return mostra(); }
+    if (d.mais !== undefined) { st.car[d.mais] = (st.car[d.mais] || 0) + 1; mostra(); if (celular()) aviso(PID[d.mais].nome + ' no carrinho'); return; }
     if (d.menos !== undefined) { st.car[d.menos] = Math.max(0, (st.car[d.menos] || 0) - 1); return mostra(); }
     if (d.limpa !== undefined) { st.car = {}; return mostra(); }
     if (d.envia !== undefined) {
       c = C[st.c]; var g = grupo(st.car); if (!g.length) return aviso('Toque num produto para pôr no carrinho'); if (c.pago) return aviso('Esta comanda já está paga');
       g.forEach(function (x) { for (var k = 0; k < x[1]; k++) c.itens.push({ id: x[0].id, h: hora() }); });
       c.e = 1;
-      st.car = {}; st.feitos[2] = 1; log('Cozinha · senha ' + c.senha + ': ' + nomes(g)); mostra(); return aviso('Pedido enviado para a cozinha');
+      st.car = {}; st.feitos[2] = 1; st.mab = 'com'; log('Cozinha · senha ' + c.senha + ': ' + nomes(g)); mostra(); return aviso('Pedido enviado para a cozinha');
     }
     if (d.fecha !== undefined) { c = C[st.c]; if (!c.itens.length) return aviso('Lance um pedido antes de fechar a comanda'); if (c.e !== 1) return aviso('Esta comanda já está paga'); st.pag = true; st.forma = 0; return mostra(); }
     if (d.forma !== undefined) { st.forma = +d.forma; return mostra(); }
@@ -185,7 +199,7 @@
       st.c = null; st.pag = false; ir('lista'); return aviso('Pagamento concluído');
     }
     if (d.vrcat !== undefined) { st.vrcat = st.vrcat === d.vrcat ? '' : d.vrcat; return mostra(); }
-    if (d.vrmais !== undefined) { st.vr[d.vrmais] = (st.vr[d.vrmais] || 0) + 1; return mostra(); }
+    if (d.vrmais !== undefined) { st.vr[d.vrmais] = (st.vr[d.vrmais] || 0) + 1; mostra(); if (celular()) aviso(PID[d.vrmais].nome + ' no pedido'); return; }
     if (d.vrmenos !== undefined) { st.vr[d.vrmenos] = 0; return mostra(); }
     if (d.vrforma !== undefined) { st.vrforma = +d.vrforma; return mostra(); }
     if (d.vrfim !== undefined) {

@@ -1,0 +1,80 @@
+/* CRM › Clientes para mexer. Usa demo-financeiro.css (moldura fi-tela 800x450) */
+.fi-tela.cl{display:flex;background:#f3f3f4;user-select:auto}
+.fi-tela.cl .fi-av{bottom:auto;top:26px}
+.fi-tela.cl .cl-rl{flex:none;width:16px;background:linear-gradient(#2a2a2e,#0b0b0d);color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:4px}
+.fi-tela.cl .cl-rl b{font-size:4px !important;font-weight:900;line-height:1;margin-bottom:3px}
+.fi-tela.cl .cl-rl i{opacity:.55}
+.fi-tela.cl .cl-rl i.on{opacity:1}
+.fi-tela.cl .cl-rl .ms{font-size:8px !important}
+.fi-tela.cl .cl-b{flex:1;min-width:0;display:flex;flex-direction:column;padding:0 10px 6px}
+.fi-tela.cl .cl-bc{flex:none;display:flex;align-items:center;gap:4px;height:18px;font-size:6.5px !important;color:#8a8a91}
+.fi-tela.cl .cl-ab{flex:none;display:flex;gap:10px;border-bottom:1px solid #dcdce0;width:max-content}
+.fi-tela.cl .cl-ab button{padding:4px 2px 5px !important;font-size:6px !important;font-weight:600;color:#33333a}
+.fi-tela.cl .cl-ab button.on{color:#DC2626;box-shadow:0 1.5px 0 #DC2626 !important}
+.fi-tela.cl .cl-fi{flex:none;display:flex;gap:6px;margin-top:7px;padding:6px 8px 7px;border-radius:5px 5px 0 0;background:#e9e9ec}
+.fi-tela.cl .cl-fi label{flex:1.6;font-size:4.5px !important;letter-spacing:.04em;color:#77777e}
+.fi-tela.cl .cl-fi label.fo{flex:.6}
+.fi-tela.cl .cl-fi label.fb{flex:1.6}
+.fi-tela.cl .cl-fi label.fr{flex:.8}
+.fi-tela.cl .cl-fi label>span,.fi-tela.cl .cl-or,.fi-tela.cl .cl-bu{display:flex;align-items:center;width:100%;height:16px;margin-top:3px;padding:0 5px;border:1px solid #cfcfd4;border-radius:3px;background:#fff;font:inherit;font-size:5.5px !important;color:#222;outline:0}
+.fi-tela.cl .cl-or{padding:0 2px;cursor:pointer}
+.fi-tela.cl .cl-bu:focus,.fi-tela.cl .cl-or:focus{border-color:#DC2626}
+.fi-tela.cl .cl-fi u{padding:1.5px 4px;border-radius:2px;background:#f1f1f3;font-size:5px !important}
+.fi-tela.cl .cl-fi .rc u{display:flex;align-items:center;gap:2px;background:#fee2e2;color:#b91c1c;font-weight:700;white-space:nowrap;overflow:hidden}
+.fi-tela.cl .cl-fi .rc .ms{font-size:6px !important}
+.fi-tela.cl .cl-fi label button{font-size:5.5px !important;font-weight:600;white-space:nowrap}
+.fi-tela.cl .cl-m{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:6px 8px 10px;background:#fff;border-radius:0 0 5px 5px}
+.fi-tela.cl .rs{position:relative;display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:4px;background:#f3f3f4}
+.fi-tela.cl .rs p{padding:4px 6px;border-radius:3px;background:#fff;font-size:6px !important;color:#33333a;white-space:nowrap}
+.fi-tela.cl .rs .cc{height:17px;padding:0 8px !important;border-radius:3px !important;background:#DC2626 !important;color:#fff !important;font-size:6px !important;font-weight:700;white-space:nowrap}
+.fi-tela.cl .rs .cc[disabled]{opacity:.4;cursor:default}
+.fi-tela.cl .rs .lp{display:flex;align-items:center;gap:2px;font-size:5.5px !important;color:#DC2626 !important;font-weight:600}
+.fi-tela.cl .rs .mn{margin-left:auto;width:16px;height:16px;border-radius:3px !important;display:grid;place-items:center}
+.fi-tela.cl .rs .mn .ms{font-size:10px !important}
+.fi-tela.cl .rs .mu{position:absolute;right:4px;top:22px;z-index:4;padding:3px;border-radius:5px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.fi-tela.cl .rs .mu button{display:flex;align-items:center;gap:4px;width:100%;padding:5px 8px !important;border-radius:3px !important;font-size:6px !important;white-space:nowrap}
+.fi-tela.cl .rs .mu button:hover{background:#f3f3f4 !important}
+.fi-tela.cl .rb{margin:7px 2px 0;font-size:5px !important;color:#77777e}
+.fi-tela.cl .rb b{margin-right:5px;font-size:5.5px !important;color:#33333a}
+.fi-tela.cl .cl-m h6{margin:6px 2px 3px;font-size:5px !important;font-weight:700;letter-spacing:.05em;color:#55555c}
+.fi-tela.cl .cds{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding-bottom:5px;border-bottom:1px solid #f0f0f2}
+.fi-tela.cl .cd{display:block;padding:5px 6px !important;border:1px solid #e9e9ec !important;border-radius:3px !important;background:#fff !important;text-align:left;min-width:0}
+.fi-tela.cl button.cd:hover{border-color:#c4c4cb !important}
+.fi-tela.cl .cd.on{border-color:#DC2626 !important;background:#fef2f2 !important;box-shadow:0 0 0 1px #DC2626 !important}
+.fi-tela.cl .cd small{display:block;min-height:11px;font-size:4.2px !important;line-height:1.25;letter-spacing:.03em;color:#55555c}
+.fi-tela.cl .cd small i{font-size:4px !important;letter-spacing:0;color:#a0a0a8;text-transform:none}
+.fi-tela.cl .cd b{display:flex;align-items:baseline;gap:3px;margin-top:3px;font-size:8px !important;font-weight:700}
+.fi-tela.cl .cd b i{font-size:4.5px !important;font-weight:400;color:#8a8a91}
+.fi-tela.cl .g{color:#16a34a}.fi-tela.cl .a{color:#f59e0b}.fi-tela.cl .r{color:#dc2626}.fi-tela.cl .o{color:#ea580c}.fi-tela.cl .b{color:#2563eb}.fi-tela.cl .c{color:#55555c}
+.fi-tela.cl .tb{margin-top:8px}
+.fi-tela.cl .th,.fi-tela.cl .tr{display:grid;grid-template-columns:1.5fr 1.15fr 1fr 1fr .9fr 1fr .7fr .7fr .5fr;gap:6px;align-items:center}
+.fi-tela.cl .th{padding:4px 5px;border-bottom:1.5px solid #33333a;font-size:4.5px !important;letter-spacing:.04em;color:#77777e}
+.fi-tela.cl .tr{padding:5px;border-bottom:1px solid #f0f0f2;font-size:5.5px !important;color:#33333a}
+.fi-tela.cl .tr:nth-child(odd){background:#fafafb}
+.fi-tela.cl .tr b{font-weight:600}
+.fi-tela.cl .tr small{display:block;font-size:4.5px !important;color:#a0a0a8}
+.fi-tela.cl .sg{display:inline-block;padding:1.5px 5px;border-radius:99px;background:#a8a29e;color:#fff;font-size:4.5px !important;font-weight:700;white-space:nowrap}
+.fi-tela.cl .sg.o{background:#ea580c}
+.fi-tela.cl .sg.s{background:#8a8a91}
+.fi-tela.cl .cn{padding:1px 4px;border-radius:99px;background:#f1f1f3;font-size:4.5px !important;font-weight:600}
+.fi-tela.cl .tr span:last-child{display:flex;gap:5px;justify-content:flex-end}
+.fi-tela.cl .tr button{color:#16a34a !important}
+.fi-tela.cl .tr button.lu{color:#DC2626 !important}
+.fi-tela.cl .tr button .ms{font-size:9px !important}
+.fi-tela.cl .vz{padding:16px 0;font-size:6px !important;color:#8a8a91;text-align:center}
+.fi-tela.cl .cl-veu{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.4);display:grid;place-items:center}
+.fi-tela.cl .cl-jn{position:relative;width:330px;padding:14px 16px 16px;border-radius:7px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.fi-tela.cl .cl-jn .x{position:absolute;right:8px;top:8px;width:16px;height:16px;display:grid;place-items:center}
+.fi-tela.cl .cl-jn .x .ms{font-size:10px !important}
+.fi-tela.cl .cl-jn .nm{display:flex;align-items:center;gap:8px;padding-right:16px}
+.fi-tela.cl .cl-jn .nm>i{flex:none;width:26px;height:26px;border-radius:50%;background:#e9e9ec;color:#8a8a91;display:grid;place-items:center}
+.fi-tela.cl .cl-jn .nm>i .ms{font-size:14px !important}
+.fi-tela.cl .cl-jn .nm>span{flex:1}
+.fi-tela.cl .cl-jn .nm b{display:block;font-size:9px !important;font-weight:700}
+.fi-tela.cl .cl-jn .nm small{font-size:5.5px !important;color:#8a8a91}
+.fi-tela.cl .cl-jn .sg{font-size:5.5px !important;padding:2.5px 7px}
+.fi-tela.cl .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.fi-tela.cl .kp span{padding:7px 8px;border:1px solid #ececef;border-radius:4px}
+.fi-tela.cl .kp small,.fi-tela.cl .pp small{display:block;margin-bottom:3px;font-size:4.5px !important;letter-spacing:.05em;color:#8a8a91}
+.fi-tela.cl .kp b{font-size:8px !important;font-weight:700}
+.fi-tela.cl .pp{margin-top:8px;padding:7px 8px;border-radius:4px;background:#f6f6f7;font-size:7px !important;font-weight:600}

@@ -1,0 +1,113 @@
+/* CRM › Pontos para mexer. Usa demo-financeiro.css (moldura fi-tela 800x450) */
+.fi-tela.pg{display:flex;background:#f3f3f4;user-select:auto}
+.fi-tela.pg .fi-av{bottom:auto;top:26px}
+.fi-tela.pg .pg-rl{flex:none;width:16px;background:linear-gradient(#2a2a2e,#0b0b0d);color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:4px}
+.fi-tela.pg .pg-rl b{font-size:4px !important;font-weight:900;line-height:1;margin-bottom:3px}
+.fi-tela.pg .pg-rl i{opacity:.55}
+.fi-tela.pg .pg-rl i.on{opacity:1}
+.fi-tela.pg .pg-rl .ms{font-size:8px !important}
+.fi-tela.pg .pg-b{flex:1;min-width:0;display:flex;flex-direction:column;padding:0 10px 6px}
+.fi-tela.pg .pg-bc{flex:none;display:flex;align-items:center;gap:4px;height:18px;font-size:6.5px !important;color:#8a8a91}
+.fi-tela.pg .pg-ab{flex:none;display:flex;gap:10px;border-bottom:1px solid #dcdce0;width:max-content}
+.fi-tela.pg .pg-ab button{padding:4px 2px 5px !important;font-size:6px !important;font-weight:600;color:#33333a}
+.fi-tela.pg .pg-ab button.on{color:#DC2626;box-shadow:0 1.5px 0 #DC2626 !important}
+.fi-tela.pg .kg{color:#16a34a}.fi-tela.pg .ka{color:#d97706}
+.fi-tela.pg .pg-hd{flex:none;display:flex;align-items:center;gap:8px;margin:7px 0 5px;font-size:5.5px !important;color:#77777e}
+.fi-tela.pg .pg-hd button{font-size:5.5px !important;color:#77777e}
+.fi-tela.pg .pg-hd>b{margin-left:6px;font-size:7px !important;font-weight:700;color:#222}
+.fi-tela.pg .pg-hd u{padding:1.5px 5px;border-radius:2px;background:#dcfce7;color:#15803d;font-size:4.5px !important;font-weight:700;text-decoration:none}
+.fi-tela.pg .pg-hd u.rascunho{background:#ececef;color:#77777e}
+.fi-tela.pg .pg-hd u.pausado{background:#fef3c7;color:#b45309}
+.fi-tela.pg .pg-hd span b{color:#33333a}
+.fi-tela.pg .pg-cx{flex:1;min-height:0;display:flex;border-radius:5px;background:#fff;overflow:hidden}
+.fi-tela.pg .pg-sd{flex:none;width:84px;padding:6px 0;background:#f8f8f9;border-right:1px solid #ececef}
+.fi-tela.pg .pg-sd button{display:flex;align-items:center;gap:4px;width:100%;padding:5px 8px !important;font-size:6px !important;color:#33333a;text-align:left}
+.fi-tela.pg .pg-sd button.on{color:#DC2626;font-weight:700;background:#fff !important;box-shadow:inset 2px 0 0 #DC2626 !important}
+.fi-tela.pg .pg-sd i{font-style:normal;font-size:5px !important;color:#a0a0a8}
+.fi-tela.pg .pg-m{flex:1;min-width:0;overflow-y:auto;scrollbar-width:thin;padding:7px 9px 10px}
+.fi-tela.pg .gbx{padding:8px 9px;border:1px solid #ececef;border-radius:4px}
+.fi-tela.pg .gvz{padding:14px 0;font-size:6px !important;color:#8a8a91;text-align:center}
+/* painel */
+.fi-tela.pg .gln{font-size:5.5px !important;color:#77777e}
+.fi-tela.pg .gal{display:flex;align-items:center;gap:5px;margin-top:5px;padding:5px 8px;border-radius:3px;background:#fef3c7;font-size:5.5px !important;color:#78350f}
+.fi-tela.pg .gal .ms{font-size:8px !important}
+.fi-tela.pg .kp{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}
+.fi-tela.pg .kp span{padding:6px 7px;border:1px solid #ececef;border-radius:4px;min-width:0}
+.fi-tela.pg .kp small{display:block;margin-bottom:4px;font-size:4.2px !important;letter-spacing:.04em;color:#8a8a91;white-space:nowrap}
+.fi-tela.pg .kp b{display:block;font-size:8px !important;font-weight:700;white-space:nowrap}
+.fi-tela.pg .kp em{display:block;margin-top:2px;font-style:normal;font-size:4.3px !important;color:#a0a0a8;white-space:nowrap}
+.fi-tela.pg .g2{display:grid;grid-template-columns:1fr 168px;gap:7px;margin-top:7px;align-items:start}
+.fi-tela.pg .gtt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fi-tela.pg .gtt b{font-size:7px !important;font-weight:600}
+.fi-tela.pg .pg-bu{width:120px;height:15px;padding:0 5px;border:1px solid #cfcfd4;border-radius:3px;font:inherit;font-size:5px !important;outline:0}
+.fi-tela.pg .pg-bu:focus{border-color:#DC2626}
+.fi-tela.pg .gch{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.fi-tela.pg .gch button{padding:3px 6px !important;border-radius:3px !important;background:#f1f1f3 !important;font-size:5.2px !important;color:#44444b}
+.fi-tela.pg .gch button.on{background:#222 !important;color:#fff !important;font-weight:700}
+.fi-tela.pg .gmb{margin-top:6px}
+.fi-tela.pg .gth,.fi-tela.pg .gtr{display:grid;grid-template-columns:1.6fr .8fr 1fr .8fr;gap:6px;align-items:center}
+.fi-tela.pg .gth{padding:3px 4px;border-bottom:1px solid #33333a;font-size:4.3px !important;letter-spacing:.04em;color:#77777e}
+.fi-tela.pg .gtr{padding:4px;border-bottom:1px solid #f0f0f2;font-size:5.5px !important;color:#33333a}
+.fi-tela.pg .gtr b{font-weight:600}
+.fi-tela.pg .gtr small{display:block;font-size:4.3px !important;color:#a0a0a8}
+.fi-tela.pg .gtr u{padding:1.5px 5px;border-radius:99px;background:#dcfce7;color:#15803d;font-size:4.6px !important;font-weight:700;text-decoration:none}
+.fi-tela.pg .gr>p:not(.gtt){display:flex;justify-content:space-between;gap:6px;margin-top:6px;font-size:5.5px !important}
+.fi-tela.pg .gr small{font-size:5.2px !important;color:#8a8a91;white-space:nowrap}
+.fi-tela.pg .gr p b{font-weight:600;text-align:right}
+.fi-tela.pg .gr button{display:flex;align-items:center;gap:3px;margin-top:8px;font-size:5.5px !important;font-weight:600;color:#33333a}
+.fi-tela.pg .gr button .ms{font-size:7px !important}
+/* configuração */
+.fi-tela.pg h6{margin:10px 0 5px;font-size:6.5px !important;font-weight:700;color:#222}
+.fi-tela.pg h6:first-child{margin-top:0}
+.fi-tela.pg h6 i{font-style:normal;font-weight:400;font-size:4.6px !important;color:#8a8a91;margin-left:3px}
+.fi-tela.pg .gl2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.fi-tela.pg .gl4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:start}
+.fi-tela.pg .gl4.gv{grid-template-columns:1fr 3fr;margin-bottom:5px}
+.fi-tela.pg .gcm{display:block;font-size:5.2px !important;color:#44444b}
+.fi-tela.pg .gcm>i{font-style:normal;font-size:4.5px !important;color:#8a8a91}
+.fi-tela.pg .gcm>input,.fi-tela.pg .gcm>select,.fi-tela.pg .gfx{display:flex;align-items:center;width:100%;height:17px;margin-top:3px;padding:0 6px;border:1px solid #cfcfd4;border-radius:3px;background:#fff;font:inherit;font-size:6px !important;color:#222;outline:0}
+.fi-tela.pg .gcm>select{padding:0 2px;cursor:pointer}
+.fi-tela.pg .gcm>input:focus,.fi-tela.pg .gcm>select:focus{border-color:#DC2626;box-shadow:0 0 0 1.5px #fee2e2}
+.fi-tela.pg .gfx{gap:6px;background:#ececef}
+.fi-tela.pg .gfx b{font-size:7.5px !important;font-weight:700}
+.fi-tela.pg .gfx i{font-style:normal;font-size:4.2px !important;line-height:1.2;color:#8a8a91}
+.fi-tela.pg .gsw{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:17px;margin-top:3px}
+.fi-tela.pg .gtg{display:flex;align-items:center;gap:4px;font-size:5.8px !important;color:#33333a;text-align:left}
+.fi-tela.pg .gtg i{flex:none;position:relative;width:16px;height:9px;border-radius:9px;background:#c9c9cf;transition:background .15s}
+.fi-tela.pg .gtg i::after{content:"";position:absolute;top:1.5px;left:1.5px;width:6px;height:6px;border-radius:50%;background:#fff;transition:transform .15s}
+.fi-tela.pg .gtg.on i{background:#DC2626}
+.fi-tela.pg .gtg.on i::after{transform:translateX(7px)}
+.fi-tela.pg .gcb{margin-top:6px;font-size:5.2px !important;color:#77777e}
+.fi-tela.pg .gcb b{color:#33333a;font-weight:600}
+.fi-tela.pg .gsm{display:flex;align-items:flex-start;gap:5px;margin-top:6px;padding:6px 8px;border-radius:3px;background:#e6f0fb;font-size:5.4px !important;line-height:1.5;color:#1e3a5f}
+.fi-tela.pg .gsm .ms{flex:none;font-size:8px !important;color:#2563eb}
+.fi-tela.pg .gob{display:flex;align-items:center;gap:6px;font-size:5.2px !important;color:#8a8a91}
+.fi-tela.pg .gob u{display:inline-flex;align-items:center;gap:3px;padding:3px 6px;border:1px solid #cfcfd4;border-radius:3px;font-size:5.5px !important;font-weight:600;color:#33333a;text-decoration:none}
+.fi-tela.pg .gob u .ms{font-size:7px !important}
+.fi-tela.pg .gsv,.fi-tela.pg .gnb{display:flex;align-items:center;gap:3px;height:18px;padding:0 10px !important;border-radius:3px !important;background:#DC2626 !important;color:#fff !important;font-size:6px !important;font-weight:700}
+.fi-tela.pg .gsv{margin-top:10px}
+.fi-tela.pg .gsv .ms,.fi-tela.pg .gnb .ms{font-size:9px !important}
+/* recompensas */
+.fi-tela.pg .gtp{display:flex;align-items:center;gap:10px;font-size:5.5px !important;color:#77777e}
+.fi-tela.pg .gfm{display:grid;grid-template-columns:1.4fr .7fr auto;gap:8px;align-items:end;margin-top:7px;background:#fafafb}
+.fi-tela.pg .gfm .gsv{margin:0}
+.fi-tela.pg .geq{grid-column:1/-1;grid-row:2;font-size:5.4px !important;color:#55555c}
+.fi-tela.pg .grw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.fi-tela.pg .grw>div{display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid #ececef;border-radius:4px}
+.fi-tela.pg .grw>p{grid-column:1/-1}
+.fi-tela.pg .grw i{flex:none;width:26px;height:26px;border-radius:4px;background:#ececef center/cover;color:#a0a0a8;display:grid;place-items:center}
+.fi-tela.pg .grw i .ms{font-size:13px !important}
+.fi-tela.pg .grw span{flex:1;min-width:0}
+.fi-tela.pg .grw b{display:block;font-size:6.5px !important;font-weight:600}
+.fi-tela.pg .grw small{font-size:4.8px !important;color:#8a8a91}
+.fi-tela.pg .grw em{font-style:normal;font-size:7px !important;font-weight:700;color:#DC2626;white-space:nowrap}
+.fi-tela.pg .grw button{color:#a0a0a8}
+.fi-tela.pg .grw button .ms{font-size:9px !important}
+/* multiplicadores */
+.fi-tela.pg .gdd{display:flex;flex-wrap:wrap;gap:5px}
+.fi-tela.pg .gdd button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;padding:6px 8px !important;border:1px solid #e4e4e8 !important;border-radius:4px !important;background:#fff !important;font-size:5.5px !important;color:#55555c}
+.fi-tela.pg .gdd button.gw{flex-direction:row;gap:8px;min-width:0;padding:6px 10px !important}
+.fi-tela.pg .gdd b{font-size:8px !important;font-weight:700;color:#a0a0a8}
+.fi-tela.pg .gdd button.on{border-color:#DC2626 !important;background:#fef2f2 !important;box-shadow:0 0 0 1px #DC2626 !important;color:#33333a}
+.fi-tela.pg .gdd button.on b{color:#DC2626}
+.fi-tela.pg .gmt .gob{margin-top:8px}

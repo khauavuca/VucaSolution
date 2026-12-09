@@ -133,3 +133,148 @@
 .fl-dica{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:13px !important;color:rgba(29,29,31,.6)}
 .fl-dica .ms{font-size:17px !important}
 }
+/* embrulho e abas: só agem no celular */
+.fl-cx{display:contents}
+.fl-abas{display:none}
+
+/* ===== v121: versão de celular. A tela vira um app de celular em pé, sem arrastar para o lado ===== */
+@media (max-width:700px){
+.fl-rol{overflow:visible;padding:0;margin:0;max-width:100%}
+.fl-dica{display:none !important}
+.fl .dt-ap{width:100%;height:auto;display:flex;justify-content:center}
+.fl-tela{position:relative;width:100%;max-width:360px;height:min(640px,calc(100svh - 120px));min-height:520px;transform:none;border-radius:30px;display:flex;flex-direction:column;
+  box-shadow:0 0 0 7px #17171a,0 0 0 8px #3a3a40,0 30px 60px -24px rgba(0,0,0,.5)}
+.fl-tela .ms{font-size:18px !important}
+
+/* topo */
+.fl-top{position:relative;flex:none;height:52px;padding:0 16px;gap:14px}
+.fl-vt{left:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center}
+.fl-vt .ms{font-size:26px !important}
+.fl-lg{left:50px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font-size:11px !important}
+.fl-lg i{width:28px;height:28px;margin:0;font-size:9px !important;border-radius:7px}
+.fl-tela .ci{font-size:0 !important}
+.fl-tela .ci .ms,.fl-top .cz .ms{font-size:22px !important}
+
+/* área que rola; o que era posição fixa vira fluxo normal */
+.fl-cx{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:18px}
+.fl-cx::-webkit-scrollbar{display:none}
+.fl-cx>*{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;flex:none}
+.fl-cx[data-aba]{padding-bottom:84px}
+
+/* abas Fila / Mesas */
+.fl-cx>.fl-abas{display:flex;position:sticky !important;top:0 !important;z-index:2;gap:4px;padding:8px 10px;background:#111;border-bottom:1px solid #262626}
+.fl-abas button{flex:1;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px !important;font-weight:700;color:#9a9a9a !important}
+.fl-abas button.on{background:#262626 !important;color:#fff !important}
+.fl-abas .n{min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:#333;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.fl-abas button.on .n{background:var(--ci);color:#04222b}
+.fl-cx[data-aba="fila"] .fl-cab.m2,.fl-cx[data-aba="fila"] .fl-ms,.fl-cx[data-aba="mesas"] .fl-cab:not(.m2),.fl-cx[data-aba="mesas"] .fl-ls{display:none}
+
+/* cabeçalhos */
+.fl-cab{height:auto;flex-wrap:wrap;gap:8px;padding:14px 14px 4px}
+.fl-cab h6{font-size:20px !important}
+.fl-cab.m2 h6{font-size:16px !important}
+.fl-cab>small{font-size:12px !important;gap:4px}
+.fl-cab>small .ms{font-size:15px !important}
+.fl-cab:not(.m2):after{content:"";flex-basis:100%;order:1}
+.fl-cab:not(.m2) button{order:2;flex:1 1 auto;justify-content:center}
+.fl-cab button{height:38px;padding:0 10px !important;border-radius:8px;font-size:12px !important;gap:5px}
+.fl-cab button .ms{font-size:16px !important}
+
+/* fila e mesas: cada linha vira um cartão */
+.fl-ls,.fl-ms{height:auto;display:flex;flex-direction:column;gap:8px;padding:8px 12px 4px;overflow:visible}
+.fl-l{height:auto;flex-wrap:wrap;align-items:flex-start;gap:12px 16px;padding:12px;border-radius:12px}
+.fl-l.sel{box-shadow:0 0 0 2px var(--ci) inset}
+.fl-l small{font-size:10px !important;margin-bottom:5px;letter-spacing:.03em}
+.fl-l b{font-size:15px !important;min-height:0;gap:5px;white-space:normal;flex-wrap:wrap}
+.fl-l b em{font-size:12px !important;margin-left:2px}
+.fl-l b u{font-size:10px !important;padding:2px 6px;border-radius:4px;margin-left:2px}
+.fl-l .n{width:auto;flex:1;min-width:0}
+.fl-l .q,.fl-l .e,.fl-l .a,.fl-l .s{width:auto}
+.fl-l .a .ms,.fl-l .s .ms{font-size:16px !important}
+.fl-l .c{width:auto;flex:1 1 140px;min-width:0}
+.fl-l .bs{width:100%;justify-content:space-between;gap:6px}
+.fl-ms .fl-l .bs{width:auto;margin-left:auto;align-self:center}
+.fl-l .bs:empty{display:none}
+.fl-l .bs button{width:44px;height:42px;border-radius:9px}
+.fl-l .bs button .ms{font-size:20px !important}
+.fl-l .bs button b{font-size:16px !important}
+.fl-l .bs button sup{right:4px;top:4px;font-size:9px !important}
+.fl-l .bs button.x{width:38px}
+.fl-l .bs button.x .ms{font-size:26px !important}
+.fl-l .bs button.sl{width:auto;padding:0 18px !important;font-size:14px !important}
+.fl-vz{font-size:14px !important;margin:36px 16px 0}
+
+/* rodapé: mesas e fila em duas linhas; o + vira botão redondo */
+.fl-pe{position:relative;flex:none;height:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.fl-pe>div{height:44px;gap:3px}
+.fl-pe b{font-size:15px !important}
+.fl-pe small{font-size:9px !important;gap:2px}
+.fl-pe .ms,.fl-pe small .ms{font-size:13px !important}
+.fl-pe .mais{position:absolute;right:16px;top:-70px;width:56px;height:56px;border-radius:50% !important;background:var(--ci) !important;box-shadow:0 10px 24px -6px rgba(0,0,0,.7)}
+.fl-pe .mais .ms{font-size:26px !important;color:#04222b}
+
+/* reservas */
+.fl-rc{align-items:center;padding:14px 14px 0}
+.fl-rc h6{font-size:20px !important}
+.fl-rc small{font-size:12px !important;margin-top:4px}
+.fl-rc button,.fl-fc .sv{height:40px;padding:0 14px !important;border-radius:9px;font-size:13px !important;gap:5px}
+.fl-rc button .ms,.fl-fc .sv .ms{font-size:18px !important}
+.fl-kp{height:auto;grid-template-columns:1fr 1fr;gap:8px;padding:14px 14px 0}
+.fl-kp>div{padding:10px 12px;border-radius:10px}
+.fl-kp small{font-size:10px !important}
+.fl-kp b{font-size:20px !important;margin:6px 0 4px}
+.fl-kp b i{font-size:13px !important}
+.fl-kp span{display:block;font-size:11px !important;line-height:1.35}
+.fl-ab{gap:18px;padding:18px 14px 0;font-size:13px !important;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.fl-ab b{padding-bottom:8px;border-bottom-width:2px}
+.fl-th{display:none}
+.fl-rl{margin:12px 14px 0;border:0;display:flex;flex-direction:column;gap:8px;overflow:visible}
+.fl-rl>div{height:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px;border:1px solid #2a2a2a;border-radius:12px;background:#0c0c0c}
+.fl-rl>div+div{border-top:1px solid #2a2a2a}
+.fl-rl .h{font-size:16px !important}
+.fl-rl>div>div{flex:1 0 calc(100% - 80px);min-width:0}
+.fl-rl>div>div b{font-size:15px !important;white-space:normal}
+.fl-rl>div>div small{font-size:11px !important;margin-top:3px}
+.fl-rl span{font-size:13px !important}
+.fl-rl u{font-size:10px !important;margin-left:auto}
+.fl-rl i{display:none}
+.fl-rl button{flex:1 1 40%;width:auto;height:42px;border-radius:9px;font-size:13px !important}
+
+/* formulário da reserva */
+.fl-fc{align-items:center;padding:12px 14px 0}
+.fl-fc>button:first-child{height:40px;padding:0 12px !important;border-radius:9px;font-size:13px !important;gap:4px}
+.fl-fm{margin:12px 14px 0;padding:4px 14px 16px;border-radius:12px}
+.fl-fm>small{font-size:10px !important;margin:14px 0 10px}
+.fl-fm .g{flex-wrap:wrap;gap:12px;padding-bottom:14px}
+.fl-fm label{width:calc(50% - 6px);font-size:12px !important}
+.fl-fm label.w2,.fl-fm div.g:nth-of-type(1) label:first-child,.fl-fm div.g:nth-of-type(2) label{flex:none;width:100%}
+.fl-fm label>span,.fl-fm label>input{height:44px !important;margin-top:6px;border-radius:8px !important;padding:0 12px !important;font-size:16px !important}
+.fl-fm label>span .ms{font-size:22px !important}
+.fl-tela .stp{padding:0 6px !important}
+.fl-tela .stp b{font-size:16px !important}
+.fl-tela .stp button{width:32px;height:32px;border-radius:6px}
+.fl-tela .stp .ms{font-size:20px !important}
+
+/* janelas: sobem de baixo */
+.fl-fu{border-radius:inherit}
+.fl-jn{left:0;right:0;top:auto;bottom:0;width:auto;max-height:90%;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px 18px}
+.fl-jn h6{font-size:20px !important;margin-bottom:6px}
+.fl-jn .x{right:16px;top:18px;width:30px;height:30px}
+.fl-jn label{font-size:12px !important;margin:12px 0 6px}
+.fl-jn input,.fl-jn .stp{height:44px !important;border-radius:8px !important;padding:0 12px !important;font-size:16px !important}
+.fl-jn input.c1{width:100%}
+.fl-jn .du{gap:12px}
+.fl-jn .du>div{flex:1}
+.fl-jn .du input,.fl-jn .du .stp{width:100%}
+.fl-jn .ck{height:40px;margin-top:8px;gap:10px;font-size:14px !important}
+.fl-jn .ck i{width:20px;height:20px;border-radius:4px}
+.fl-jn .ck i .ms{font-size:16px !important}
+.fl-jn .sv{width:100%;height:50px;margin-top:8px;border-radius:10px;font-size:15px !important}
+.fl-cf{left:0;right:0;top:auto;bottom:0;width:auto;border-radius:22px 22px 0 0;padding:24px 18px 18px}
+.fl-cf p{font-size:16px !important;margin-bottom:18px}
+.fl-cf div{gap:8px}
+.fl-cf button{flex:1;height:50px;border-radius:25px;font-size:15px !important}
+
+/* aviso no topo, sem cobrir os botões */
+.fl-av{top:62px;bottom:auto;font-size:13px !important;padding:10px 18px;border-radius:20px;width:max-content;max-width:88%;white-space:normal;text-align:center}
+}

@@ -39,7 +39,7 @@
   ];
   var PRE = [{ nome: 'Cliente Exemplo', esp: 2 }];
   var LIB = [];
-  var st = { v: 'lista', aba: 1, c: null, jan: null, menu: null, car: {}, cat: '', busca: '', pag: false, forma: 0, taxa: true, novo: {}, ent: {}, passo: null, feitos: [], log: [], aviso: '' };
+  var st = { mab: 'prod', v: 'lista', aba: 1, c: null, jan: null, menu: null, car: {}, cat: '', busca: '', pag: false, forma: 0, taxa: true, novo: {}, ent: {}, passo: null, feitos: [], log: [], aviso: '' };
   var tempo = function (c) { var m = c.min + Math.floor((Date.now() - (c.t || t0)) / 60000); return m < 60 ? m + 'min' : Math.floor(m / 60) + 'h ' + (m % 60) + 'min'; };
   var total = function (L) { return L.reduce(function (s, i) { return s + PID[i.id].preco; }, 0); };
   var grupo = function (o) { return Object.keys(o).filter(function (k) { return o[k] > 0; }).map(function (k) { return [PID[k], o[k]]; }); };
@@ -97,12 +97,18 @@
         '<div class="cc-rd"><button class="cz" data-nada>Imprimir parcial<br>(F10)' + ms('print') + '</button><button class="lj" data-fecha>Fechar comanda<br>(F3)' + ms('lock') + '</button></div>';
     return '<div class="cc-ch"><button data-sai aria-label="Voltar para os cartões">' + ms('close') + '</button><i class="av">' + ms('person', 1) + '</i><div><b>' + c.nome + '</b><small>Cartão Consumo ' + c.n + '</small></div><span class="cl">' + ms('account_circle') + 'Clientes</span><div class="sn"><small>MESA</small><b>' + (c.pos || '-') + '</b></div>' +
         '<span class="q">' + ms('edit') + '</span><span class="q">' + ms('sell') + '</span><span class="q">' + ms('group_add') + '</span><span class="tr">Transferência Total <i>F11</i></span><span class="ci">' + ms('logout') + '</span><span class="ci">' + ms('menu') + '</span></div>' +
+      abas([['prod', 'restaurant_menu', 'Cardápio'], ['car', 'shopping_cart', 'Carrinho', g], ['com', 'receipt_long', st.pag ? 'Pagamento' : 'Comanda']]) +
       '<div class="cc-es"><div class="cc-bp">' + ms('search') + '<input data-busca placeholder="digite o código do produto (F4)" value="' + lim(st.busca) + '" aria-label="Buscar produto"></div>' +
         '<div class="cc-cats">' + CATS.map(function (k) { return '<button data-cat="' + k + '" class="' + (st.cat === k ? 'on' : '') + '">' + k.toUpperCase() + ms('chevron_right') + '</button>'; }).join('') + '</div><div class="cc-prods">' + prods() + '</div></div>' +
       '<div class="cc-me"><div class="cc-ci">' + ms('shopping_cart') + '<i>' + ms('open_in_new') + '</i></div>' + (g.length ? '<div class="cc-cr">' + g.map(function (x) { return '<div><b>' + x[1] + '×</b><span>' + x[0].nome.toUpperCase() + '</span><button data-menos="' + x[0].id + '" aria-label="Tirar">' + ms('remove') + '</button></div>'; }).join('') + '<p><span>Carrinho</span><b>' + R(soma(st.car)) + '</b></p></div>' : '<p class="cc-nd">Nenhum pedido no carrinho</p>') +
         '<div class="cc-rd"><button class="q" data-limpa>' + ms('delete') + '</button><button class="vd' + (g.length ? ' alvo' : '') + '" data-envia>Enviar para cozinha (F2)' + ms('send', 1) + '</button></div></div>' +
       '<div class="cc-di">' + dir + '</div>';
   }
+  // celular: as colunas da comanda viram abas (fora do celular ficam escondidas)
+  function abas(L) {
+    return '<div class="cc-mab">' + L.map(function (a) { var n = a[3] ? a[3].reduce(function (s, x) { return s + x[1]; }, 0) : 0; return '<button data-mab="' + a[0] + '" class="' + (st.mab === a[0] ? 'on' : '') + '">' + ms(a[1]) + a[2] + (a[3] ? '<span class="n' + (n ? ' on' : '') + '">' + (n || '') + '</span>' : '') + '</button>'; }).join('') + '</div>';
+  }
+  var celular = function () { return window.matchMedia('(max-width:700px)').matches; };
   function liberar() {
     return topo(1) + '<div class="cc-cab"><h6>Liberação de Cartões</h6><span><b>' + LIB.length + '</b></span></div><div class="cc-lf"><span>Cartão/Mesa</span><span>Cliente</span></div><div class="cc-lb"><span>' + ms('badge') + 'Cartões</span></div>' +
       (LIB.length ? '<div class="cc-ll">' + LIB.map(function (l, i) { return '<div><i class="cx"></i><div><small>CARTÃO</small><b>' + l.n + '</b></div><div><small>MESA</small><b>' + (l.pos || '-') + '</b></div><div><small>TEMPO</small><b>' + l.tp + '</b></div><div><small>VALOR</small><b>' + V(l.valor) + '</b></div><div class="cl"><small>CLIENTE</small><b>' + l.nome + '</b></div><button data-nada>' + ms('open_in_new') + '</button><button data-nada>' + ms('groups', 1) + '</button><button class="lb alvo" data-libera="' + i + '" title="Liberar">' + ms('check_circle', 1) + '</button></div>'; }).join('') + '</div>'
@@ -127,6 +133,7 @@
   }
   function mostra() {
     var a = tela.querySelector('.cc-prods,.cc-tb'), sy = a ? a.scrollTop : 0, k = a ? a.className : '';
+    tela.setAttribute('data-mab', st.mab); tela.setAttribute('data-aba', st.aba);
     tela.innerHTML = (st.v === 'lista' ? lista() : st.v === 'comanda' ? comanda() : liberar()) + janela() + '<div class="cc-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     var n = tela.querySelector('.cc-prods,.cc-tb'); if (n && n.className === k) n.scrollTop = sy;
     painel();
@@ -151,16 +158,22 @@
     var t = e.target.closest('button,[data-passo],[data-ncart],[data-nnome],[data-ecart]');
     if (!t || !raiz.contains(t)) { if (st.menu != null && raiz.contains(e.target)) { st.menu = null; mostra(); } return; }
     var d = t.dataset, c;
-    if (d.passo !== undefined) { st.passo = +d.passo; return painel(); }
+    if (d.passo !== undefined) {
+      st.passo = +d.passo;
+      // celular: o passo fica embaixo da tela; sobe até ela para o cliente ver o que mudou
+      if (celular()) { var tl = tela.getBoundingClientRect(); if (tl.top < 60 || tl.bottom > innerHeight) scrollTo({ top: scrollY + tl.top - 80, behavior: 'smooth' }); }
+      return painel();
+    }
     st.passo = null;
     if (d.nada !== undefined) return;
     if (d.fj !== undefined) { st.jan = null; return mostra(); }
+    if (d.mab !== undefined) { st.mab = d.mab; return mostra(); }
     if (d.volta !== undefined) return ir('lista');
     if (d.info !== undefined) return aviso(INFO[d.info]);
     if (d.qr !== undefined) return aviso('Na casa, abre o QR para o cliente se cadastrar pelo celular');
     if (d.aba !== undefined) { st.aba = +d.aba; st.menu = null; return mostra(); }
     if (d.acoes !== undefined) { st.menu = st.menu === +d.acoes ? null : +d.acoes; return mostra(); }
-    if (d.pedir !== undefined) { st.c = acha(d.pedir); st.car = {}; st.cat = ''; st.busca = ''; st.pag = false; return ir('comanda'); }
+    if (d.pedir !== undefined) { st.c = acha(d.pedir); st.car = {}; st.cat = ''; st.busca = ''; st.pag = false; st.mab = 'prod'; return ir('comanda'); }
     if (d.entrega !== undefined) { st.ent = { i: +d.entrega }; st.jan = 'entrega'; return mostra(); }
     if (d.ecart !== undefined) { st.ent.n = livre(); return mostra(); }
     if (d.pos !== undefined) {
@@ -179,13 +192,13 @@
     }
     if (d.sai !== undefined) { st.c = null; st.pag = false; return ir('lista'); }
     if (d.cat !== undefined) { st.cat = st.cat === d.cat ? '' : d.cat; return mostra(); }
-    if (d.mais !== undefined) { st.car[d.mais] = (st.car[d.mais] || 0) + 1; return mostra(); }
+    if (d.mais !== undefined) { st.car[d.mais] = (st.car[d.mais] || 0) + 1; mostra(); if (celular()) aviso(PID[d.mais].nome + ' no carrinho'); return; }
     if (d.menos !== undefined) { st.car[d.menos] = Math.max(0, (st.car[d.menos] || 0) - 1); return mostra(); }
     if (d.limpa !== undefined) { st.car = {}; return mostra(); }
     if (d.envia !== undefined) {
       c = C[st.c]; var g = grupo(st.car); if (!g.length) return aviso('Toque num produto para pôr no carrinho');
       g.forEach(function (x) { for (var k = 0; k < x[1]; k++) c.itens.push({ id: x[0].id, h: hora() }); });
-      st.car = {}; st.pag = false; st.feitos[2] = 1; log('Cozinha · cartão ' + c.n + ': ' + g.map(function (x) { return x[1] + '× ' + x[0].nome; }).join(', ')); mostra(); return aviso('Pedido enviado: somou no cartão ' + c.n);
+      st.car = {}; st.pag = false; st.feitos[2] = 1; st.mab = 'com'; log('Cozinha · cartão ' + c.n + ': ' + g.map(function (x) { return x[1] + '× ' + x[0].nome; }).join(', ')); mostra(); return aviso('Pedido enviado: somou no cartão ' + c.n);
     }
     if (d.fecha !== undefined) { c = C[st.c]; if (!c.itens.length) return aviso('Este cartão ainda não tem consumo'); st.pag = true; st.forma = 0; st.taxa = true; return mostra(); }
     if (d.taxa !== undefined) { st.taxa = !st.taxa; return mostra(); }

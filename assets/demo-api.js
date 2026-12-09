@@ -30,7 +30,8 @@
   var sel = function () { return UN.map(function (_, k) { return k; }).filter(function (k) { return st.un[k]; }); };
   var total = function () { var n = sel().length; return st.pl === null || !n ? 0 : PL[st.pl][1] * (1 + .1 * (n - 1)); };
 
-  raiz.classList.add('fi');
+  raiz.classList.add('fi'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
+  var celular = function () { return window.matchMedia('(max-width:700px)').matches; };
   raiz.innerHTML =
     '<div class="fi-rol"><div class="ap-abas"><button data-vai="lista">' + ms('key') + 'Contratar</button><button data-vai="docs">' + ms('description') + 'Documentação</button></div><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela" role="application" aria-label="VUCA API de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
@@ -80,9 +81,10 @@
     var lado = '<div class="ap-ds"><p class="bs">' + ms('search') + 'Search</p>' + DOC.map(function (a, k) { var ab = st.ab[k] && a[2]; return '<button class="ar' + (st.ar === k && st.ep === null ? ' on' : '') + '" data-ar="' + k + '">' + a[0] + ms(ab ? 'expand_more' : 'chevron_right') + '</button>' + (ab ? a[2].map(function (x, i) { return '<button class="ep' + (st.ar === k && st.ep === i ? ' on' : '') + '" data-ep="' + k + '-' + i + '"><span>' + x[0] + '</span><i>GET</i></button>'; }).join('') : ''); }).join('') + '</div>';
     var corpo;
     if (!e) corpo = '<h4>' + ar[0] + '</h4>' + (ar[1] ? '<p>' + ar[1] + '</p>' : '') + '<div class="ap-op"><small>Operations</small>' + ar[2].map(function (x, i) { return '<button data-ep="' + st.ar + '-' + i + '"><i>GET</i>' + x[1] + '</button>'; }).join('') + '</div>';
-    else corpo = '<div class="ap-d2"><div><h4>' + e[0] + '</h4>' + (e[2] === 'u' ? '<p>Não conta na quota.</p><h5>Responses</h5><p class="rp"><b>200</b> Consumo atual</p><p class="rp"><b>401</b> Chave inválida ou revogada</p><p class="rp"><b>429</b> Rate limit por minuto ou quota mensal excedida</p>' : e[2] === 'l' ? '<h5>Query Parameters</h5><p class="qp"><b>data_inicio</b> string · date<small>YYYY-MM-DD. Default 7 dias atrás. Intervalo máx. 31 dias.</small></p><p class="qp"><b>data_fim</b> string · date<small>YYYY-MM-DD. Default hoje.</small></p><p class="qp"><b>page</b> integer · min: 1</p><p class="qp"><b>per_page</b> integer · min: 1 · max: 500</p>' : '<p class="au">' + ms('lock') + 'Auth Required</p>') + '</div>' +
+    else corpo = '<button class="ap-vt" data-vdoc>' + ms('arrow_back') + ar[0] + '</button><div class="ap-d2"><div><h4>' + e[0] + '</h4>' + (e[2] === 'u' ? '<p>Não conta na quota.</p><h5>Responses</h5><p class="rp"><b>200</b> Consumo atual</p><p class="rp"><b>401</b> Chave inválida ou revogada</p><p class="rp"><b>429</b> Rate limit por minuto ou quota mensal excedida</p>' : e[2] === 'l' ? '<h5>Query Parameters</h5><p class="qp"><b>data_inicio</b> string · date<small>YYYY-MM-DD. Default 7 dias atrás. Intervalo máx. 31 dias.</small></p><p class="qp"><b>data_fim</b> string · date<small>YYYY-MM-DD. Default hoje.</small></p><p class="qp"><b>page</b> integer · min: 1</p><p class="qp"><b>per_page</b> integer · min: 1 · max: 500</p>' : '<p class="au">' + ms('lock') + 'Auth Required</p>') + '</div>' +
       '<div><div class="ap-cl"><p><i>GET</i> ' + e[1] + '<span>Shell Curl</span></p><pre>curl \'https://api.vucasolution.com.br' + e[1] + '\' \\\n  --header \'Authorization: Bearer ' + (st.ass ? CHAVE : 'YOUR_SECRET_TOKEN') + '\'</pre><button data-teste>' + ms('play_arrow') + 'Test Request</button></div>' + resposta(e) + '</div></div>';
-    return '<div class="ap-dc" data-sc>' + lado + '<div class="ap-dm">' + corpo + '</div></div>';
+    // celular (v121): com uma consulta aberta, a lista de áreas some e aparece o botão de voltar (.ap-vt)
+    return '<div class="ap-dc' + (e ? ' ep' : '') + '" data-sc>' + lado + '<div class="ap-dm">' + corpo + '</div></div>';
   }
   function painel() {
     var f = st.fez, cur = !f.plano ? 0 : !f.contr ? 1 : !f.doc ? 2 : !f.teste ? 3 : 4, fim = cur === 4 && f.uso;
@@ -90,10 +92,11 @@
     [].forEach.call(raiz.querySelectorAll('.ap-abas button'), function (b) { b.className = (b.dataset.vai === 'docs') === (st.v === 'docs') ? 'on' : ''; });
   }
   function mostra(guarda) {
-    var sc = tela.querySelector('[data-sc]'), y = guarda && sc ? sc.scrollTop : 0, ds = tela.querySelector('.ap-ds'), y2 = guarda && ds ? ds.scrollTop : 0;
+    var sc = tela.querySelector('[data-sc]'), y = guarda && sc ? sc.scrollTop : 0, ds = tela.querySelector('.ap-ds'), y2 = guarda && ds ? ds.scrollTop : 0, dm = tela.querySelector('.ap-dm'), y3 = guarda && dm && celular() ? dm.scrollTop : 0;
     tela.innerHTML = (st.v === 'docs' ? docs() : moldura(st.v === 'form' ? form() : lista()) + rodape() + (st.jn ? janela() : '')) + '<div class="fi-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     if (y) tela.querySelector('[data-sc]').scrollTop = y;
     if (y2 && tela.querySelector('.ap-ds')) tela.querySelector('.ap-ds').scrollTop = y2;
+    if (y3 && tela.querySelector('.ap-dm')) tela.querySelector('.ap-dm').scrollTop = y3; // celular: a resposta do Test Request fica à vista
     painel();
   }
   raiz.addEventListener('click', function (e) {
@@ -118,6 +121,7 @@
     else if ('okj' in d) st.jn = false;
     else if ('ar' in d) { k = +d.ar; if (!DOC[k][2]) aviso('Esta área está na documentação; nesta demonstração ela não abre.'); else { st.ab[k] = st.ar === k && st.ep === null ? !st.ab[k] : true; st.ar = k; st.ep = null; st.resp = null; } }
     else if ('ep' in d) { k = d.ep.split('-'); st.ar = +k[0]; st.ep = +k[1]; st.ab[st.ar] = true; st.resp = null; st.fez.doc = 1; }
+    else if ('vdoc' in d) { st.ep = null; st.resp = null; g = false; }
     else if ('teste' in d) {
       var ep = DOC[st.ar][2][st.ep];
       if (!st.ass) { st.resp = 401; aviso('Sem chave válida, a resposta é 401. Contrate para gerar a chave.'); }

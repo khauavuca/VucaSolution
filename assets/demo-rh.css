@@ -49,3 +49,92 @@
 .rh-cp{padding:10px 10px 0;display:grid;gap:8px}
 .rh-cp label>span.op{flex-wrap:wrap;height:auto;overflow:visible}
 @media (max-width:520px){.rh-abas button{padding:0 11px;font-size:13px !important}.rh-abas button .ms{display:none}}
+
+/* ===== v121: RH no celular (por cima da base .fi-cel de demo-financeiro.css) ===== */
+@media (max-width:700px){
+.fi.fi-cel .rh-abas{display:flex;width:100%;max-width:360px;margin:0 auto 18px}
+.fi.fi-cel .rh-abas button{flex:1 1 auto;justify-content:center;padding:0 8px}
+.fi.fi-cel .fi-tela .rh-sc{padding-bottom:18px}
+/* abas do RH correm para o lado */
+.fi.fi-cel .rh-tb{width:auto;gap:16px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+.fi.fi-cel .rh-tb button{flex:none;padding:8px 2px !important;font-size:13px !important;white-space:nowrap;border-bottom-width:2px !important}
+/* filtros: os de botões ocupam a linha toda */
+.fi.fi-cel .fi-fil.rh-f label:has(>span.op){grid-column:1/-1}
+.fi.fi-cel .fi-fil.rh-f label>span.op{flex-wrap:wrap;gap:6px;height:auto;margin-top:4px;overflow:visible}
+.fi.fi-cel .fi-fil.rh-f .op button{flex:1 1 auto;height:36px;margin-left:0;border-radius:8px !important;font-size:12.5px !important}
+.fi.fi-cel .fi-fil.rh-f .rh-rd{flex-wrap:wrap;gap:6px 14px;height:auto;padding:4px 0 0;overflow:visible;white-space:normal}
+.fi.fi-cel .rh-rd button{gap:8px;min-height:36px;font-size:13px !important}
+.fi.fi-cel .fi-fil.rh-f .rh-rd button i{width:20px;height:20px;padding:0 !important;border-radius:50%}
+.fi.fi-cel .fi-fil.rh-f .rh-rd button.on i{border-width:6px}
+.fi.fi-cel .fi-bx.rh-bx{min-height:0;padding:10px 12px 12px}
+.fi.fi-cel .rh-vz{padding:24px 8px;font-size:13px !important;text-align:center}
+
+/* colaboradores viram cartões */
+.fi.fi-cel .rh-l.h{display:none}
+.fi.fi-cel .rh-l{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"ft nm nm ac" "ft id ns st" "cg cg tb tb" "ce ce ce ce";align-items:start;gap:8px 10px;min-height:0;padding:12px;margin-top:8px;border-radius:10px;background:#f7f7f7;font-size:12px !important;color:#555}
+.fi.fi-cel .rh-l:not(.h):nth-child(odd){background:#f2f2f2}
+.fi.fi-cel .rh-l>span{min-width:0}
+.fi.fi-cel .rh-l i{padding:3px 6px;border-radius:5px;font-size:11px !important}
+.fi.fi-cel .rh-l small{margin-top:2px;font-size:11px !important}
+.fi.fi-cel .rh-l .ft{width:38px;height:38px;font-size:15px !important}
+.fi.fi-cel .rh-l u[class^="s-"]{padding:4px 7px;border-radius:5px;font-size:10.5px !important}
+.fi.fi-cel .rh-l em{gap:6px;font-size:12px !important}
+.fi.fi-cel .rh-l em .ms{font-size:16px !important}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(1){grid-area:id;align-self:center}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(2){grid-area:ft}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(3){grid-area:nm;align-self:center;font-size:14px !important;color:#222}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(4){grid-area:cg}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(5){grid-area:tb}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(6){grid-area:ns;align-self:center}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(7){grid-area:ce}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(8){grid-area:st;align-self:center;justify-self:end}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(9){grid-area:ac;justify-self:end}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(9) .ms{font-size:22px !important}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(1):before{content:"ID ";color:#888}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(6):before{content:"Nasc. ";color:#888}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(4):before,.fi.fi-cel .rh-l:not(.fe)>span:nth-child(5):before,.fi.fi-cel .rh-l:not(.fe)>span:nth-child(7):before{display:block;margin-bottom:2px;font-size:10px;color:#888}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(4):before{content:"Cargo"}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(5):before{content:"Trabalha"}
+.fi.fi-cel .rh-l:not(.fe)>span:nth-child(7):before{content:"Contrato / exame"}
+
+/* férias viram cartões */
+.fi.fi-cel .rh-l.fe{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"nm nm ac" "in fm gz" "un ob ob";border-bottom:0}
+.fi.fi-cel .rh-l.fe>span:nth-child(1){grid-area:nm;align-self:center;font-size:14px !important;color:#222}
+.fi.fi-cel .rh-l.fe>span:nth-child(2){grid-area:un}
+.fi.fi-cel .rh-l.fe>span:nth-child(3){grid-area:in}
+.fi.fi-cel .rh-l.fe>span:nth-child(4){grid-area:fm}
+.fi.fi-cel .rh-l.fe>span:nth-child(5){grid-area:gz}
+.fi.fi-cel .rh-l.fe>span:nth-child(6){grid-area:ob}
+.fi.fi-cel .rh-l.fe>span:nth-child(6):empty{display:none}
+.fi.fi-cel .rh-l.fe>span:nth-child(7){grid-area:ac;gap:6px}
+.fi.fi-cel .rh-l.fe>span:nth-child(n+2):nth-child(-n+6):before{display:block;margin-bottom:2px;font-size:10px;color:#888}
+.fi.fi-cel .rh-l.fe>span:nth-child(2):before{content:"Unidade"}
+.fi.fi-cel .rh-l.fe>span:nth-child(3):before{content:"Início"}
+.fi.fi-cel .rh-l.fe>span:nth-child(4):before{content:"Fim"}
+.fi.fi-cel .rh-l.fe>span:nth-child(5):before{content:"Gozo"}
+.fi.fi-cel .rh-l.fe>span:nth-child(6):before{content:"Observações"}
+.fi.fi-cel .rh-l .ac .ms{width:32px;height:32px;border-radius:8px;font-size:18px !important}
+
+/* calendário: vira agenda, um dia por linha (dia e dia da semana à esquerda) */
+.fi.fi-cel .rh-lg{flex-wrap:wrap;gap:5px;margin-top:10px !important;font-size:11px !important}
+.fi.fi-cel .rh-lg u{padding:4px 7px;border-radius:5px;font-size:10px !important}
+.fi.fi-cel .rh-mes{margin:2px 0 8px !important;font-size:17px !important}
+.fi.fi-cel .rh-cal{display:block;border:0}
+.fi.fi-cel .rh-cal>b,.fi.fi-cel .rh-cal>div.fo{display:none}
+.fi.fi-cel .rh-cal>div{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));align-items:start;gap:4px;min-height:0;padding:8px 4px;border:0;border-bottom:1px solid #eee}
+.fi.fi-cel .rh-cal>div.hj{border-radius:8px}
+.fi.fi-cel .rh-cal i{grid-row:1/3;grid-column:1;margin:0;text-align:left;font-size:17px !important;font-weight:800;line-height:1.1}
+.fi.fi-cel .rh-cal i:after{display:block;margin-top:2px;font-size:10px;font-weight:500;color:#888}
+.fi.fi-cel .rh-cal>div:nth-child(7n+8) i:after{content:"dom."}
+.fi.fi-cel .rh-cal>div:nth-child(7n+9) i:after{content:"seg."}
+.fi.fi-cel .rh-cal>div:nth-child(7n+10) i:after{content:"ter."}
+.fi.fi-cel .rh-cal>div:nth-child(7n+11) i:after{content:"qua."}
+.fi.fi-cel .rh-cal>div:nth-child(7n+12) i:after{content:"qui."}
+.fi.fi-cel .rh-cal>div:nth-child(7n+13) i:after{content:"sex."}
+.fi.fi-cel .rh-cal>div:nth-child(7n+14) i:after{content:"sáb."}
+.fi.fi-cel .rh-cal u{margin:0;padding:5px 6px;border-radius:5px;font-size:10.5px !important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* janelas: campos com botões grandes */
+.fi.fi-cel .rh-cp{gap:14px;padding:14px 16px 0}
+.fi.fi-cel .rh-cp .op button{min-width:52px}
+}

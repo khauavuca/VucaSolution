@@ -131,3 +131,10 @@
 /* aviso */
 .pf-av{position:absolute;left:18px;right:18px;bottom:74px;padding:9px 13px;border-radius:10px;background:rgba(20,20,23,.94);color:#fff;font-size:12px !important;line-height:1.4;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:5}
 .pf-av.on{opacity:1;transform:none}
+
+/* ===== v121: versão de celular. A tela já é de celular: aqui ela deixa de ser encolhida e ocupa a largura ===== */
+@media (max-width:700px){
+.dt[data-demo="papafila"] .dt-ap{width:100%;height:auto;display:flex;justify-content:center}
+.pf-tela{position:relative;width:100%;max-width:360px;height:min(640px,calc(100svh - 120px));min-height:520px;transform:none;
+  box-shadow:0 0 0 7px #17171a,0 0 0 8px #3a3a40,0 30px 60px -24px rgba(0,0,0,.5)}
+}

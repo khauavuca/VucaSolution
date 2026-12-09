@@ -19,7 +19,7 @@
   var DATAS = ['23/11/2026', '25/11/2026', '27/11/2026'];
   var st = { v: 'compras', sel: {}, cot: null, compras: [], ab: null, nCot: 4, nCom: 2, aviso: '', ver: null, fez: {} };
 
-  raiz.classList.add('fi'); raiz.classList.add('cp');
+  raiz.classList.add('fi'); raiz.classList.add('cp'); raiz.classList.add('fi-cel'); // fi-cel: versão de celular (v121)
   raiz.innerHTML =
     '<div class="fi-rol"><div class="cp-abas"><button data-vai="compras">' + ms('shopping_cart') + 'Compras</button><button data-vai="lista">' + ms('local_shipping') + 'Lista de Compras</button></div><p class="fi-dica">' + ms('swipe') + 'Arraste a tela para o lado para ver tudo.</p><div class="dt-ap"><div class="fi-tela" role="application" aria-label="Compras de demonstração"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
@@ -37,7 +37,7 @@
     var n = Object.keys(st.sel).filter(function (k) { return st.sel[k]; }).length;
     return '<small class="fi-cr">Compras &nbsp;›&nbsp; Compras</small><div class="fi-fil cp-f"><em>FILTROS <u>2</u></em><div><label>UNIDADE<span><i>SUA CASA ×</i></span></label><label>FORNECEDOR<span>SELECIONE</span></label><label>STATUS<span>Selecione</span></label></div></div>' +
       '<div class="fi-bx cp-bx"><div class="fi-rg"><span>' + P.length + ' registros</span><button data-cotar>' + ms('request_quote') + ' Cotar/Comprar' + (n ? ' (' + n + ')' : '') + '</button></div><div class="cp-l h"><span></span><span>PRODUTO</span><span>ÚLTIMA CONTAGEM</span><span>ESTOQUE ATUAL</span><span>MÍNIMO/MÁXIMO</span><span>MENOR PREÇO PAGO</span><span>STATUS</span></div>' +
-      P.map(function (p, k) { var s = status(k), livre = s[0] === 'NECESSIDADE' || s[0] === 'ABASTECIDO'; return '<div class="cp-l"><span>' + (livre ? '<button class="cp-ck' + (st.sel[k] ? ' on' : '') + '" data-sel="' + k + '" aria-label="Marcar"></button>' : '') + '</span><span><b>' + p[0] + '</b></span><span>' + p[6] + '</span><span class="' + (p[2] < p[3] ? 'vm' : '') + '">' + Q(p[2]) + ' (' + p[1] + ')</span><span>' + p[3] + '/' + p[4] + '</span><span class="az">' + Q(p[5]) + '</span><span><u class="s-' + s[1] + '">' + s[0] + '</u></span></div>'; }).join('') + '</div>';
+      P.map(function (p, k) { var s = status(k), livre = s[0] === 'NECESSIDADE' || s[0] === 'ABASTECIDO'; return '<div class="cp-l pd"><span>' + (livre ? '<button class="cp-ck' + (st.sel[k] ? ' on' : '') + '" data-sel="' + k + '" aria-label="Marcar"></button>' : '') + '</span><span><b>' + p[0] + '</b></span><span>' + p[6] + '</span><span class="' + (p[2] < p[3] ? 'vm' : '') + '">' + Q(p[2]) + ' (' + p[1] + ')</span><span>' + p[3] + '/' + p[4] + '</span><span class="az">' + Q(p[5]) + '</span><span><u class="s-' + s[1] + '">' + s[0] + '</u></span></div>'; }).join('') + '</div>';
   }
   function cot() {
     var c = st.cot, forn = [];

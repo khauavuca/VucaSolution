@@ -86,3 +86,97 @@
 .fi-tela .rt-app .pr>i{font-size:6.5px !important;font-weight:600}
 .fi-tela .rt-app .pr button{height:17px;padding:0 6px !important;border-radius:9px !important;background:#dc2626 !important;color:#fff !important;font-weight:700;font-size:6px !important;white-space:nowrap}
 .fi-tela .rt-app .fo .vr{display:block;width:100%;height:25px;margin-top:8px;border-radius:13px !important;background:#ef2b2b !important;color:#fff !important;font-weight:800;font-size:8px !important}
+
+/* ===== v121: Roteirização no celular (por cima da base .fi-cel e do bloco de celular de demo-quadro.css) =====
+   Loja: mapa em cima, rotas embaixo. App do entregador: o próprio celular ocupa a tela. */
+@media (max-width:700px){
+.fi.fi-cel .fi-tela.rt .dq-tp{height:auto}
+.fi.fi-cel .fi-tela.rt .dq-tp .ab{color:#15803d;font-weight:600}
+/* mapa, abas, rotas e despacho rolam juntos dentro do quadro */
+.fi.fi-cel .fi-tela .rt-c{flex-direction:column;border-radius:12px;overflow-y:auto;scrollbar-width:none}
+/* mapa em cima (200px) e a legenda embaixo dele, fora do desenho */
+.fi.fi-cel .fi-tela .rt-mp{order:-1;flex:none;padding-top:200px;border-bottom:1px solid #ececec}
+.fi.fi-cel .fi-tela .rt-mp svg{height:200px;bottom:auto}
+/* número dos pedidos no mapa: etiqueta maior para ler sem ampliar */
+.fi.fi-cel .fi-tela .rt-mp svg g>rect{x:-38px;y:-12px;width:76px;height:24px;rx:5px}
+.fi.fi-cel .fi-tela .rt-mp svg g>rect+text{font-size:16px;transform:translateY(3px)}
+.fi.fi-cel .fi-tela .rt-mp .ct{position:relative;right:auto;top:auto;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:8px;border-radius:0;box-shadow:none;border-top:1px solid #ececec}
+.fi.fi-cel .fi-tela .rt-mp .ct span{gap:4px;font-size:10.5px !important}
+.fi.fi-cel .fi-tela .rt-mp .ct b{min-width:16px;padding:1px 5px;border-radius:8px;text-align:center;font-size:10px !important}
+/* lista de rotas embaixo, rola sozinha */
+.fi.fi-cel .fi-tela .rt-l{width:auto;flex:none}
+.fi.fi-cel .fi-tela .rt-l .ab{height:40px;gap:16px;padding:0 12px;border-bottom:1px solid #f0f0f0;overflow-x:auto;scrollbar-width:none}
+.fi.fi-cel .fi-tela .rt-l .ab button{flex:none;font-size:13px !important;border-bottom-width:2px !important;white-space:nowrap}
+.fi.fi-cel .fi-tela .rt-l .ls{flex:none;overflow:visible;padding:8px}
+.fi.fi-cel .fi-tela .rt-l .pq{display:none}
+.fi.fi-cel .fi-tela .rt-g{border-radius:10px;margin-bottom:8px;padding:0 6px 6px}
+.fi.fi-cel .fi-tela .rt-g h6{height:36px;gap:6px;padding:0 4px;font-size:13px !important}
+.fi.fi-cel .fi-tela .rt-g h6 b{padding:2px 7px;border-radius:9px;font-size:11px !important}
+.fi.fi-cel .fi-tela .rt-g h6 .ms{font-size:20px !important}
+.fi.fi-cel .fi-tela .rt-g .vz{padding:8px 0 10px;font-size:12px !important}
+.fi.fi-cel .fi-tela .rt-cd{border-left-width:4px;border-radius:10px;padding:10px;margin-bottom:6px}
+.fi.fi-cel .fi-tela .rt-cd .t{gap:6px}
+.fi.fi-cel .fi-tela .rt-cd .t b{padding:3px 8px;border-radius:9px;font-size:11.5px !important}
+.fi.fi-cel .fi-tela .rt-cd .t span,.fi.fi-cel .fi-tela .rt-cd .t em{font-size:12.5px !important}
+.fi.fi-cel .fi-tela .rt-cd .tp{gap:5px;margin-top:8px;font-size:15px !important}
+.fi.fi-cel .fi-tela .rt-cd .tp .ms{font-size:18px !important}
+.fi.fi-cel .fi-tela .rt-cd .br{height:3px;margin:5px 0 8px;border-radius:2px;overflow:hidden}
+.fi.fi-cel .fi-tela .rt-cd u{margin-top:7px;padding:3px 7px;border-radius:5px;font-size:11px !important}
+.fi.fi-cel .fi-tela .rt-cd .al{margin-top:7px;font-size:12px !important}
+.fi.fi-cel .fi-tela .rt-cd .pd{gap:5px;margin-top:7px;font-size:12px !important;flex-wrap:wrap}
+.fi.fi-cel .fi-tela .rt-cd .ms{font-size:16px !important}
+.fi.fi-cel .fi-tela .rt-cd .pe{margin-top:8px;gap:8px}
+.fi.fi-cel .fi-tela .rt-cd .km{gap:4px;font-size:12px !important}
+.fi.fi-cel .fi-tela .rt-cd .pe button{height:38px;padding:0 12px !important;border-radius:9px !important;font-size:12.5px !important;gap:4px}
+.fi.fi-cel .fi-tela .rt-l .dp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:10px 12px}
+.fi.fi-cel .fi-tela .rt-l .dp>div{display:flex;align-items:baseline;gap:6px}
+.fi.fi-cel .fi-tela .rt-l .dp b{font-size:12.5px !important}
+.fi.fi-cel .fi-tela .rt-l .dp small{font-size:11px !important}
+.fi.fi-cel .fi-tela .rt-l .dp p{margin:0;gap:4px;font-size:11.5px !important}
+.fi.fi-cel .fi-tela .rt-l .dp p i{padding:1px 6px;border-radius:8px;font-size:11px !important}
+.fi.fi-cel .fi-tela .rt-l .dp .ms{font-size:16px !important}
+/* app do entregador: texto curto em cima e o celular ocupando o resto, sem moldura (a tela já é um celular) */
+.fi.fi-cel .fi-tela .rt-app{min-height:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;background:#fff}
+.fi.fi-cel .fi-tela .rt-app .tx{width:auto;flex:none;padding:8px 12px;background:#ececef}
+.fi.fi-cel .fi-tela .rt-app .tx b{font-size:13px !important}
+.fi.fi-cel .fi-tela .rt-app .tx p{margin-top:2px;font-size:11.5px !important;line-height:1.35}
+.fi.fi-cel .fi-tela .rt-app .cel{width:auto;height:auto;flex:1;min-height:0;border-radius:0;box-shadow:none}
+.fi.fi-cel .fi-tela .rt-app .mp{flex:1 1 auto;min-height:80px}
+.fi.fi-cel .fi-tela .rt-app .mp .on{left:10px;top:10px;gap:6px;padding:6px 12px;border-radius:14px;font-size:12px !important}
+.fi.fi-cel .fi-tela .rt-app .mp .on i{width:8px;height:8px}
+.fi.fi-cel .fi-tela .rt-app .fo{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;margin-top:-14px;border-radius:18px 18px 0 0;padding:16px 14px 14px}
+.fi.fi-cel .fi-tela .rt-app .fo h5{font-size:17px !important}
+.fi.fi-cel .fi-tela .rt-app .fo h5 u{padding:3px 7px;border-radius:5px;font-size:10px !important}
+.fi.fi-cel .fi-tela .rt-app .fo>p{margin-top:6px;font-size:12.5px !important}
+.fi.fi-cel .fi-tela .rt-app .rs{gap:8px;margin-top:12px}
+.fi.fi-cel .fi-tela .rt-app .rs span{padding:8px 10px;border-radius:10px;font-size:11px !important}
+.fi.fi-cel .fi-tela .rt-app .rs b{font-size:15px !important}
+.fi.fi-cel .fi-tela .rt-app .pa{height:42px;margin-top:12px;border-radius:21px;font-size:13px !important;gap:6px}
+.fi.fi-cel .fi-tela .rt-app .ms{font-size:18px !important}
+.fi.fi-cel .fi-tela .rt-app .nv u{padding:4px 8px;border-radius:5px;font-size:10px !important}
+.fi.fi-cel .fi-tela .rt-app .nv span{gap:5px;font-size:11px !important}
+.fi.fi-cel .fi-tela .rt-app .nv span i{width:8px;height:8px}
+.fi.fi-cel .fi-tela .rt-app .pt{margin-top:10px;padding:12px;border-radius:12px}
+.fi.fi-cel .fi-tela .rt-app .pt small{font-size:10px !important}
+.fi.fi-cel .fi-tela .rt-app .pt>b{margin:3px 0 8px;font-size:20px !important}
+.fi.fi-cel .fi-tela .rt-app .pt span{font-size:10px !important}
+.fi.fi-cel .fi-tela .rt-app .pt span b{margin-top:2px;font-size:14px !important}
+.fi.fi-cel .fi-tela .rt-app .ps{margin-top:8px}
+.fi.fi-cel .fi-tela .rt-app .pr{gap:10px;padding:9px 0}
+.fi.fi-cel .fi-tela .rt-app .pr>b{width:26px;height:26px;font-size:12px !important}
+.fi.fi-cel .fi-tela .rt-app .pr strong{font-size:13.5px !important}
+.fi.fi-cel .fi-tela .rt-app .pr small{font-size:11.5px !important}
+.fi.fi-cel .fi-tela .rt-app .pr>i{font-size:12px !important}
+.fi.fi-cel .fi-tela .rt-app .pr button{height:38px;padding:0 12px !important;border-radius:19px !important;font-size:12px !important}
+.fi.fi-cel .fi-tela .rt-app .fo .vr{height:46px;margin-top:12px;border-radius:23px !important;font-size:14px !important}
+/* faixa de demonstração: três ações numa linha e, embaixo, Loja / App do entregador e recomeçar */
+.fi.fi-cel .fi-tela.rt .dq-dm{flex-wrap:wrap;gap:6px}
+.fi.fi-cel .fi-tela.rt .dq-dm>button{flex:1 1 28%;min-width:0;padding:4px 6px !important;font-size:11.5px !important;white-space:normal;gap:3px}
+.fi.fi-cel .fi-tela.rt .dq-dm>button:not(.rc) .ms{display:none}
+.fi.fi-cel .fi-tela.rt .dq-dm .vs{flex:1 1 auto;display:flex;margin:0;border-radius:21px}
+.fi.fi-cel .fi-tela.rt .dq-dm .vs button{flex:1;height:40px;min-height:40px;padding:0 8px !important;font-size:12px !important;white-space:nowrap}
+.fi.fi-cel .fi-tela.rt .dq-dm>button.rc{flex:none;width:42px;min-height:42px;padding:0 !important;border-radius:50% !important;background:#fff !important;border:1px solid #d4d4d8 !important}
+.fi.fi-cel .fi-tela.rt .dq-dm .rc .ms{font-size:22px !important}
+/* aviso no alto, logo abaixo do topo */
+.fi.fi-cel .fi-tela.dq.rt .fi-av{top:58px;font-size:12.5px !important}
+}

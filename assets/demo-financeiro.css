@@ -120,3 +120,150 @@
 .fi-dica{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:13px !important;color:rgba(29,29,31,.6)}
 .fi-dica .ms{font-size:17px !important}
 }
+
+/* ===== v121: versão de celular da moldura da Retaguarda (base para todas as demos .fi) =====
+   Como usar numa demo .fi:
+   1) No JS, junto do raiz.classList.add('fi'), ponha também 'fi-cel'. Sem essa classe a demo continua
+      como antes no celular (notebook pequeno com arrastar), então quem ainda não foi adaptado não quebra.
+   2) Esta base já faz: tela em pé de celular (360 x até 640), sem barra lateral, topo compacto,
+      conteúdo .fi-c rolando na vertical, letras de celular, botões .fi-bt, filtros .fi-fil em 2 colunas,
+      caixa .fi-bx sem altura fixa, chips de status, menu .fi-mn, rodapé .fi-tot como faixa fixa embaixo,
+      janela .fi-veu/.fi-jn subindo de baixo e aviso .fi-av no topo.
+   3) Cada demo sobrescreve, no próprio CSS e dentro de @media (max-width:700px), usando o mesmo
+      prefixo .fi.fi-cel (o arquivo dela carrega depois, então ganha no empate):
+      - as tabelas dela (grid de colunas em px) viram cartões: esconder o cabeçalho e dar
+        grid-template-areas às colunas por nth-child, com rótulos curtos em ::before;
+      - toda letra fixa com !important em 5 a 9px que ela tiver (sobe para 10 a 15px);
+      - grids de várias colunas (resumos, cartões lado a lado) viram 1 ou 2 colunas;
+      - abas internas largas (ex.: .es-tb) viram faixa que corre para o lado.
+   Observação: .fi-c fica position:static para a janela .fi-veu (que às vezes está dentro dele)
+   cobrir a tela inteira sem rolar junto. Se a demo usa offsetTop dentro do .fi-c e não tem janela
+   lá dentro, pode voltar o .fi-c dela para position:relative. */
+@media (max-width:700px){
+.dt.fi.fi-cel{gap:22px}
+.fi.fi-cel .fi-rol{position:relative;top:0;overflow:visible;padding:0;margin:0;max-width:100%}
+.fi.fi-cel .fi-dica{display:none !important}
+.fi.fi-cel .dt-ap{width:100%;height:auto;display:flex;justify-content:center}
+.fi.fi-cel .fi-tela{position:relative;width:100%;max-width:360px;height:min(640px,calc(100svh - 120px));min-height:520px;transform:none;border-radius:30px;
+  box-shadow:0 0 0 7px #17171a,0 0 0 8px #3a3a40,0 30px 60px -24px rgba(0,0,0,.5);display:flex;flex-direction:column;font-size:13px !important;line-height:1.35}
+.fi.fi-cel .fi-tela .ms{font-size:18px !important}
+
+/* topo: logo, nome da casa e só o ícone da conta */
+.fi.fi-cel .fi-top{position:relative;flex:none;height:52px;padding:0 16px}
+.fi.fi-cel .fi-top i{width:30px;height:30px;border-radius:7px;font-size:8.5px !important}
+.fi.fi-cel .fi-top b{font-size:14px !important}
+.fi.fi-cel .fi-top span .ms{font-size:22px !important}
+.fi.fi-cel .fi-top span .ms:not(:last-child){display:none}
+
+/* barra lateral de ícones sai no celular (só enfeite: nenhum ícone abre nada) */
+.fi.fi-cel .fi-sd{display:none}
+
+/* conteúdo: uma coluna que rola na vertical */
+.fi.fi-cel .fi-c{position:static;left:auto;right:auto;top:auto;bottom:auto;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;padding:12px 14px 18px}
+.fi.fi-cel .fi-cr{font-size:11px !important;margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* botões do topo da página */
+.fi.fi-cel .fi-bt{flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fi.fi-cel .fi-bt button{height:36px;padding:0 11px !important;border-radius:9px !important;font-size:12.5px !important;gap:4px}
+.fi.fi-cel .fi-bt button .ms{font-size:18px !important}
+
+/* filtros: duas colunas */
+.fi.fi-cel .fi-fil{border-radius:12px;padding:0 12px 12px;margin-bottom:12px}
+.fi.fi-cel .fi-fil em{margin:0 -12px 10px;padding:9px 12px;font-size:11px !important}
+.fi.fi-cel .fi-fil em u{width:16px;height:16px;font-size:10px !important;margin-left:4px}
+.fi.fi-cel .fi-fil>div{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px}
+.fi.fi-cel .fi-fil label{font-size:10px !important;min-width:0}
+.fi.fi-cel .fi-fil span{height:34px;margin-top:4px;padding:0 10px;border-radius:8px;font-size:13px !important;white-space:nowrap;overflow:hidden}
+.fi.fi-cel .fi-fil span i{padding:3px 7px;border-radius:5px;font-size:11px !important}
+.fi.fi-cel .fi-fil label:last-child:nth-child(odd){grid-column:1/-1}
+
+/* caixa da lista: sem altura fixa, quem rola é o .fi-c */
+.fi.fi-cel .fi-bx{height:auto;overflow:visible;border-radius:12px;padding:10px 10px 6px;margin-bottom:12px}
+.fi.fi-cel .fi-rg{flex-wrap:wrap;gap:8px;padding:8px 10px;border-radius:8px;font-size:12px !important}
+.fi.fi-cel .fi-rg span{padding:5px 10px;border-radius:6px}
+.fi.fi-cel .fi-rg button{height:34px;padding:0 12px !important;border-radius:8px !important;font-size:12px !important;gap:5px}
+.fi.fi-cel .fi-rg button .ms{font-size:17px !important}
+.fi.fi-cel .fi-tela u[class^="s-"]{padding:4px 7px;border-radius:5px;font-size:10px !important}
+
+/* menu dos três pontos */
+.fi.fi-cel .fi-mn{right:36px;top:0;width:auto;min-width:150px;border-radius:12px;padding:5px 0}
+.fi.fi-cel .fi-mn button{height:42px;padding:0 14px !important;font-size:14px !important;gap:10px}
+.fi.fi-cel .fi-mn .ms{font-size:20px !important}
+
+/* rodapé de totais: faixa presa embaixo que corre para o lado (bottom negativo = padding do .fi-c) */
+.fi.fi-cel .fi-tot{position:sticky;left:auto;right:auto;bottom:-18px;flex:none;height:auto;margin:12px -14px -18px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;justify-content:flex-start;gap:6px;overflow-x:auto;scrollbar-width:none}
+.fi.fi-cel .fi-tot button{flex:none;height:40px;padding:0 12px !important;border-radius:9px !important;font-size:12px !important;white-space:nowrap}
+
+/* janelas: sobem de baixo, largura total */
+.fi.fi-cel .fi-veu{inset:0;place-items:end center;border-radius:inherit;z-index:7}
+.fi.fi-cel .fi-jn{width:100% !important;max-height:88%;overflow-y:auto;border-radius:22px 22px 0 0}
+.fi.fi-cel .fi-jn h6{height:54px;padding:0 18px;font-size:16px !important}
+.fi.fi-cel .fi-jn h6 button{font-size:26px !important;width:40px;height:40px;margin-right:-10px}
+.fi.fi-cel .fi-tela .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;padding:14px 16px 0}
+.fi.fi-cel .fi-tela label{font-size:11px !important;min-width:0}
+.fi.fi-cel .fi-tela label>span{height:40px;margin-top:5px;padding:0 10px;border-radius:8px;font-size:13px !important}
+.fi.fi-cel .fi-tela label>span.pm{padding:0}
+.fi.fi-cel .fi-tela .pm button{width:40px;height:38px;font-size:20px !important}
+.fi.fi-cel .fi-tela label>span.op{height:auto;flex-wrap:wrap;gap:6px;padding:0;overflow:visible;white-space:normal}
+.fi.fi-cel .fi-tela .op button{height:38px;padding:0 12px !important;border-radius:8px !important;font-size:12px !important}
+.fi.fi-cel .fi-jn .bs{flex-wrap:wrap;gap:8px;padding:16px}
+.fi.fi-cel .fi-jn .bs button{flex:1 1 auto;justify-content:center;height:48px;padding:0 14px !important;border-radius:10px !important;font-size:13px !important;gap:6px}
+.fi.fi-cel .fi-jn .bs button .ms{font-size:20px !important}
+
+/* aviso rápido no topo, sem cobrir os botões de baixo */
+.fi.fi-cel .fi-av{top:62px;bottom:auto;max-width:90%;padding:10px 18px;border-radius:20px;font-size:13px !important;white-space:normal;text-align:center}
+}
+
+/* ===== v121: Financeiro (Contas à Pagar) no celular, por cima da base acima ===== */
+@media (max-width:700px){
+/* legenda de status quebra em linhas */
+.fi.fi-cel .fi-lg{flex-wrap:wrap;gap:5px;margin:10px 2px 8px;font-size:10px !important}
+/* tabela vira cartões: credor e valor em destaque, o resto em linhas menores */
+.fi.fi-cel .fi-th{display:none}
+.fi.fi-cel .fi-r{grid-template-columns:auto auto 1fr auto;grid-template-areas:"cr cr cr mn" "vl vl vl mn" "pl pl fo fo" "st vc pc cd";gap:5px 8px;height:auto;padding:10px 10px 10px 12px;border-left-width:4px;border-radius:10px;margin-bottom:8px;background:#fafafa;font-size:12px !important}
+.fi.fi-cel .fi-r:nth-child(even){background:#f3f3f3}
+.fi.fi-cel .fi-r>span{font-size:12px !important;color:#555}
+.fi.fi-cel .fi-r>span:nth-child(2),.fi.fi-cel .fi-r>span:nth-child(4),.fi.fi-cel .fi-r>span:nth-child(5){display:none}
+.fi.fi-cel .fi-r>span:nth-child(7){grid-area:cr;white-space:normal;font-size:14px !important;color:#222}
+.fi.fi-cel .fi-r>span:nth-child(11){grid-area:vl;text-align:left;font-size:18px !important;font-weight:800;color:#dc2626}
+.fi.fi-cel .fi-r>span:nth-child(12){grid-area:mn;align-self:start}
+.fi.fi-cel .fi-r>span:nth-child(6){grid-area:pl}
+.fi.fi-cel .fi-r>span:nth-child(10){grid-area:st}
+.fi.fi-cel .fi-r>span:nth-child(3){grid-area:vc}
+.fi.fi-cel .fi-r>span:nth-child(3):before{content:"Venc. "}
+.fi.fi-cel .fi-r>span:nth-child(8){grid-area:pc}
+.fi.fi-cel .fi-r>span:nth-child(8):before{content:"Parc. "}
+.fi.fi-cel .fi-r>span:nth-child(1){grid-area:cd;justify-self:end}
+.fi.fi-cel .fi-r>span:nth-child(9){grid-area:fo;justify-self:end;font-size:11px !important;color:#888}
+.fi.fi-cel .fi-r i{padding:3px 6px;border-radius:5px;font-size:11px !important}
+.fi.fi-cel .fi-r button[data-menu]{width:40px;height:40px;margin:-8px -6px 0 0}
+.fi.fi-cel .fi-r button[data-menu] .ms{font-size:22px !important}
+.fi.fi-cel .fi-rows p{padding:24px 8px;font-size:13px !important;text-align:center}
+
+/* janela Pagar conta: o credor ocupa a linha toda */
+.fi.fi-cel .fi-jn .g4:first-of-type>label:first-child{grid-column:1/-1}
+
+/* conta aberta: blocos empilhados */
+.fi.fi-cel .fi-cd{flex-direction:column;gap:10px;padding:14px;border-radius:12px;margin-bottom:10px}
+.fi.fi-cel .fi-cd h6{margin:8px 0 6px;font-size:17px !important}
+.fi.fi-cel .fi-cd p{font-size:12px !important;line-height:1.45}
+.fi.fi-cel .fi-cd>div:first-child>u{margin:0 4px 4px 0;padding:4px 7px;border-radius:5px;font-size:10px !important}
+.fi.fi-cel .fi-cd:not(.bl)>div:last-child{text-align:left;padding-top:10px;border-top:1px solid #eee}
+.fi.fi-cel .fi-cd:not(.bl)>div:last-child small{font-size:11px !important}
+.fi.fi-cel .fi-cd:not(.bl)>div:last-child b{font-size:22px !important;margin:3px 0}
+.fi.fi-cel .fi-cd em{font-size:11px !important;margin-bottom:8px}
+.fi.fi-cel .fi-cd em.m{margin-top:14px}
+.fi.fi-cel .fi-2c{grid-template-columns:1fr;gap:0}
+.fi.fi-cel .fi-cd .tb{grid-template-columns:1fr auto auto;gap:4px 10px;padding:8px;font-size:12px !important;border-radius:6px}
+.fi.fi-cel .fi-cd .tb>span:first-child{grid-column:1/-1}
+.fi.fi-cel .fi-cd .tb.h{font-size:10px !important}
+.fi.fi-cel .fi-cd .tb+p{margin-top:8px}
+.fi.fi-cel .fi-cd .pc{flex-wrap:wrap;height:auto;min-height:42px;padding:8px 10px;border-radius:8px;font-size:13px !important}
+.fi.fi-cel .fi-cd .pg label>span{margin-bottom:8px}
+
+/* despesa */
+.fi.fi-cel .fi-cd.fm{padding:12px 14px 14px}
+.fi.fi-cel .fi-cd.fm .g4{padding:0 0 10px}
+.fi.fi-cel .fi-cd .pcs{flex-wrap:wrap;gap:6px;margin-top:4px}
+.fi.fi-cel .fi-cd .pcs span{padding:8px 10px;border-radius:8px;font-size:12px !important}
+}
