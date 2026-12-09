@@ -34,3 +34,18 @@
   :root .p65-ln b{font-size:16px!important}
   :root #contratar.cta-fim h2{font-size:24px!important}
 }
+
+/* v137: menos espaço sobrando entre uma seção e outra no celular */
+@media (max-width:600px){
+  :root{--sec:44px}
+  :root section.p67-sec{padding-top:26px!important;padding-bottom:26px!important}
+  :root section.p67-end{padding-top:28px!important;padding-bottom:28px!important}
+  :root section.p67-mais{padding-top:24px!important;padding-bottom:28px!important}
+  :root section.p67-hero{padding-bottom:16px!important}
+  :root :is(section.cp-fam,section.s5,section.cp-why,section.op-hl2){padding-top:36px!important}
+  :root :is(section.s5,section.cp-why,section.op-hl2){padding-bottom:36px!important}
+  :root :is(section.v39,section.v40,section.v41,section.v41f,section.p65){padding-top:40px!important;padding-bottom:40px!important}
+  :root section.cta-fim{margin-top:20px!important}
+  :root section.cta-fim.c52{padding-top:40px!important;padding-bottom:40px!important}
+  :root body > footer,:root footer{padding-top:32px!important}
+}
