@@ -8,10 +8,10 @@
     { id: 'c', cat: 'Burgers', nome: 'Burger churrasco', img: 'img/churrasco.jpg', preco: 36, d: 'Burger na brasa, queijo, cebola e molho churrasco.' },
     { id: 'g', cat: 'Burgers', nome: 'Burger gorgonzola', img: 'img/gorgon.jpg', preco: 38, d: 'Burger bovino com creme de gorgonzola e cebola caramelizada.' },
     { id: 'r', cat: 'Burgers', nome: 'Burger retrô', img: 'img/retro.jpg', preco: 32, d: 'O clássico: burger, queijo, alface, tomate e maionese.' },
-    { id: 'k9', cat: 'Porções', nome: 'Batata frita', ico: 'fastfood', preco: 25, d: 'Porção de batata frita crocante.' },
-    { id: 'k11', cat: 'Porções', nome: 'Anéis de cebola', ico: 'tapas', preco: 28, d: 'Anéis de cebola empanados.' },
-    { id: 'k13', cat: 'Bebidas', nome: 'Refrigerante lata', ico: 'local_drink', preco: 7, d: 'Lata 350 ml.' },
-    { id: 'k14', cat: 'Bebidas', nome: 'Suco natural', ico: 'local_bar', preco: 12, d: 'Suco da fruta, feito na hora.' },
+    { id: 'k9', cat: 'Porções', nome: 'Batata frita', img: 'img/produtos/batata.jpg', preco: 25, d: 'Porção de batata frita crocante.' },
+    { id: 'k11', cat: 'Porções', nome: 'Anéis de cebola', img: 'img/produtos/aneis.jpg', preco: 28, d: 'Anéis de cebola empanados.' },
+    { id: 'k13', cat: 'Bebidas', nome: 'Refrigerante lata', img: 'img/produtos/refri.jpg', preco: 7, d: 'Lata 350 ml.' },
+    { id: 'k14', cat: 'Bebidas', nome: 'Suco natural', img: 'img/produtos/suco.jpg', preco: 12, d: 'Suco da fruta, feito na hora.' },
     { id: 'k18', cat: 'Sobremesas', nome: 'Milkshake de chocolate', img: 'img/shake.jpg', preco: 24, d: 'Milkshake cremoso de chocolate com chantili.' },
     { id: 'b', cat: 'Sobremesas', nome: 'Brownie', img: 'img/brownie.jpg', preco: 22, d: 'Brownie de chocolate servido quente.' }
   ];

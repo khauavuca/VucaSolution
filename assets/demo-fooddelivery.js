@@ -10,7 +10,7 @@
   ];
   var ms = function (i) { return '<span class="ms f">' + i + '</span>'; };
   var R = function (v) { return 'R$ ' + v.toFixed(2).replace('.', ','); };
-  var IT = [{ id: 'p', nome: 'BURGER PICANHA', img: 'img/picanha.jpg', preco: 44 }, { id: 'k', nome: 'REFRIGERANTE LATA', ico: 'local_drink', preco: 9 }, { id: 's', nome: 'MILKSHAKE DE CHOCOLATE', img: 'img/shake.jpg', preco: 26 }];
+  var IT = [{ id: 'p', nome: 'BURGER PICANHA', img: 'img/picanha.jpg', preco: 44 }, { id: 'k', nome: 'REFRIGERANTE LATA', img: 'img/produtos/refri.jpg', preco: 9 }, { id: 's', nome: 'MILKSHAKE DE CHOCOLATE', img: 'img/shake.jpg', preco: 26 }];
   var BAIRROS = [['Centro Exemplo', 5], ['Setor Exemplo Sul', 8]];
   var ON = [['pix', 'Pix', 'qr_code_2'], ['cartao', 'CLIENTE EXEMPLO', 'credit_card', '•••• 0000']];
   var NA = [['credito', 'Cartão de crédito', 'credit_card'], ['debito', 'Cartão de débito', 'credit_card'], ['dinheiro', 'Dinheiro', 'payments'], ['pixe', 'Pix/transf. bancária', 'qr_code_2'], ['vale', 'Vale-refeição', 'restaurant']];

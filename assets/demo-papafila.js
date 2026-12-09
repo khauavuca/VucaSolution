@@ -8,18 +8,18 @@
     { id: 'g', cat: 'Burgers', nome: 'Burger gorgonzola', img: 'img/gorgon.jpg', preco: 38 },
     { id: 'p', cat: 'Burgers', nome: 'Burger picanha', img: 'img/picanha.jpg', preco: 42 },
     { id: 'r', cat: 'Burgers', nome: 'Burger retrô', img: 'img/retro.jpg', preco: 32 },
-    { id: 'k9', cat: 'Porções', nome: 'Batata frita', ico: 'fastfood', preco: 25 },
-    { id: 'k10', cat: 'Porções', nome: 'Batata com cheddar', ico: 'fastfood', preco: 32 },
-    { id: 'k11', cat: 'Porções', nome: 'Anéis de cebola', ico: 'tapas', preco: 28 },
-    { id: 'k12', cat: 'Porções', nome: 'Frango crocante', ico: 'kebab_dining', preco: 34 },
-    { id: 'k13', cat: 'Bebidas', nome: 'Refrigerante lata', ico: 'local_drink', preco: 7 },
-    { id: 'k14', cat: 'Bebidas', nome: 'Suco natural', ico: 'local_bar', preco: 12 },
-    { id: 'k15', cat: 'Bebidas', nome: 'Água mineral', ico: 'water_drop', preco: 5 },
-    { id: 'k16', cat: 'Bebidas', nome: 'Chá gelado', ico: 'emoji_food_beverage', preco: 9 },
-    { id: 'k17', cat: 'Bebidas', nome: 'Chope', ico: 'sports_bar', preco: 14 },
+    { id: 'k9', cat: 'Porções', nome: 'Batata frita', img: 'img/produtos/batata.jpg', preco: 25 },
+    { id: 'k10', cat: 'Porções', nome: 'Batata com cheddar', img: 'img/produtos/cheddar.jpg', preco: 32 },
+    { id: 'k11', cat: 'Porções', nome: 'Anéis de cebola', img: 'img/produtos/aneis.jpg', preco: 28 },
+    { id: 'k12', cat: 'Porções', nome: 'Frango crocante', img: 'img/produtos/frango.jpg', preco: 34 },
+    { id: 'k13', cat: 'Bebidas', nome: 'Refrigerante lata', img: 'img/produtos/refri.jpg', preco: 7 },
+    { id: 'k14', cat: 'Bebidas', nome: 'Suco natural', img: 'img/produtos/suco.jpg', preco: 12 },
+    { id: 'k15', cat: 'Bebidas', nome: 'Água mineral', img: 'img/produtos/agua.jpg', preco: 5 },
+    { id: 'k16', cat: 'Bebidas', nome: 'Chá gelado', img: 'img/produtos/cha.jpg', preco: 9 },
+    { id: 'k17', cat: 'Bebidas', nome: 'Chope', img: 'img/produtos/chope.jpg', preco: 14 },
     { id: 'k18', cat: 'Sobremesas', nome: 'Milkshake de chocolate', img: 'img/shake.jpg', preco: 24 },
     { id: 'b', cat: 'Sobremesas', nome: 'Brownie', img: 'img/brownie.jpg', preco: 22 },
-    { id: 'k22', cat: 'Sobremesas', nome: 'Sorvete', ico: 'icecream', preco: 14 }
+    { id: 'k22', cat: 'Sobremesas', nome: 'Sorvete', img: 'img/produtos/sorvete.jpg', preco: 14 }
   ];
   var CATS = ['Burgers', 'Porções', 'Bebidas', 'Sobremesas'];
   var LOCAIS = ['VARANDA', 'SALÃO', 'PISCINA'];
