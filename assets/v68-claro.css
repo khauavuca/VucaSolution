@@ -901,3 +901,12 @@ html.sub-on .cp-icons[data-cpi] .in{padding-right:14px !important;-webkit-mask-i
 :root footer .logo svg{height:16px;margin-bottom:8px}
 :root footer .bot{margin-top:16px;padding-top:12px;font-size:13px}
 }
+
+/* v125: no celular, quando a barra da página prende no topo, o degradê branco da barra do site (v120) some.
+   Ele ficava por cima da barra da página e deixava o nome e o botão apagados.
+   E o "Quero" volta para a ponta direita: a agenda flutua embaixo, não precisa de espaço reservado ali. */
+@media (max-width:980px){
+html.sub-on:root .nav::before{opacity:0 !important}
+html:root .p67-sub-in{padding-right:var(--gut) !important}
+html:root .p67-sub-in > .btn{margin-left:auto !important}
+}
