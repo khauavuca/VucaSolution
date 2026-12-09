@@ -23,3 +23,25 @@
 .atd .zp-tela .at-pg button{height:28px;padding:0 10px;border:1px solid #d4d4da;border-radius:99px;background:#fff;font-size:11.5px !important;font-weight:600;color:#17171a;white-space:nowrap}
 .atd .zp-tela .at-pg button:active{background:#fee2e2}
 .atd .zp-av{bottom:auto;top:70px}
+
+/* v127: no celular, a faixa de ajustes sai de cima e vira o botão Ajustes dentro da conversa; o celular da demonstração encolhe para caber na tela */
+.atd .zp-tela{height:var(--th,640px)}
+.atd .dt-ap{height:calc(var(--th,640px)*var(--z,1))}
+@media (max-width:900px){.atd .zp-col > .zp-dm{display:none}}
+.atd .zp-tela .at-aj{margin-left:auto;display:flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:99px;background:#fff;color:#17171a;font-size:12px !important;font-weight:700}
+.atd .zp-tela .at-aj .ms{font-size:16px !important;color:#dc2626}
+.atd .zp-top .at-aj + u.at-selo{margin-left:8px}
+.atd .zp-tela .zp-veu{display:block;width:100%;border-radius:0}
+.atd .at-fl{padding:14px 14px 16px}
+.atd .at-fl h6 button{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3f3f5}
+.atd .at-fl .at-cf small{margin:8px 0 2px;font-size:10px !important}
+.atd .at-fl .at-cf small:first-child{margin-top:0}
+.atd .zp-tela .at-fl .at-cf button{height:34px;padding:0 13px;border-radius:99px;background:#ececf0;color:#33333a;font-size:12.5px !important;font-weight:600;white-space:nowrap}
+.atd .zp-tela .at-fl .at-cf button.sel{background:linear-gradient(160deg,#ef4444,#b91c1c);color:#fff}
+.atd .zp-tela .at-ok{width:100%;height:40px;margin-top:14px;border-radius:12px;background:linear-gradient(160deg,#2a2a2e,#0b0b0d);color:#fff;font-size:13px !important;font-weight:700}
+.atd .zp-top > div{min-width:0;flex:1 1 auto}
+.atd .zp-top > div b,.atd .zp-top > div small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atd .zp-tela .at-aj{flex:none;margin-left:0}
+.atd .zp-top u.at-selo{flex:none}
+.atd .zp-top:has(.at-aj) > .ms{display:none}
+.atd .zp-top:has(.at-aj){gap:8px;padding:0 12px}

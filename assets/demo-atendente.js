@@ -8,6 +8,9 @@
     ['Pedido pela conversa segue a sua regra', 'Quando o cliente tenta pedir pela conversa, a casa decide: só pelo link, insistir no link e chamar alguém na 3ª tentativa, na 2ª, ou sempre chamar alguém.', 'Toque em Quero pedir mais de uma vez. Depois troque a regra e repita.'],
     ['Reclamação vai para uma pessoa', 'Em reclamação, ou quando o cliente pede uma pessoa, a IA pausa e a conversa fica marcada com o selo Humano até a equipe reativar.', 'Toque em Meu pedido veio errado.']
   ];
+  /* v127: no celular os ajustes abrem dentro do próprio celular da demonstração, para não precisar rolar a página entre ajustar e perguntar */
+  var CEL = window.matchMedia('(max-width:900px)').matches;
+  if (CEL) PASSOS[1][2] = 'Toque em Ajustes, no alto da conversa, troque o Tom e os Emojis e faça uma pergunta de novo.';
   var ms = function (i) { return '<span class="ms f">' + i + '</span>'; };
   var CFG = [
     ['tom', 'Tom', [['formal', 'Formal'], ['feliz', 'Feliz'], ['brinca', 'Brincalhão']]],
@@ -25,7 +28,7 @@
     hum: { formal: 'Vou chamar uma pessoa da equipe para continuar o atendimento.{🙏}', feliz: 'Vou chamar alguém da equipe para continuar com você, tá?{😊}', brinca: 'Deixa comigo: já estou chamando alguém da equipe.{🙌}' },
     recl: { formal: 'Lamento pelo ocorrido. Vou chamar uma pessoa da equipe para resolver.{🙏}', feliz: 'Poxa, sinto muito por isso.{😔} Vou chamar alguém da equipe agora para resolver.{🙏}', brinca: 'Eita, isso não era para acontecer.{😔} Já estou chamando alguém da equipe para resolver.{🙏}' }
   };
-  var st = { tom: 'feliz', emo: '1', ped: '3', msgs: [], tent: 0, hum: false, h: 19 * 60 + 28, aviso: '', ver: null, fez: {}, mudou: false };
+  var st = { tom: 'feliz', emo: '1', ped: '3', msgs: [], tent: 0, hum: false, h: 19 * 60 + 28, aviso: '', ver: null, fez: {}, mudou: false, aj: false };
   var hora = function () { return ('0' + Math.floor(st.h / 60)).slice(-2) + ':' + ('0' + st.h % 60).slice(-2); };
   function fala(k) {
     var n = 0;
@@ -40,13 +43,14 @@
   var cx = raiz.querySelector('.zp-cx'), cf = raiz.querySelector('.at-cf'), tAv;
   function aviso(t) { st.aviso = t; clearTimeout(tAv); tAv = setTimeout(function () { st.aviso = ''; var a = cx.querySelector('.zp-av'); if (a) a.classList.remove('on'); }, 3200); }
   function mostra(novo) {
-    cf.innerHTML = CFG.map(function (g) { return '<small>' + g[1] + '</small>' + g[2].map(function (o) { return '<button class="' + (st[g[0]] === o[0] ? 'sel' : '') + '" data-cfg="' + g[0] + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join(''); }).join('');
-    cx.innerHTML = '<div class="zp-top">' + ms('arrow_back') + '<i>SC</i><div><b>Lia · Sua Casa</b><small>atendente com IA</small></div><u class="at-selo' + (st.hum ? ' h' : '') + '">' + (st.hum ? 'Humano' : 'IA') + '</u></div>' +
+    var cfH = CFG.map(function (g) { return '<small>' + g[1] + '</small>' + g[2].map(function (o) { return '<button class="' + (st[g[0]] === o[0] ? 'sel' : '') + '" data-cfg="' + g[0] + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join(''); }).join('');
+    cf.innerHTML = cfH;
+    cx.innerHTML = '<div class="zp-top">' + ms('arrow_back') + '<i>SC</i><div><b>Lia · Sua Casa</b><small>atendente com IA</small></div>' + (CEL ? '<button class="at-aj" data-aj>' + ms('tune') + 'Ajustes</button>' : '') + '<u class="at-selo' + (st.hum ? ' h' : '') + '">' + (st.hum ? 'Humano' : 'IA') + '</u></div>' +
       '<div class="zp-ch" data-sc>' + (st.msgs.length ? '<em>HOJE</em>' + st.msgs.map(function (m, k) {
         var nv = novo && k >= st.msgs.length - novo ? ' nv' : '';
         return m.t === 's' ? '<p class="at-sis' + nv + '">' + ms('support_agent') + m.x + '</p>' : '<div class="zp-m at-' + m.t + nv + '"><span>' + m.x + '</span>' + (m.bt ? '<b class="at-bt">' + ms('menu_book') + 'Ver cardápio</b>' : '') + '<small>' + m.h + '</small></div>';
       }).join('') + (st.hum ? '<button class="at-re" data-reativa>' + ms('restart_alt') + 'Demonstração: a equipe reativa a IA</button>' : '') : '<p class="zp-vz">' + ms('chat') + 'Nenhuma mensagem ainda.<br>Toque em uma pergunta abaixo para o cliente começar a conversa.</p>') + '</div>' +
-      '<div class="at-pg"><small>O cliente escreve:</small><div>' + PERG.map(function (p) { return '<button data-perg="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div></div><div class="zp-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
+      '<div class="at-pg"><small>O cliente escreve:</small><div>' + PERG.map(function (p) { return '<button data-perg="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div></div>' + (st.aj ? '<button class="zp-veu" data-ajx aria-label="Fechar ajustes"></button><div class="zp-fl at-fl"><h6>Como a casa configurou<button data-ajx aria-label="Fechar">' + ms('close') + '</button></h6><div class="at-cf">' + cfH + '</div><button class="at-ok" data-ajx>Pronto, voltar para a conversa</button></div>' : '') + '<div class="zp-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     var sc = cx.querySelector('[data-sc]'); sc.scrollTop = sc.scrollHeight;
     var f = st.fez, cur = !(f.hora && f.onde) ? 0 : !f.cara ? 1 : !f.ped ? 2 : 3, fim = cur === 3 && f.hum;
     [].forEach.call(raiz.querySelectorAll('[data-passo]'), function (li, i) { li.className = (i < cur || fim ? 'ok ' : '') + (i === (st.ver === null ? cur : st.ver) ? 'on' : ''); });
@@ -58,6 +62,8 @@
     var d = t.dataset, novo = 0;
     if ('passo' in d) { st.ver = +d.passo; mostra(); return; }
     st.ver = null;
+    if ('aj' in d) { st.aj = true; mostra(); return; }
+    if ('ajx' in d) { st.aj = false; mostra(); return; }
     if ('cfg' in d) {
       if (st[d.cfg] !== d.v) { st[d.cfg] = d.v; if (d.cfg === 'ped') st.tent = 0; else st.mudou = true; aviso('Configuração alterada: vale para as próximas respostas.'); }
     }
@@ -82,7 +88,8 @@
     }
     mostra(novo);
   });
-  function escala() { var w = Math.min(window.innerWidth - 56, 440), z = window.innerWidth <= 900 ? Math.min(1, w / 360) : Math.min(1.12, Math.max(.8, (window.innerHeight - 176) / 640)); raiz.style.setProperty('--z', z.toFixed(3)); }
+  function escala() { var w = Math.min(window.innerWidth - 56, 440), z = window.innerWidth <= 900 ? Math.min(1, w / 360) : Math.min(1.12, Math.max(.8, (window.innerHeight - 176) / 640)); raiz.style.setProperty('--z', z.toFixed(3));
+    if (window.innerWidth <= 900) raiz.style.setProperty('--th', Math.round(Math.max(440, Math.min(640, (window.innerHeight - 150) / z))) + 'px'); else raiz.style.removeProperty('--th'); }
   escala(); window.addEventListener('resize', escala);
   mostra();
 })();
