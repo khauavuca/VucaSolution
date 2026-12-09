@@ -264,7 +264,10 @@
     if (d.vrl !== undefined) { VR.q = {}; return mostra(); }
     if (d.vrp !== undefined) { VR.itens = []; P.forEach(function (p) { for (var i = 0; i < (VR.q[p.id] || 0); i++) VR.itens.push({ id: p.id }); }); VR.pago = 0; VR.pags = []; VR.serv = 0; st.alvo = VR; st.forma = 2; return ir('pagar'); }
   });
-  function escala() { var z = window.innerWidth <= 900 ? Math.min(1, (window.innerWidth - 40) / 388) : Math.max(.7, Math.min(1, (window.innerHeight - 150) / 780)); raiz.style.setProperty('--z', z.toFixed(3)); }
-  escala(); window.addEventListener('resize', escala);
+  /* v129: no celular a maquininha encolhe também pela altura, para caber inteira na tela. A altura é lida uma vez por largura, porque a barra do navegador do celular muda a altura ao rolar */
+  var lw = 0, lh = 0;
+  function escala() { var cel = window.innerWidth <= 900; if (cel && window.innerWidth === lw) return; lw = window.innerWidth; lh = window.innerHeight;
+    var z = cel ? Math.min(1, (lw - 40) / 388, Math.max(.82, (lh - 76) / 780)) : Math.max(.7, Math.min(1, (lh - 150) / 780)); raiz.style.setProperty('--z', z.toFixed(3)); }
+  escala(); window.addEventListener('resize', function () { if (window.innerWidth > 900) lw = 0; escala(); });
   mostra();
 })();
