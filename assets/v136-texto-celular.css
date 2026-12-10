@@ -49,3 +49,12 @@
   :root section.cta-fim.c52{padding-top:40px!important;padding-bottom:40px!important}
   :root body > footer,:root footer{padding-top:32px!important}
 }
+
+/* v138: a página não arrasta para o lado no iPhone (o Safari ignora o overflow-x só no html).
+   "clip" corta sem virar área de rolagem, então a barra fixa (sticky) continua funcionando. */
+html{overscroll-behavior-x:none}
+body{overflow-x:clip;overscroll-behavior-x:none;max-width:100%}
+main,footer,section{max-width:100vw}
+@supports not (overflow:clip){
+  body{position:relative;overflow-x:hidden}
+}
