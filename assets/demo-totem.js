@@ -32,14 +32,14 @@
   var foto = function (p) { return p.img ? '<img src="' + p.img + '" alt="">' : '<span class="dx-ic"><span class="ms f">' + p.ico + '</span></span>'; };
   var PASSOS = [
     ['Tela de descanso', 'Enquanto ninguém pede, a tela passa até 20 banners de foto ou vídeo, de 3 a 15 segundos cada. As bandeiras trocam o idioma: português, inglês e espanhol.', 'Toque na tela para começar.'],
-    ['Comer aqui ou levar', 'A casa escolhe se oferece os dois ou só um. No levar, o produto de embalagem é cobrado junto.', 'Escolha Comer aqui ou Levar.'],
+    ['Comer aqui ou levar', 'O restaurante escolhe se oferece os dois ou só um. No levar, o produto de embalagem é cobrado junto.', 'Escolha Comer aqui ou Levar.'],
     ['Cardápio com foto e preço', 'As categorias ficam na lateral. Na configuração, você ajusta corte, foco e fundo de cada foto e marca os selos Novo, Promoção e Mais pedido.', 'Toque num produto.'],
     ['O produto em tela cheia', 'Foto grande, quantidade e observação. O cliente escolhe sem pressa, e ninguém precisa anotar.', 'Ajuste a quantidade e toque em Adicionar.'],
     ['Carrinho', 'O cliente revisa o pedido antes de pagar e ainda pode trocar entre comer aqui e levar.', 'Toque em Continuar.'],
     ['Como quer ser chamado', 'O nome é usado para chamar o cliente no balcão. O texto desta tela é editável na configuração.', 'Digite um nome e continue.'],
-    ['Celular', 'É opcional. O número informado entra na base de clientes da casa, e dali ele pode receber pontos e campanhas.', 'Digite 11 números ou continue sem celular.'],
-    ['Pager', 'Se a casa usa pager, o cliente digita o número que está nele, e ele vibra quando o pedido fica pronto. Sem pager, a etapa pode ficar desligada.', 'Digite o número do pager ou toque em Não tenho pager.'],
-    ['Pagamento no totem', 'Crédito e débito na maquininha do totem, ou Pix com QR code na tela. A casa também pode aceitar vale-refeição e dinheiro.', 'Escolha a forma de pagamento. Aqui nada é cobrado.'],
+    ['Celular', 'É opcional. O número informado entra na base de clientes do restaurante, e dali ele pode receber pontos e campanhas.', 'Digite 11 números ou continue sem celular.'],
+    ['Pager', 'Se o restaurante usa pager, o cliente digita o número que está nele, e ele vibra quando o pedido fica pronto. Sem pager, a etapa pode ficar desligada.', 'Digite o número do pager ou toque em Não tenho pager.'],
+    ['Pagamento no totem', 'Crédito e débito na maquininha do totem, ou Pix com QR code na tela. O restaurante também pode aceitar vale-refeição e dinheiro.', 'Escolha a forma de pagamento. Aqui nada é cobrado.'],
     ['Senha e comprovante', 'A senha aparece na tela e sai no comprovante. O pedido já foi para a cozinha, e a senha aparece no painel do balcão.', 'Toque em Fazer outro pedido para recomeçar.']
   ];
   var st = { p: 0, max: 0, onde: 'aqui', car: {}, sel: null, q: 1, nome: '', cel: '', pager: '', senha: 42, folha: null };

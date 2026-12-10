@@ -1,9 +1,9 @@
-/* Cardápio digital para mexer: o cardápio da casa no VUCA Food, no celular do cliente, com produtos de demonstração. Usa demo-papafila.css */
+/* Cardápio digital para mexer: o cardápio do restaurante no VUCA Food, no celular do cliente, com produtos de demonstração. Usa demo-papafila.css */
 (function () {
   var raiz = document.querySelector('.dt[data-demo="cardapio"]');
   if (!raiz) return;
   var P = [
-    { id: 'p', cat: 'Burgers', nome: 'Burger picanha', img: 'img/picanha.jpg', preco: 42, d: 'Pão brioche, burger de picanha, queijo e molho da casa.' },
+    { id: 'p', cat: 'Burgers', nome: 'Burger picanha', img: 'img/picanha.jpg', preco: 42, d: 'Pão brioche, burger de picanha, queijo e molho do restaurante.' },
     { id: 'a', cat: 'Burgers', nome: 'Burger agridoce', img: 'img/agridoce.jpg', preco: 34, d: 'Burger bovino, queijo, bacon e geleia agridoce.' },
     { id: 'c', cat: 'Burgers', nome: 'Burger churrasco', img: 'img/churrasco.jpg', preco: 36, d: 'Burger na brasa, queijo, cebola e molho churrasco.' },
     { id: 'g', cat: 'Burgers', nome: 'Burger gorgonzola', img: 'img/gorgon.jpg', preco: 38, d: 'Burger bovino com creme de gorgonzola e cebola caramelizada.' },
@@ -19,7 +19,7 @@
   var MODOS = [['salao', 'Salão', 'restaurant', 'Aberto até 23h · peça pelo QR da mesa'], ['delivery', 'Delivery', 'two_wheeler', '35 min · taxa a partir de R$ 5,00 · mínimo R$ 20,00'], ['retirar', 'Retirar', 'shopping_bag', 'Pronto em 20 min · retire no balcão']];
   var VID = P.filter(function (p) { return p.img; });
   var PASSOS = [
-    ['Banner na frente e um cardápio para cada jeito de pedir', 'Antes do cardápio, o cliente vê o banner que a casa escolheu. Dentro, Salão, Delivery e Retirar têm cada um o seu cardápio e os seus preços.', 'Toque em Ver cardápio e troque entre Salão, Delivery e Retirar.'],
+    ['Banner na frente e um cardápio para cada jeito de pedir', 'Antes do cardápio, o cliente vê o banner que o restaurante escolheu. Dentro, Salão, Delivery e Retirar têm cada um o seu cardápio e os seus preços.', 'Toque em Ver cardápio e troque entre Salão, Delivery e Retirar.'],
     ['O cliente acha o prato em segundos', 'A lista de categorias mostra quantos itens cada uma tem e pula direto para ela. Em grade, os pratos ficam lado a lado, com a foto grande. A lupa filtra enquanto ele digita.', 'Toque em Lista de categorias e depois no botão de ver em grade.'],
     ['O cardápio em vídeo', 'Os pratos aparecem em tela cheia, um por vez. O cliente desliza para ver o próximo e, dali mesmo, abre o prato.', 'Toque em Ver o cardápio em vídeos e passe para o próximo prato.'],
     ['Do prato para o pedido', 'O prato abre com a foto, a descrição e o preço daquele jeito de pedir. Tocando na foto, ela abre em tela cheia.', 'Abra um prato e toque em Adicionar.']
@@ -38,7 +38,7 @@
   raiz.innerHTML =
     '<div class="dt-ap"><div class="pf-tela" role="application" aria-label="Celular de demonstração com o cardápio digital"><div class="pf-cx"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
-    '<p class="dt-nota">Casa, produtos, descrições, preços e prazos são de demonstração. A tela segue o cardápio do app VUCA Food, com a cor da casa trocada para a desta página; no app, cada casa usa a sua cor. No cardápio em vídeo, a demonstração mostra a foto parada no lugar do vídeo de cada prato. O carrinho aqui só soma: o pedido de verdade segue pelo delivery, pela retirada ou pela mesa.</p></div>';
+    '<p class="dt-nota">Casa, produtos, descrições, preços e prazos são de demonstração. A tela segue o cardápio do app VUCA Food, com a cor do restaurante trocada para a desta página; no app, cada restaurante usa a sua cor. No cardápio em vídeo, a demonstração mostra a foto parada no lugar do vídeo de cada prato. O carrinho aqui só soma: o pedido de verdade segue pelo delivery, pela retirada ou pela mesa.</p></div>';
   var cx = raiz.querySelector('.pf-cx'), tAv;
   function aviso(t) { st.aviso = t; clearTimeout(tAv); tAv = setTimeout(function () { st.aviso = ''; var a = cx.querySelector('.cd-av'); if (a) a.classList.remove('on'); }, 3000); }
   var topo = function () { return '<div class="pf-top"><button data-bn aria-label="Voltar">' + ms('chevron_left') + '</button><b>Sua Casa</b><button data-vid aria-label="Vídeos">' + ms('play_arrow') + '</button><button data-cats aria-label="Menu">' + ms('menu') + '</button></div>'; };

@@ -9,8 +9,8 @@
   var CARD = [['Burger picanha', 42], ['Refrigerante lata', 7], ['Batata frita', 25], ['Brownie', 22]];
   var PERG = ['Atendimento', 'Comida', 'Ambiente'];
   var PASSOS = [
-    ['A mesa garantida antes de sair de casa', 'O cliente escolhe o dia, o horário, o ambiente e quantas pessoas. A reserva chega na Frente de Loja, a casa confirma e ele é avisado no app.', 'Monte a reserva no celular e toque em Solicitar reserva. Depois, na faixa da loja, toque em Confirmar a reserva.'],
-    ['O cliente entra na mesa sozinho', 'Ele escaneia o QR da mesa e já está nela, sem o atendente digitar nada. A casa sabe quem sentou e convida para seguir.', 'Na faixa da loja, toque em Cliente escaneia o QR da mesa. No celular, responda ao convite.'],
+    ['A mesa garantida antes de sair de casa', 'O cliente escolhe o dia, o horário, o ambiente e quantas pessoas. A reserva chega na Frente de Loja, o restaurante confirma e ele é avisado no app.', 'Monte a reserva no celular e toque em Solicitar reserva. Depois, na faixa da loja, toque em Confirmar a reserva.'],
+    ['O cliente entra na mesa sozinho', 'Ele escaneia o QR da mesa e já está nela, sem o atendente digitar nada. O restaurante sabe quem sentou e convida para seguir.', 'Na faixa da loja, toque em Cliente escaneia o QR da mesa. No celular, responda ao convite.'],
     ['Garçom chamado sem levantar a mão', 'O chamado aparece na Frente de Loja com a mesa e o tempo correndo, até alguém atender. O total da mesa aparece ao vivo no celular.', 'No celular, toque em Chamar garçom. Na faixa da loja, toque em Atender.'],
     ['A conta, os pontos e a avaliação', 'O cliente pede a conta pelo celular. Com a comanda fechada, a visita gera pontos e ele recebe o convite para avaliar, pergunta por pergunta.', 'Lance um pedido pela faixa, peça a conta no celular, feche a comanda na faixa e dê as estrelas.']
   ];
@@ -28,7 +28,7 @@
     '<div class="zp-col"><div class="zp-dm"><p>' + ms('science') + 'Demonstração: o que a loja faz</p><div class="sl-lj"></div></div>' +
     '<div class="dt-ap"><div class="pf-tela" role="application" aria-label="Celular de demonstração com o VUCA Food no salão"><div class="pf-cx"></div></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
-    '<p class="dt-nota">Casa, cliente, mesa, produtos, preços e pontos são de demonstração. O celular segue o app VUCA Food, com a cor desta página. A faixa tracejada faz o papel da Frente de Loja: lá, a reserva, o chamado e a conta aparecem nas telas de Reservas e do mapa de mesas. As telas de conta pedida e de pontos ganhos foram montadas para a demonstração, e a avaliação aqui tem 3 perguntas; a casa define as dela. Para pedir pelo celular, veja a página Pedir na mesa.</p></div>';
+    '<p class="dt-nota">Casa, cliente, mesa, produtos, preços e pontos são de demonstração. O celular segue o app VUCA Food, com a cor desta página. A faixa tracejada faz o papel da Frente de Loja: lá, a reserva, o chamado e a conta aparecem nas telas de Reservas e do mapa de mesas. As telas de conta pedida e de pontos ganhos foram montadas para a demonstração, e a avaliação aqui tem 3 perguntas; o restaurante define as dele. Para pedir pelo celular, veja a página Pedir na mesa.</p></div>';
   var cx = raiz.querySelector('.pf-cx'), lj = raiz.querySelector('.sl-lj');
   function aviso(t) { st.aviso = t; clearTimeout(tAv); tAv = setTimeout(function () { st.aviso = ''; var a = cx.querySelector('.sl-av'); if (a) a.classList.remove('on'); }, 3400); }
   function avLoja(t) { st.lj = t; clearTimeout(tLj); tLj = setTimeout(function () { st.lj = ''; loja(); }, 4200); }
@@ -56,12 +56,12 @@
     var c = st.res === 'conf';
     return topo('Reservar mesa') + '<div class="pf-sc sl-sc" data-sc>' + cab +
       '<div class="sl-tr"><p>' + ms('event_available') + 'Você tem 1 reserva</p><div>' + lgo + '<span><b>Sua Casa</b><small>' + quando() + ' · ' + st.pes + (st.pes === 1 ? ' pessoa' : ' pessoas') + '</small></span></div></div>' +
-      '<div class="sl-ok"><i class="' + (c ? 'c' : '') + '">' + ms('check') + '</i><h5>' + (c ? 'Reserva confirmada!' : 'Reserva enviada!') + '</h5><p>' + quando() + ' · ' + st.pes + (st.pes === 1 ? ' pessoa' : ' pessoas') + ' · ' + AMB[st.amb] + ' · Sua Casa</p><small class="' + (c ? 'c' : '') + '">' + (c ? 'A casa confirmou. É só chegar no horário.' : 'Aguardando a confirmação da casa') + '</small></div>' +
+      '<div class="sl-ok"><i class="' + (c ? 'c' : '') + '">' + ms('check') + '</i><h5>' + (c ? 'Reserva confirmada!' : 'Reserva enviada!') + '</h5><p>' + quando() + ' · ' + st.pes + (st.pes === 1 ? ' pessoa' : ' pessoas') + ' · ' + AMB[st.amb] + ' · Sua Casa</p><small class="' + (c ? 'c' : '') + '">' + (c ? 'O restaurante confirmou. É só chegar no horário.' : 'Aguardando a confirmação do restaurante') + '</small></div>' +
       '<button class="sl-sec" data-fora>Ver perfil do restaurante</button><button class="sl-lk" data-canc>Cancelar reserva</button></div>';
   }
   function mesa() {
     var t = total(), h = '';
-    if (st.conv) h = '<div class="pf-veu"><div class="pf-sh sl-sh"><span class="sl-vm">' + ms('check') + 'Você está na Mesa 16</span><div class="sl-cv"><small>' + ms('redeem') + 'PRESENTES E OFERTAS DA CASA</small><div>' + lgo + '<b>Siga a Sua Casa e ganhe primeiro</b></div><p>Quem segue recebe antes de todo mundo os presentes, as ofertas e as novidades da casa.</p></div><button class="sl-pri" data-segue="1">+ Seguir Sua Casa</button><button class="sl-lk n" data-segue="0">Agora não</button></div></div>';
+    if (st.conv) h = '<div class="pf-veu"><div class="pf-sh sl-sh"><span class="sl-vm">' + ms('check') + 'Você está na Mesa 16</span><div class="sl-cv"><small>' + ms('redeem') + 'PRESENTES E OFERTAS DA CASA</small><div>' + lgo + '<b>Siga a Sua Casa e ganhe primeiro</b></div><p>Quem segue recebe antes de todo mundo os presentes, as ofertas e as novidades do restaurante.</p></div><button class="sl-pri" data-segue="1">+ Seguir Sua Casa</button><button class="sl-lk n" data-segue="0">Agora não</button></div></div>';
     else if (st.sheet === 'gar') h = '<div class="pf-veu" data-fx><div class="pf-sh sl-sh"><h5>Chamar garçom</h5><button class="pf-x" data-fx aria-label="Fechar">' + ms('close') + '</button><p>O garçom recebe o aviso na Mesa 16.</p><button class="sl-sec" data-chama>Chamar garçom</button><button class="sl-pri" data-conta>Pedir a conta</button></div></div>';
     else if (st.sheet === 'garok' || st.sheet === 'contaok') h = '<div class="pf-veu" data-fx><div class="pf-sh sl-sh c"><h5>Chamar garçom</h5><button class="pf-x" data-fx aria-label="Fechar">' + ms('close') + '</button><b>' + (st.sheet === 'garok' ? 'Garçom chamado!' : 'Conta pedida!') + '</b><p>' + (st.sheet === 'garok' ? 'Aguarde, ele virá em breve.' : 'Aguarde, o garçom leva a conta até a mesa.') + '</p><button class="sl-pri" data-fx>Fechar</button></div></div>';
     else if (st.sheet === 'com') h = '<div class="pf-veu" data-fx><div class="pf-sh sl-sh"><h5>Comanda · Mesa 16</h5><button class="pf-x" data-fx aria-label="Fechar">' + ms('close') + '</button>' + (st.itens.length ? st.itens.map(function (i) { return '<div class="sl-it"><span>1x ' + CARD[i][0] + '</span><b>' + R(CARD[i][1]) + '</b></div>'; }).join('') + '<div class="sl-it t"><span>Total parcial</span><b>' + R(t) + '</b></div>' : '<p>Nenhum pedido na mesa ainda.</p>') + '</div></div>';
@@ -116,7 +116,7 @@
     else if ('ir' in d) { st.v = d.ir; guarda = false; }
     else if ('sol' in d) { st.v = 'env'; st.res = 'env'; guarda = false; avLoja('Reserva nova em Reservas: Cliente Exemplo, ' + st.pes + (st.pes === 1 ? ' pessoa' : ' pessoas') + ', a confirmar.'); }
     else if ('canc' in d) { st.res = ''; st.v = 'res'; guarda = false; aviso('Reserva cancelada.'); }
-    else if ('confres' in d) { st.res = 'conf'; st.fez.res = 1; aviso('A casa confirmou a sua reserva.'); }
+    else if ('confres' in d) { st.res = 'conf'; st.fez.res = 1; aviso('O restaurante confirmou a sua reserva.'); }
     else if ('qr' in d) { st.v = 'mesa'; st.conv = true; st.fez.res = 1; guarda = false; avLoja('A Mesa 16 ficou ocupada no mapa, com o nome do cliente.'); }
     else if ('segue' in d) { st.conv = false; st.seguiu = d.segue === '1'; st.fez.mesa = 1; if (st.seguiu) aviso('Você segue a Sua Casa.'); }
     else if ('gar' in d) { if (st.cham || st.conta) aviso('A loja já recebeu o aviso. Na faixa da loja, toque para atender.'); else st.sheet = 'gar'; }

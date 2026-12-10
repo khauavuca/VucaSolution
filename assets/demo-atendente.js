@@ -4,8 +4,8 @@
   if (!raiz) return;
   var PASSOS = [
     ['Responde na hora o que sempre perguntam', 'Horário e endereço vêm do cadastro da unidade. Para o pedido, o atendente informa a etapa registrada no VUCA, sem chutar previsão.', 'No celular, toque em Abre até que horas? e em Cadê meu pedido?'],
-    ['Com a cara da casa', 'O atendente tem nome próprio, e a casa escolhe o tom (formal, feliz ou brincalhão) e o uso de emojis (não usar, moderado ou sempre).', 'Na faixa tracejada, troque o Tom e os Emojis e faça uma pergunta de novo.'],
-    ['Pedido pela conversa segue a sua regra', 'Quando o cliente tenta pedir pela conversa, a casa decide: só pelo link, insistir no link e chamar alguém na 3ª tentativa, na 2ª, ou sempre chamar alguém.', 'Toque em Quero pedir mais de uma vez. Depois troque a regra e repita.'],
+    ['Com a cara do restaurante', 'O atendente tem nome próprio, e o restaurante escolhe o tom (formal, feliz ou brincalhão) e o uso de emojis (não usar, moderado ou sempre).', 'Na faixa tracejada, troque o Tom e os Emojis e faça uma pergunta de novo.'],
+    ['Pedido pela conversa segue a sua regra', 'Quando o cliente tenta pedir pela conversa, o restaurante decide: só pelo link, insistir no link e chamar alguém na 3ª tentativa, na 2ª, ou sempre chamar alguém.', 'Toque em Quero pedir mais de uma vez. Depois troque a regra e repita.'],
     ['Reclamação vai para uma pessoa', 'Em reclamação, ou quando o cliente pede uma pessoa, a IA pausa e a conversa fica marcada com o selo Humano até a equipe reativar.', 'Toque em Meu pedido veio errado.']
   ];
   /* v127: no celular os ajustes abrem dentro do próprio celular da demonstração, para não precisar rolar a página entre ajustar e perguntar */
@@ -36,7 +36,7 @@
   }
   raiz.classList.add('zp'); raiz.classList.add('atd');
   raiz.innerHTML =
-    '<div class="zp-col"><div class="zp-dm"><p>' + ms('science') + 'Demonstração: como a casa configurou</p><div class="at-cf"></div></div>' +
+    '<div class="zp-col"><div class="zp-dm"><p>' + ms('science') + 'Demonstração: como o restaurante configurou</p><div class="at-cf"></div></div>' +
     '<div class="dt-ap"><div class="zp-tela" role="application" aria-label="Conversa de demonstração com o atendente"><div class="zp-cx"></div></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
     '<p class="dt-nota">Esta é uma conversa de exemplo, com respostas prontas: não é a IA respondendo, e as frases do atendente de verdade mudam a cada conversa. As opções de tom, emojis e pedido pela conversa são as que existem na configuração do VUCA Atendente; a tela de configuração e o simulador do sistema não estão reproduzidos aqui. Nome, endereço, horário e pedido são de demonstração. Nenhuma mensagem é enviada.</p></div>';
@@ -50,7 +50,7 @@
         var nv = novo && k >= st.msgs.length - novo ? ' nv' : '';
         return m.t === 's' ? '<p class="at-sis' + nv + '">' + ms('support_agent') + m.x + '</p>' : '<div class="zp-m at-' + m.t + nv + '"><span>' + m.x + '</span>' + (m.bt ? '<b class="at-bt">' + ms('menu_book') + 'Ver cardápio</b>' : '') + '<small>' + m.h + '</small></div>';
       }).join('') + (st.hum ? '<button class="at-re" data-reativa>' + ms('restart_alt') + 'Demonstração: a equipe reativa a IA</button>' : '') : '<p class="zp-vz">' + ms('chat') + 'Nenhuma mensagem ainda.<br>Toque em uma pergunta abaixo para o cliente começar a conversa.</p>') + '</div>' +
-      '<div class="at-pg"><small>O cliente escreve:</small><div>' + PERG.map(function (p) { return '<button data-perg="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div></div>' + (st.aj ? '<button class="zp-veu" data-ajx aria-label="Fechar ajustes"></button><div class="zp-fl at-fl"><h6>Como a casa configurou<button data-ajx aria-label="Fechar">' + ms('close') + '</button></h6><div class="at-cf">' + cfH + '</div><button class="at-ok" data-ajx>Pronto, voltar para a conversa</button></div>' : '') + '<div class="zp-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
+      '<div class="at-pg"><small>O cliente escreve:</small><div>' + PERG.map(function (p) { return '<button data-perg="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div></div>' + (st.aj ? '<button class="zp-veu" data-ajx aria-label="Fechar ajustes"></button><div class="zp-fl at-fl"><h6>Como o restaurante configurou<button data-ajx aria-label="Fechar">' + ms('close') + '</button></h6><div class="at-cf">' + cfH + '</div><button class="at-ok" data-ajx>Pronto, voltar para a conversa</button></div>' : '') + '<div class="zp-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     var sc = cx.querySelector('[data-sc]'); sc.scrollTop = sc.scrollHeight;
     var f = st.fez, cur = !(f.hora && f.onde) ? 0 : !f.cara ? 1 : !f.ped ? 2 : 3, fim = cur === 3 && f.hum;
     [].forEach.call(raiz.querySelectorAll('[data-passo]'), function (li, i) { li.className = (i < cur || fim ? 'ok ' : '') + (i === (st.ver === null ? cur : st.ver) ? 'on' : ''); });

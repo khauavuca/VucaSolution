@@ -147,7 +147,7 @@
   var tA;
   function aviso(t) { st.aviso = t; var e = q('.cc-av'); if (e) { e.textContent = t; e.classList.add('on'); } clearTimeout(tA); tA = setTimeout(function () { st.aviso = ''; var x = q('.cc-av'); if (x) x.classList.remove('on'); }, 2400); }
   function ir(v) { st.v = v; st.jan = null; st.menu = null; st.aviso = ''; mostra(); }
-  var INFO = { fat: 'Na casa, mostra o faturamento dos cartões', blo: 'Na casa, lista os clientes bloqueados, como menores de 18', ide: 'Na casa, lê o cartão ou a pulseira pelo identificador físico' };
+  var INFO = { fat: 'No restaurante, mostra o faturamento dos cartões', blo: 'No restaurante, lista os clientes bloqueados, como menores de 18', ide: 'No restaurante, lê o cartão ou a pulseira pelo identificador físico' };
 
   raiz.addEventListener('input', function (e) {
     var d = e.target.dataset;
@@ -170,7 +170,7 @@
     if (d.mab !== undefined) { st.mab = d.mab; return mostra(); }
     if (d.volta !== undefined) return ir('lista');
     if (d.info !== undefined) return aviso(INFO[d.info]);
-    if (d.qr !== undefined) return aviso('Na casa, abre o QR para o cliente se cadastrar pelo celular');
+    if (d.qr !== undefined) return aviso('No restaurante, abre o QR para o cliente se cadastrar pelo celular');
     if (d.aba !== undefined) { st.aba = +d.aba; st.menu = null; return mostra(); }
     if (d.acoes !== undefined) { st.menu = st.menu === +d.acoes ? null : +d.acoes; return mostra(); }
     if (d.pedir !== undefined) { st.c = acha(d.pedir); st.car = {}; st.cat = ''; st.busca = ''; st.pag = false; st.mab = 'prod'; return ir('comanda'); }

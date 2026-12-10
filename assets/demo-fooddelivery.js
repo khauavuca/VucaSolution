@@ -3,9 +3,9 @@
   var raiz = document.querySelector('.dt[data-demo="fooddelivery"]');
   if (!raiz) return;
   var PASSOS = [
-    ['Entrega ou retirada, com a taxa do bairro', 'O cliente escolhe entre Entregar em casa e Retirar na loja, que é grátis. No endereço, só aparecem os bairros onde a casa entrega, e o total já soma a taxa do bairro.', 'Toque em Fazer pedido, adicione o endereço e toque em Continuar.'],
+    ['Entrega ou retirada, com a taxa do bairro', 'O cliente escolhe entre Entregar em casa e Retirar na loja, que é grátis. No endereço, só aparecem os bairros onde o restaurante entrega, e o total já soma a taxa do bairro.', 'Toque em Fazer pedido, adicione o endereço e toque em Continuar.'],
     ['Paga online ou na entrega', 'Online, o cliente paga com Pix ou com um cartão salvo na conta. Na entrega, paga para o motoboy: cartão, dinheiro, Pix ou vale-refeição.', 'Escolha uma forma de pagamento e toque em Continuar.'],
-    ['Pontos e cupom na revisão', 'A revisão mostra o saldo de pontos do cliente na casa e quantos pontos o pedido rende. Cupom de desconto, CPF na nota e recado para a loja ficam ali.', 'Toque em Confirmar pedido e depois em Fazer pedido.'],
+    ['Pontos e cupom na revisão', 'A revisão mostra o saldo de pontos do cliente no restaurante e quantos pontos o pedido rende. Cupom de desconto, CPF na nota e recado para a loja ficam ali.', 'Toque em Confirmar pedido e depois em Fazer pedido.'],
     ['O cliente acompanha, a loja trabalha no quadro', 'O pedido chega no quadro do Delivery, com origem Vuca Food. A cada etapa que a loja avança, a tela do cliente acende: confirmação, em produção, entregador e a caminho.', 'Na faixa tracejada, faça a loja aceitar e avançar o pedido até a entrega.']
   ];
   var ms = function (i) { return '<span class="ms f">' + i + '</span>'; };
@@ -34,7 +34,7 @@
     '<div class="zp-col"><div class="zp-dm"><p>' + ms('science') + 'Demonstração: o que a loja faz no quadro</p><div class="fd-lj"></div></div>' +
     '<div class="dt-ap"><div class="pf-tela" role="application" aria-label="Celular de demonstração com o pedido de delivery"><div class="pf-cx"></div></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
-    '<p class="dt-nota">Casa, produtos, preços, bairros, taxas, pontos e cupom são de demonstração. As telas seguem o pedido de delivery no app VUCA Food, simplificadas e com a cor da casa trocada para a desta página. O endereço aqui é escolhido em dois toques; no app, o cliente preenche rua, número e complemento. A faixa tracejada faz o papel da loja, que no sistema avança o pedido no quadro do Delivery. Nenhum pedido ou pagamento é feito.</p></div>';
+    '<p class="dt-nota">Casa, produtos, preços, bairros, taxas, pontos e cupom são de demonstração. As telas seguem o pedido de delivery no app VUCA Food, simplificadas e com a cor do restaurante trocada para a desta página. O endereço aqui é escolhido em dois toques; no app, o cliente preenche rua, número e complemento. A faixa tracejada faz o papel da loja, que no sistema avança o pedido no quadro do Delivery. Nenhum pedido ou pagamento é feito.</p></div>';
   var cx = raiz.querySelector('.pf-cx'), lj = raiz.querySelector('.fd-lj'), tAv;
   function aviso(t) { st.aviso = t; clearTimeout(tAv); tAv = setTimeout(function () { st.aviso = ''; var a = cx.querySelector('.cd-av'); if (a) a.classList.remove('on'); }, 3200); }
 
@@ -51,7 +51,7 @@
       '<button class="fd-op' + (st.tipo === 'casa' ? ' on' : '') + '" data-tipo="casa"><i></i><span><b>Entregar em casa</b><small>' + (st.end ? 'Hoje, 35 min' : '') + '</small></span><em>' + (st.end ? R(st.end[1]) : 'Endereço não informado') + '</em></button>' +
       '<button class="fd-op' + (st.tipo === 'loja' ? ' on' : '') + '" data-tipo="loja"><i></i><span><b>Retirar na loja</b><small>Hoje, 20 min</small></span><em class="g">Grátis</em></button></div></div>' +
       pe('Total com a entrega', sub() + taxa(), 'Continuar', st.tipo === 'loja' || st.end, 'ir="pag"');
-    if (st.endF) h += '<div class="pf-veu" data-fxe><div class="pf-sh fd-sh"><h5>Endereço de entrega</h5><button class="pf-x" data-fxe aria-label="Fechar">' + ms('close') + '</button><small>TIPO</small><div class="fd-ch">' + ['Casa', 'Trabalho', 'Hospedagem'].map(function (x) { return '<button class="' + (st.endF.tipo === x ? 'on' : '') + '" data-et="' + x + '">' + x + '</button>'; }).join('') + '</div><small>BAIRRO (só onde a casa entrega)</small><div class="fd-ch">' + BAIRROS.map(function (b, k) { return '<button class="' + (st.endF.b === k ? 'on' : '') + '" data-eb="' + k + '">' + b[0] + ' · ' + R(b[1]) + '</button>'; }).join('') + '</div><small>RUA E NÚMERO</small><p class="fd-cp">Rua Exemplo, 100</p><button class="fd-sv' + (st.endF.b === null ? ' of' : '') + '" data-esalva>Salvar endereço</button></div></div>';
+    if (st.endF) h += '<div class="pf-veu" data-fxe><div class="pf-sh fd-sh"><h5>Endereço de entrega</h5><button class="pf-x" data-fxe aria-label="Fechar">' + ms('close') + '</button><small>TIPO</small><div class="fd-ch">' + ['Casa', 'Trabalho', 'Hospedagem'].map(function (x) { return '<button class="' + (st.endF.tipo === x ? 'on' : '') + '" data-et="' + x + '">' + x + '</button>'; }).join('') + '</div><small>BAIRRO (só onde o restaurante entrega)</small><div class="fd-ch">' + BAIRROS.map(function (b, k) { return '<button class="' + (st.endF.b === k ? 'on' : '') + '" data-eb="' + k + '">' + b[0] + ' · ' + R(b[1]) + '</button>'; }).join('') + '</div><small>RUA E NÚMERO</small><p class="fd-cp">Rua Exemplo, 100</p><button class="fd-sv' + (st.endF.b === null ? ' of' : '') + '" data-esalva>Salvar endereço</button></div></div>';
     return h;
   }
   function pagamento() {
@@ -76,14 +76,14 @@
   function acompanha() {
     var e = st.etapa, fim = e >= 4, l = IT.filter(function (i) { return st.q[i.id]; });
     var tit = fim ? 'Pedido entregue' : e < 0 ? 'Aguardando confirmação' : ['Em produção', 'Aguardando entregador', 'A caminho', 'A caminho'][Math.min(e, 2)];
-    var subt = fim ? 'Bom apetite! ' + pts() + ' pontos entraram no seu saldo.' : e < 0 ? 'Aguardando confirmação do restaurante. Hoje, 19h56 · ' + l.length + ' itens' : e === 0 ? 'A casa aceitou e está preparando o seu pedido.' : e === 1 ? 'Seu pedido ficou pronto e espera o entregador.' : 'O entregador saiu com o seu pedido.';
+    var subt = fim ? 'Bom apetite! ' + pts() + ' pontos entraram no seu saldo.' : e < 0 ? 'Aguardando confirmação do restaurante. Hoje, 19h56 · ' + l.length + ' itens' : e === 0 ? 'O restaurante aceitou e está preparando o seu pedido.' : e === 1 ? 'Seu pedido ficou pronto e espera o entregador.' : 'O entregador saiu com o seu pedido.';
     var at = e < 0 ? 0 : Math.min(e + 1, 3);
     return '<div class="pf-top"><button data-nao="Na demonstração, o pedido fica nesta tela." aria-label="Voltar">' + ms('chevron_left') + '</button><b>Pedido delivery</b><button aria-label="Vídeos" data-nao="O cardápio em vídeo está na página do Cardápio digital.">' + ms('play_arrow') + '</button><button aria-label="Menu" data-nao="Menu do app.">' + ms('menu') + '</button></div>' +
       '<div class="pf-sc fd-sc fd-ac" data-sc>' + casa('Burger · Aberto agora') +
       '<div class="fd-stt' + (fim ? ' fim' : '') + '"><div class="t">' + ms(fim ? 'check_circle' : 'schedule') + '<span><b>' + tit + '</b><small>' + subt + '</small></span></div><div class="lt">' + ET.map(function (x, k) { return '<span class="' + (fim || k < at ? 'f' : k === at ? 'on' : '') + '"><i></i>' + x + '</span>'; }).join('') + '</div></div>' +
       '<div class="pf-bl">' + l.map(function (i) { return '<div class="pf-it">' + foto(i) + '<span><b>' + i.nome + '</b><small class="fd-un">' + st.q[i.id] + '× ' + R(i.preco) + '</small></span><em class="fd-vl">' + R(i.preco * st.q[i.id]) + '</em></div>'; }).join('') + (st.tipo === 'casa' ? '<p class="fd-ln">Entrega<b>' + R(taxa()) + '</b></p>' : '') + (st.cupom ? '<p class="fd-ln">Cupom<b>− R$ 5,00</b></p>' : '') + '<p class="fd-ln tt">Total<b>' + R(total()) + '</b></p></div>' +
       '<div class="pf-bl fd-rv"><small>' + (st.tipo === 'casa' ? 'ENTREGA EM' : 'RETIRADA EM') + '</small><div>' + ms('location_on') + '<span><b>' + (st.tipo === 'casa' ? 'Rua Exemplo, 100' : 'Sua Casa') + '</b><i>' + (st.tipo === 'casa' ? st.end[0] : 'Retire no balcão') + '</i></span></div><small>PAGAMENTO</small><div>' + ms('credit_card') + '<span><b>' + pgNome() + '</b><i>' + (pgOnline() ? 'Pago online' : 'Na entrega') + '</i></span></div></div>' +
-      '<button class="pf-mais fd-fl" data-nao="No app, abre o WhatsApp da casa.">' + ms('chat') + 'Falar com o restaurante</button></div>';
+      '<button class="pf-mais fd-fl" data-nao="No app, abre o WhatsApp do restaurante.">' + ms('chat') + 'Falar com o restaurante</button></div>';
   }
   function mostra(guarda) {
     var sc = cx.querySelector('[data-sc]'), y = guarda && sc ? sc.scrollTop : 0;
@@ -113,7 +113,7 @@
     else if ('cupom' in d) { st.cupom = !st.cupom; if (st.cupom) aviso('Cupom de exemplo aplicado. No app, o cliente digita o código e toca em Aplicar.'); }
     else if ('conf' in d) st.conf = true;
     else if ('fxc' in d) { if (e.target.closest('.pf-sh') && !e.target.closest('.pf-x') && !t.classList.contains('fd-al')) return; st.conf = false; }
-    else if ('envia' in d) { st.v = 'ac'; st.conf = false; st.etapa = -1; st.fez.env = 1; guarda = false; aviso('Pedido enviado! Ele chegou no quadro do Delivery da casa.'); }
+    else if ('envia' in d) { st.v = 'ac'; st.conf = false; st.etapa = -1; st.fez.env = 1; guarda = false; aviso('Pedido enviado! Ele chegou no quadro do Delivery do restaurante.'); }
     else if ('loja' in d) {
       var k = +d.loja;
       if (st.v !== 'ac') aviso('Primeiro o cliente precisa fazer o pedido no celular.');

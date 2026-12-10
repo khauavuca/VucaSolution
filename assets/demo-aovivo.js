@@ -4,7 +4,7 @@
   if (!raiz) return;
   var PASSOS = [
     ['Quanto já entrou hoje, por canal', 'A tela Ao vivo mostra o que já foi recebido, o que está lançado e ainda não foi pago e o total do dia. Compara com a média do mesmo dia da semana e projeta em quanto o dia fecha.', 'Toque em Delivery, Salão ou Balcão para ver um canal só.'],
-    ['Vendas contra o período anterior', 'Hoje, ontem, 7 dias ou o mês, sempre comparado com o período anterior: faturamento por dia, pedidos, ticket médio, delivery cancelado, meta do mês e o horário em que a casa mais vende.', 'Toque em Vendas, embaixo, e troque o período.'],
+    ['Vendas contra o período anterior', 'Hoje, ontem, 7 dias ou o mês, sempre comparado com o período anterior: faturamento por dia, pedidos, ticket médio, delivery cancelado, meta do mês e o horário em que o restaurante mais vende.', 'Toque em Vendas, embaixo, e troque o período.'],
     ['As contas da semana, dia a dia', 'Em Despesas, o que vence hoje e nos próximos 7 dias, o maior dia de vencimento e uma frase que o app escreve sobre a semana.', 'Toque em Despesas e depois em Vencidas.'],
     ['O ranking dos garçons', 'Em Equipe, quem tem o maior ticket por cliente, quem mais pede avaliação e o ranking por vendas, ticket médio, nota ou avaliações.', 'Toque em Equipe e troque o ranking para Ticket médio ou Nota.'],
     ['O que pede atenção em cada área', 'Em Gestão, um cartão por área (financeiro, CRM, avaliações, checklist, RH e estoque), cada um com o seu alerta.', 'Toque em Gestão e abra Avaliações.']

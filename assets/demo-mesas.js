@@ -33,7 +33,7 @@
   var GARCOM = 'Garçom 1';
   var FORMAS = [['Dinheiro', 'payments'], ['Crédito', 'credit_card'], ['Débito', 'credit_card'], ['Pix', 'qr_code_2']];
   var PASSOS = [
-    ['O salão inteiro numa tela', 'Cada mesa mostra o status pela cor, há quanto tempo está aberta e o nome do cliente. O cifrão marca pagamento parcial, e o relógio marca a mesa parada há mais tempo que a casa definiu.', 'Toque na mesa 5, que está livre.'],
+    ['O salão inteiro numa tela', 'Cada mesa mostra o status pela cor, há quanto tempo está aberta e o nome do cliente. O cifrão marca pagamento parcial, e o relógio marca a mesa parada há mais tempo que o restaurante definiu.', 'Toque na mesa 5, que está livre.'],
     ['Achar a mesa na hora', 'O filtro deixa na tela só as mesas ocupadas e fechando, as áreas separam o salão e a busca acha a mesa pelo número.', 'Ligue o filtro, abra as áreas ou digite um número na busca.'],
     ['Lançar o pedido', 'O garçom acha o produto pelo código ou pela categoria e envia. Cada item entra na comanda com a hora e o nome de quem lançou, e sai na cozinha.', 'Toque nos produtos e depois em Enviar para cozinha.'],
     ['Imprimir a parcial', 'A mesa quer conferir antes de pedir a conta? A pré-conta sai na impressora, e a mesa continua aberta.', 'Toque em Imprimir parcial.'],
@@ -71,7 +71,7 @@
         '<div class="fm-bar"><h6>Mesas</h6><button class="fm-tg" data-filtro><i></i>Ocupado e Fechando</button><label>' + ms('print') + '<input data-f3 placeholder="imprimir/fechar (F3)" inputmode="numeric" maxlength="2"></label><label>' + ms('search') + '<input data-f4 placeholder="buscar (F4)" inputmode="numeric" maxlength="2"></label></div>' +
         '<button class="fm-ar" data-areas></button><div class="fm-gr"></div></div>' +
       '<div class="fm-pg" data-v="1"><div class="fm-ch"></div>' +
-        '<div class="fm-vf"><i>' + ms('redeem', 1) + '</i><div><b>CLIENTE AINDA NÃO É VUCAFOOD</b><small>Cadastre no VucaFood e participe dos benefícios da casa</small></div><button data-qr>QR de cadastro →</button></div>' +
+        '<div class="fm-vf"><i>' + ms('redeem', 1) + '</i><div><b>CLIENTE AINDA NÃO É VUCAFOOD</b><small>Cadastre no VucaFood e participe dos benefícios do restaurante</small></div><button data-qr>QR de cadastro →</button></div>' +
         // celular: as três colunas viram abas
         '<div class="fm-abas"><button data-aba="prod">' + ms('restaurant_menu') + 'Cardápio</button><button data-aba="car">' + ms('shopping_cart') + 'Pedido<span class="n" data-ncar></span></button><button data-aba="com">' + ms('receipt_long') + 'Comanda</button></div>' +
         '<div class="fm-co fm-c1">' + ms('search') + '<input class="fm-bus" data-cod placeholder="digite o código do produto (F4)"><div class="fm-cats"></div><div class="fm-prs"></div></div>' +

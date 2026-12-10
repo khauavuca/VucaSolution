@@ -26,11 +26,11 @@
   var TEMAS = ['Atendimento', 'Comida', 'Ambiente'];
   var MESA = 'Mesa 7';
   var PASSOS = [
-    ['Lê o QR e entra na mesa', 'O cliente aponta a câmera para o QR e já está na mesa, sem o atendente digitar nada. Quem não tem conta cria na hora, só com o celular, e a casa já sabe quem está na mesa. O convite para seguir a casa é opcional.', 'Toque em Seguir ou em Agora não.'],
+    ['Lê o QR e entra na mesa', 'O cliente aponta a câmera para o QR e já está na mesa, sem o atendente digitar nada. Quem não tem conta cria na hora, só com o celular, e o restaurante já sabe quem está na mesa. O convite para seguir o restaurante é opcional.', 'Toque em Seguir ou em Agora não.'],
     ['Pede pelo cardápio da mesa', 'É o cardápio do salão, com os preços do salão e a busca. Em cada produto, a observação para a cozinha.', 'Toque num produto e depois em Adicionar.'],
     ['Envia direto para a cozinha', 'O carrinho pergunta onde o cliente está, e o local sai impresso na comanda. O pedido entra na comanda da mesa e vai para a impressora da categoria ou para a tela da cozinha.', 'Abra o carrinho, toque em Enviar pedido e confirme.'],
     ['Acompanha a comanda ao vivo', 'Tudo o que a mesa já pediu e o total parcial, com a taxa de serviço. Os amigos entram pelo convite, cada um no seu celular, e pedem na mesma conta.', 'Toque em Comanda.'],
-    ['Chama o garçom pelo celular', 'O chamado aparece no alto do mapa de mesas da Frente de Loja, com o tempo correndo até alguém atender. Na Retaguarda, a casa cadastra pedidos prontos, como copo com gelo.', 'Toque em Chamar garçom.'],
+    ['Chama o garçom pelo celular', 'O chamado aparece no alto do mapa de mesas da Frente de Loja, com o tempo correndo até alguém atender. Na Retaguarda, o restaurante cadastra pedidos prontos, como copo com gelo.', 'Toque em Chamar garçom.'],
     ['Pede a conta e avalia a visita', 'O caixa fecha a comanda e recebe como em qualquer mesa. Depois, o cliente recebe o convite para avaliar, com uma pergunta por vez, e a visita gera pontos para quem tem o celular validado.', 'Toque em Pedir a conta e depois em Avaliar a visita.']
   ];
   var st = { v: 'entra', prod: null, q: 1, pobs: '', car: {}, obs: {}, local: null, sub: null, conf: false, conta: [], busca: '', buscaOn: false, gar: null, chamou: false, pediuConta: false, viuCom: false, av: null, notas: [], avFim: false, segue: false, ver: null, log: ['Cliente Exemplo entrou na ' + MESA + ' pelo QR'] };
@@ -49,7 +49,7 @@
   raiz.innerHTML =
     '<div class="dt-ap"><div class="pf-tela" role="application" aria-label="Celular de demonstração com o Pedir na mesa"><div class="pf-cx"></div><div class="pf-av" data-aviso></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
-    '<div class="dt-coz"><small><span class="ms f">storefront</span>O que a casa recebeu</small><ul></ul></div>' +
+    '<div class="dt-coz"><small><span class="ms f">storefront</span>O que o restaurante recebeu</small><ul></ul></div>' +
     '<p class="dt-nota">Cardápio, preços, marca, mesa, locais e cliente são de demonstração. Nada é cobrado nem enviado.</p></div>';
 
   var cx = raiz.querySelector('.pf-cx'), tAv;
@@ -72,7 +72,7 @@
   }
   function entra() {
     return topo('Sua Casa') + '<div class="pf-sc"><div class="pf-perfil">' + logo + '<h5>Sua Casa</h5><span class="pf-ab">Aberto</span></div></div>' +
-      '<div class="pf-veu"><div class="pf-sh pm-ent"><span class="pm-ok">' + ms('check') + 'Você está na ' + MESA + '</span><div class="pm-seg"><small>' + ms('redeem') + 'PRESENTES E OFERTAS DA CASA</small><div>' + logo + '<b>Siga a Sua Casa e ganhe primeiro</b></div><p>Quem segue recebe antes de todo mundo os presentes, as ofertas e as novidades da casa.</p><span><i>' + ms('redeem') + 'Presentes</i><i>' + ms('confirmation_number') + 'Ofertas</i><i>' + ms('workspace_premium') + 'Só para quem segue</i></span></div><button class="pf-pri" data-seguir>+ Seguir Sua Casa</button><button class="pf-sec pm-nao" data-nao>Agora não</button></div></div>';
+      '<div class="pf-veu"><div class="pf-sh pm-ent"><span class="pm-ok">' + ms('check') + 'Você está na ' + MESA + '</span><div class="pm-seg"><small>' + ms('redeem') + 'PRESENTES E OFERTAS DA CASA</small><div>' + logo + '<b>Siga a Sua Casa e ganhe primeiro</b></div><p>Quem segue recebe antes de todo mundo os presentes, as ofertas e as novidades do restaurante.</p><span><i>' + ms('redeem') + 'Presentes</i><i>' + ms('confirmation_number') + 'Ofertas</i><i>' + ms('workspace_premium') + 'Só para quem segue</i></span></div><button class="pf-pri" data-seguir>+ Seguir Sua Casa</button><button class="pf-sec pm-nao" data-nao>Agora não</button></div></div>';
   }
   function home() {
     var n = qtd(st.car);
@@ -91,7 +91,7 @@
   }
   function prod() {
     var p = acha(st.prod);
-    return '<div class="pf-sc pf-pp"><div class="pf-ft">' + foto(p) + '<button data-volta aria-label="Voltar">' + ms('chevron_left') + '</button></div><div class="pf-pd"><h5>' + p.nome.toUpperCase() + '</h5><p>Aqui entra a descrição que a casa escreveu para este produto.</p><em>' + R(p.preco) + '</em><h6 class="pm-oh">Observações para a cozinha<small data-cont>' + st.pobs.length + '/140</small></h6><textarea class="pm-ot" data-pobs maxlength="140" placeholder="Ex.: sem gelo, por favor">' + esc(st.pobs) + '</textarea></div></div>' +
+    return '<div class="pf-sc pf-pp"><div class="pf-ft">' + foto(p) + '<button data-volta aria-label="Voltar">' + ms('chevron_left') + '</button></div><div class="pf-pd"><h5>' + p.nome.toUpperCase() + '</h5><p>Aqui entra a descrição que o restaurante escreveu para este produto.</p><em>' + R(p.preco) + '</em><h6 class="pm-oh">Observações para a cozinha<small data-cont>' + st.pobs.length + '/140</small></h6><textarea class="pm-ot" data-pobs maxlength="140" placeholder="Ex.: sem gelo, por favor">' + esc(st.pobs) + '</textarea></div></div>' +
       '<div class="pf-add"><span><button data-q="-1">−</button><b>' + st.q + '</b><button data-q="1">+</button></span><button class="pf-ad" data-add><span>Adicionar</span><b>' + R(p.preco * st.q) + '</b></button></div>';
   }
   function car() {
@@ -114,7 +114,7 @@
   }
   function avalia() {
     var cab = '<div class="pm-ah">' + logo + '<span><b>SUA CASA</b><small>Visita ao salão · ' + MESA + '</small></span><button class="pf-x" data-home>' + ms('close') + '</button></div>';
-    if (st.avFim) return topo('Experiências') + '<div class="pf-sc pm-avl">' + cab + '<div class="pm-fe"><b>Obrigado pela avaliação!</b><p>As notas já estão com a casa.</p></div><button class="pf-pri" data-home>Fechar</button></div>';
+    if (st.avFim) return topo('Experiências') + '<div class="pf-sc pm-avl">' + cab + '<div class="pm-fe"><b>Obrigado pela avaliação!</b><p>As notas já estão com o restaurante.</p></div><button class="pf-pri" data-home>Fechar</button></div>';
     var n = st.notas[st.av] || 0;
     return topo('Experiências') + '<div class="pf-sc pm-avl">' + cab + '<div class="pm-pas">' + TEMAS.map(function (t, i) { return (i ? '<s></s>' : '') + '<i class="' + (i === st.av ? 'on' : '') + '">' + (i + 1) + '</i>'; }).join('') + '</div><small>PERGUNTA ' + (st.av + 1) + ' DE ' + TEMAS.length + '</small><h5>' + TEMAS[st.av] + '</h5><div class="pm-st">' + [1, 2, 3, 4, 5].map(function (i) { return '<button class="' + (i <= n ? 'on' : '') + '" data-nota="' + i + '">' + ms('star') + '</button>'; }).join('') + '</div><p>Toque nas estrelas</p><button class="pf-pri" data-prox' + (n ? '' : ' disabled') + '>' + (st.av === TEMAS.length - 1 ? 'Enviar' : 'Próxima') + '</button></div>';
   }
@@ -140,7 +140,7 @@
     var t = e.target.closest('button,[data-passo],[data-fgar]'); if (!t || !raiz.contains(t)) return;
     var d = t.dataset;
     if ('passo' in d) { st.ver = +d.passo; painel(); return; }
-    if ('seguir' in d) { st.segue = true; L2('Cliente Exemplo passou a seguir a casa'); ir('home'); aviso('Você segue a Sua Casa.'); }
+    if ('seguir' in d) { st.segue = true; L2('Cliente Exemplo passou a seguir o restaurante'); ir('home'); aviso('Você segue a Sua Casa.'); }
     else if ('nao' in d) ir('home');
     else if ('prod' in d) { st.prod = d.prod; st.q = 1; st.pobs = st.obs[d.prod] || ''; ir('prod'); }
     else if ('q' in d) { st.q = Math.max(1, Math.min(20, st.q + (+d.q))); mostra(); }
@@ -170,9 +170,9 @@
     else if ('prox' in d) { if (st.av < TEMAS.length - 1) { st.av++; mostra(); } else { st.avFim = true; L2('Avaliação da visita: ' + st.notas.join(', ') + ' estrelas'); mostra(); } }
     else if ('fgar' in d) { if (e.target.closest('.pf-sh') && !e.target.closest('.pf-x') && !t.matches('button')) return; st.gar = null; mostra(true); }
     else if ('galera' in d) aviso('No app, abre o convite para os amigos entrarem na mesma mesa.');
-    else if ('vid' in d) aviso('No app, abre o cardápio em vídeos da casa.');
+    else if ('vid' in d) aviso('No app, abre o cardápio em vídeos do restaurante.');
     else if ('menu' in d) aviso('No app, abre o menu do VUCA Food.');
-    else if ('sai' in d) aviso('No app, volta para a página da casa no VUCA Food.');
+    else if ('sai' in d) aviso('No app, volta para a página do restaurante no VUCA Food.');
     else if ('busca' in d) { st.buscaOn = !st.buscaOn; if (!st.buscaOn) st.busca = ''; mostra(true); if (st.buscaOn) cx.querySelector('[data-bi]').focus(); }
   });
   raiz.addEventListener('input', function (e) {

@@ -76,14 +76,14 @@
     var r = st.res;
     return topo(1) + '<div class="fl-cx"><div class="fl-fc"><button data-lista>' + ms('chevron_left') + 'Voltar</button><button class="sv' + (r.cel ? ' alvo' : '') + '" data-salvares>' + ms('check') + 'Salvar</button></div>' +
       '<div class="fl-fm"><small>AGENDAMENTO</small><div class="g"><label>Data *<span>' + DATA + ' 21:00</span></label><label>Duração *<span class="sel" data-dur role="button">' + (r.dur || 90) + ' minutos' + ms('expand_more') + '</span></label></div>' +
-      '<small>CLIENTE</small><div class="g"><label>Celular *<input data-rcel readonly placeholder="toque aqui" value="' + (r.cel || '') + '" aria-label="Celular"></label><label class="w2">Nome *<input data-rnome value="' + lim(r.nome || '') + '" maxlength="24" aria-label="Nome"></label><label>E-mail<span></span></label></div>' +
+      '<small>CLIENTE</small><div class="g"><label>Celular *<input' + (r.cel ? '' : ' class="alvo"') + ' data-rcel readonly placeholder="toque aqui" value="' + (r.cel || '') + '" aria-label="Celular"></label><label class="w2">Nome *<input data-rnome value="' + lim(r.nome || '') + '" maxlength="24" aria-label="Nome"></label><label>E-mail<span></span></label></div>' +
       '<small>DETALHES</small><div class="g"><label>Mesa<span class="sel">Selecione' + ms('expand_more') + '</span></label><label>Pessoas<span class="stp"><button data-rp="-1" aria-label="Menos">' + ms('remove') + '</button><b>' + (r.p || 4) + '</b><button data-rp="1" aria-label="Mais">' + ms('add') + '</button></span></label><label class="w2">Observações<input data-robs value="' + lim(r.obs || '') + '" maxlength="30" placeholder="ex.: aniversário" aria-label="Observações"></label></div></div></div>';
   }
   function janela() {
     if (st.jan === 'novo') {
       var n = st.novo;
       return '<div class="fl-fu"></div><div class="fl-jn"><h6>Novo Cliente</h6><button class="x" data-fj aria-label="Fechar"></button>' +
-        '<label>Número WhatsApp</label><input class="c1" data-zapnovo readonly placeholder="toque aqui" value="' + (n.zap || '') + '" aria-label="Número WhatsApp">' +
+        '<label>Número WhatsApp</label><input class="c1' + (n.zap ? '' : ' alvo') + '" data-zapnovo readonly placeholder="toque aqui" value="' + (n.zap || '') + '" aria-label="Número WhatsApp">' +
         '<label>Nome</label><input data-nome value="' + lim(n.nome || '') + '" maxlength="22" aria-label="Nome">' +
         '<div class="du"><div><label>Pessoas</label><span class="stp"><button data-np="-1" aria-label="Menos">' + ms('remove') + '</button><b>' + (n.qtd || 2) + '</b><button data-np="1" aria-label="Mais">' + ms('add') + '</button></span></div><div><label>Qtd. de Visitas</label><input readonly tabindex="-1" value="' + (n.zap ? '7' : '') + '" aria-label="Visitas"></div></div>' +
         '<button class="ck" data-pri><i class="' + (n.pri ? 'on' : '') + '">' + (n.pri ? ms('check') : '') + '</i>Prioritário</button><button class="sv' + (n.zap ? ' alvo' : '') + '" data-salva>salvar</button></div>';
@@ -109,7 +109,7 @@
   }
   var tA;
   function aviso(t) { st.aviso = t; var e = q('.fl-av'); if (e) { e.textContent = t; e.classList.add('on'); } clearTimeout(tA); tA = setTimeout(function () { st.aviso = ''; var x = q('.fl-av'); if (x) x.classList.remove('on'); }, 2400); }
-  var INFO = { pedido: 'Na casa, abre o cardápio para o cliente pedir ainda na fila', transf: 'Na casa, transfere o cliente da fila para outra comanda', zap: 'Na casa, abre a conversa com o cliente no WhatsApp' };
+  var INFO = { pedido: 'No restaurante, abre o cardápio para o cliente pedir ainda na fila', transf: 'No restaurante, transfere o cliente da fila para outra comanda', zap: 'No restaurante, abre a conversa com o cliente no WhatsApp' };
 
   raiz.addEventListener('input', function (e) {
     var d = e.target.dataset;
@@ -128,7 +128,7 @@
     if (d.fj !== undefined) { st.jan = null; return mostra(); }
     if (d.volta !== undefined) { if (st.v !== 'fila') { st.v = st.v === 'form' ? 'reservas' : 'fila'; st.jan = null; mostra(); } return; }
     if (d.info !== undefined) return aviso(INFO[d.info]);
-    if (d.qr !== undefined) return aviso('Na casa, abre o QR para o cliente entrar na fila pelo celular');
+    if (d.qr !== undefined) return aviso('No restaurante, abre o QR para o cliente entrar na fila pelo celular');
     if (d.exc !== undefined) return aviso(st.exc ? st.exc + ' cliente(s) saíram da fila hoje' : 'Ninguém saiu da fila ainda');
     if (d.add !== undefined) { st.jan = 'novo'; st.novo = { qtd: 2 }; st.sentar = null; st.aba = 'fila'; return mostra(); }
     if (d.zapnovo !== undefined) { if (!st.novo.zap) { st.novo.zap = '(00) 90000-0000'; st.novo.nome = 'Cliente Exemplo'; mostra(); aviso('Cliente já cadastrado: o nome veio sozinho'); } return; }

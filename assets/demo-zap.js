@@ -1,19 +1,19 @@
-/* VUCA Zap para mexer: o celular do cliente recebendo os avisos automáticos conforme o que acontece na casa (base 360x640, escala por --z). Textos de exemplo. */
+/* VUCA Zap para mexer: o celular do cliente recebendo os avisos automáticos conforme o que acontece no restaurante (base 360x640, escala por --z). Textos de exemplo. */
 (function () {
   var raiz = document.querySelector('.dt[data-demo="zap"]');
   if (!raiz) return;
   var PASSOS = [
-    ['Cada etapa da casa vira um aviso', 'O aviso sai sozinho, pelo WhatsApp da casa, na hora em que a etapa acontece no sistema. O primeiro é o de boas-vindas, com o link do cardápio e o da fila.', 'Em Salão, toque em Chegou na casa.'],
-    ['A fila anda sem ninguém ligar', 'Quando a mesa está sendo preparada, o cliente da fila é avisado. No fechamento da mesa, a mensagem traz o número de visitas dele e o link para avaliar.', 'Toque em Chamar da fila e depois em Fechar a mesa.'],
+    ['Cada etapa do restaurante vira um aviso', 'O aviso sai sozinho, pelo WhatsApp do restaurante, na hora em que a etapa acontece no sistema. O primeiro é o de boas-vindas, com o link do cardápio e o da fila.', 'Em Salão, toque em Chegou no restaurante.'],
+    ['A fila anda sem ninguém ligar', 'Primeiro o cliente sabe que é o próximo e fica por perto. Quando a mesa está pronta, ele é chamado. No fechamento, a mensagem traz o número de visitas dele e o link para avaliar.', 'Toque em Próximo da fila, Chamar da fila e Fechar a mesa, nessa ordem.'],
     ['O delivery avisa em três etapas', 'O cliente recebe o pedido aceito, com o resumo do que pediu, depois o aviso de produzido e o de despachado. É o que evita a ligação perguntando se já saiu.', 'Em Delivery, toque em Pedido aceito, Produzido e Despachado.'],
-    ['Você escreve e liga só o que quiser', 'Cada mensagem tem uma chave Ativar e um texto que a casa edita, com palavras-chave que o sistema troca pelo nome do cliente, pelas visitas e pelos links.', 'Toque em uma mensagem do celular para ver o texto e a chave Ativar.']
+    ['Você escreve e liga só o que quiser', 'Cada mensagem tem uma chave Ativar e um texto que o restaurante edita, com palavras-chave que o sistema troca pelo nome do cliente, pelas visitas e pelos links.', 'Toque em uma mensagem do celular para ver o texto e a chave Ativar.']
   ];
   var ms = function (i) { return '<span class="ms f">' + i + '</span>'; };
   /* mensagem: id, grupo, botão, nome, texto com palavras-chave */
   var M = [
-    ['boas', 'Salão', 'Chegou na casa', 'Boas-vindas', 'Olá, [nome]! Que bom ter você na Sua Casa. Nosso cardápio: [linkCardapio]. Para entrar na fila: [filaLink]'],
-    ['fila', 'Salão', 'Chamar da fila', 'Chamar cliente da fila', '[nome], a sua mesa está sendo preparada. Aguardamos você na recepção!'],
+    ['boas', 'Salão', 'Chegou no restaurante', 'Boas-vindas', 'Olá, [nome]! Que bom ter você na Sua Casa. Nosso cardápio: [linkCardapio]. Para entrar na fila: [filaLink]'],
     ['prox', 'Salão', 'Próximo da fila', 'Chamar o próximo da fila', '[nome], você é o próximo da fila. Fique por perto!'],
+    ['fila', 'Salão', 'Chamar da fila', 'Chamar cliente da fila', '[nome], a sua mesa está sendo preparada. Aguardamos você na recepção!'],
     ['fech', 'Salão', 'Fechar a mesa', 'Fechamento de mesa', 'Obrigado pela visita, [nome]! Esta foi a sua [visitas]ª visita. Conte para a gente como foi: [avaliacaoLink]'],
     ['balc', 'Balcão', 'Lanche pronto', 'Lanche do balcão pronto', '[nome], seu pedido está pronto! Pode retirar no balcão. Da próxima vez, peça pelo VucaFood.'],
     ['ace', 'Delivery', 'Pedido aceito', 'Delivery: pedido aceito', '[nome], seu pedido foi aceito! [resumoPedidoDelivery]'],
@@ -30,10 +30,10 @@
   raiz.classList.add('zp');
   var grupos = ['Salão', 'Balcão', 'Delivery'];
   raiz.innerHTML =
-    '<div class="zp-col"><div class="zp-dm"><p>' + ms('science') + 'Demonstração: o que acontece na casa</p>' + grupos.map(function (g) { return '<div><small>' + g + '</small>' + M.map(function (m, k) { return m[1] === g ? '<button data-ev="' + k + '">' + m[2] + '</button>' : ''; }).join('') + '</div>'; }).join('') + '</div>' +
+    '<div class="zp-col"><div class="zp-dm"><p>' + ms('science') + 'Demonstração: o que acontece no restaurante</p>' + grupos.map(function (g) { return '<div><small>' + g + '</small>' + M.map(function (m, k) { return m[1] === g ? '<button data-ev="' + k + '">' + m[2] + '</button>' : ''; }).join('') + '</div>'; }).join('') + '</div>' +
     '<div class="dt-ap"><div class="zp-tela" role="application" aria-label="Celular do cliente, de demonstração"><div class="zp-cx"></div></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
-    '<p class="dt-nota">Esta demonstração mostra o lado do cliente: o celular dele recebendo os avisos. Ela não reproduz a tela de configuração da Retaguarda, e os botões da faixa tracejada só simulam o que acontece na casa. As mensagens e as etapas são as do VUCA Zap; os textos, o nome e os links são exemplos, porque cada casa escreve os seus. Nenhuma mensagem é enviada.</p></div>';
+    '<p class="dt-nota">Esta demonstração mostra o lado do cliente: o celular dele recebendo os avisos. Ela não reproduz a tela de configuração da Retaguarda, e os botões da faixa tracejada só simulam o que acontece no restaurante. As mensagens e as etapas são as do VUCA Zap; os textos, o nome e os links são exemplos, porque cada restaurante escreve os seus. Nenhuma mensagem é enviada.</p></div>';
   var cx = raiz.querySelector('.zp-cx'), tAv;
   function aviso(t) { st.aviso = t; clearTimeout(tAv); tAv = setTimeout(function () { st.aviso = ''; var a = cx.querySelector('.zp-av'); if (a) a.classList.remove('on'); }, 2800); }
   function folha() {
@@ -42,8 +42,8 @@
   }
   function mostra(novo) {
     cx.innerHTML = '<div class="zp-top">' + ms('arrow_back') + '<i>SC</i><div><b>Sua Casa</b><small>mensagens automáticas</small></div></div>' +
-      '<div class="zp-ch" data-sc>' + (st.msgs.length ? '<em>HOJE</em>' + st.msgs.map(function (x, k) { return '<button class="zp-m' + (novo && k === st.msgs.length - 1 ? ' nv' : '') + '" data-msg="' + x.k + '"><span>' + pronta(M[x.k][4]) + '</span><small>' + x.h + '</small></button>'; }).join('') : '<p class="zp-vz">' + ms('chat') + 'Nenhuma mensagem ainda.<br>Toque em um botão da faixa acima para a casa disparar o primeiro aviso.</p>') + '</div>' +
-      '<div class="zp-rd">' + ms('lock') + 'Avisos automáticos da casa</div>' + (st.ab !== null ? folha() : '') + '<div class="zp-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
+      '<div class="zp-ch" data-sc>' + (st.msgs.length ? '<em>HOJE</em>' + st.msgs.map(function (x, k) { return '<button class="zp-m' + (novo && k === st.msgs.length - 1 ? ' nv' : '') + '" data-msg="' + x.k + '"><span>' + pronta(M[x.k][4]) + '</span><small>' + x.h + '</small></button>'; }).join('') : '<p class="zp-vz">' + ms('chat') + 'Nenhuma mensagem ainda.<br>Toque em um botão da faixa acima para o restaurante disparar o primeiro aviso.</p>') + '</div>' +
+      '<div class="zp-rd">' + ms('lock') + 'Avisos automáticos do restaurante</div>' + (st.ab !== null ? folha() : '') + '<div class="zp-av' + (st.aviso ? ' on' : '') + '">' + st.aviso + '</div>';
     var sc = cx.querySelector('[data-sc]'); sc.scrollTop = sc.scrollHeight;
     var f = st.fez, cur = !f.ev ? 0 : !(f.fila && f.fech) ? 1 : !f.del ? 2 : 3, fim = cur === 3 && f.txt;
     [].forEach.call(raiz.querySelectorAll('[data-passo]'), function (li, i) { li.className = (i < cur || fim ? 'ok ' : '') + (i === (st.ver === null ? cur : st.ver) ? 'on' : ''); });

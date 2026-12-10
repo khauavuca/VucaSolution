@@ -33,12 +33,12 @@
   var TEMAS = ['Atendimento', 'Comida', 'Ambiente'];
   var MOTIVOS = ['Talheres e guardanapos', 'Limpar a mesa', 'Tirar uma dúvida'];
   var PASSOS = [
-    ['Boas-vindas na mesa', 'O tablet fica fixo na mesa e já sabe qual é: o número aparece na tela. A casa pode deixar abrir sem identificar o cliente.', 'Toque em Começar a pedir.'],
+    ['Boas-vindas na mesa', 'O tablet fica fixo na mesa e já sabe qual é: o número aparece na tela. O restaurante pode deixar abrir sem identificar o cliente.', 'Toque em Começar a pedir.'],
     ['Cardápio com busca', 'Categorias na lateral, busca no topo e cada produto com foto e preço. O mesmo cardápio aparece em inglês e espanhol.', 'Toque nos produtos para pôr no pedido.'],
     ['Enviar para a cozinha', 'O cliente revisa, escreve uma observação e envia. O pedido entra na comanda da mesa no PDV e cai na tela da cozinha.', 'Abra o carrinho e toque em Enviar para cozinha.'],
-    ['Chamar o garçom com motivo', 'O cliente escolhe um dos motivos que a casa cadastrou, e o chamado aparece no PDV com a mesa e o motivo.', 'Toque em Garçom e escolha um motivo.'],
-    ['Minha conta', 'Item por item, subtotal, serviço e total, sem chamar ninguém. Quando a mesa pede a conta, aparece a mensagem que a casa escreveu.', 'Toque em Comanda e depois em Concluir Pagamento.'],
-    ['Avaliação na própria mesa', 'Perguntas por estrelas, pelos temas que a casa cadastrar. A nota chega antes de o cliente ir embora.', 'Toque em Avaliar e dê as estrelas.'],
+    ['Chamar o garçom com motivo', 'O cliente escolhe um dos motivos que o restaurante cadastrou, e o chamado aparece no PDV com a mesa e o motivo.', 'Toque em Garçom e escolha um motivo.'],
+    ['Minha conta', 'Item por item, subtotal, serviço e total, sem chamar ninguém. Quando a mesa pede a conta, aparece a mensagem que o restaurante escreveu.', 'Toque em Comanda e depois em Concluir Pagamento.'],
+    ['Avaliação na própria mesa', 'Perguntas por estrelas, pelos temas que o restaurante cadastrar. A nota chega antes de o cliente ir embora.', 'Toque em Avaliar e dê as estrelas.'],
     ['Pedir pelo celular', 'O tablet mostra um QR. Quem aponta a câmera pede pelo celular, e o pedido entra na conta desta mesa.', 'Toque em Celular para ver o QR.']
   ];
   var st = { v: 0, car: {}, conta: {}, obs: '', folha: null, cat: 'Burgers', busca: '', buscaOn: false, av: 0, notas: [], avFim: false, pediu: false, feitos: {}, log: [] };
@@ -61,7 +61,7 @@
       '<div class="dm-av" data-aviso></div>' +
     '</div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
-      '<div class="dt-coz" hidden><small><span class="ms f">storefront</span>O que a casa recebeu</small><ul></ul></div>' +
+      '<div class="dt-coz" hidden><small><span class="ms f">storefront</span>O que o restaurante recebeu</small><ul></ul></div>' +
       '<p class="dt-nota">Cardápio, preços, marca e motivos são de demonstração. Nada é cobrado nem enviado.</p></div>';
 
   var tela = raiz.querySelector('.dm-tela'), veu = raiz.querySelector('[data-veu]'), q = function (s) { return raiz.querySelector(s); }, tAv;
@@ -88,7 +88,7 @@
     else {
       h += L.map(function (p) { return '<div class="dm-ln"><span>' + (st.conta[p.id] > 1 ? st.conta[p.id] + '× ' : '') + p.nome + '</span><b>' + R(p.preco * st.conta[p.id]) + '</b></div>'; }).join('') +
         '<div class="dm-hr"></div><div class="dm-ln s"><span>Subtotal</span><b>' + R(sub) + '</b></div><div class="dm-ln s"><span>Serviço (10%)</span><b>' + R(sub * .1) + '</b></div><div class="dm-ln t"><span>Total</span><b>' + R(sub * 1.1) + '</b></div>';
-      h += st.pediu ? '<div class="dm-msg"><b>Conta pedida</b>Aqui aparece a mensagem que a casa escreveu para este momento.</div>' : '<button class="dm-pri" data-pagar>Concluir Pagamento</button>';
+      h += st.pediu ? '<div class="dm-msg"><b>Conta pedida</b>Aqui aparece a mensagem que o restaurante escreveu para este momento.</div>' : '<button class="dm-pri" data-pagar>Concluir Pagamento</button>';
     }
     q('.dm-cx').innerHTML = h + '<button class="dm-vt" data-volta>Voltar</button>';
   }
@@ -101,7 +101,7 @@
         '<button class="dm-ob" data-ob>+ Observação para a cozinha</button><input class="dm-obi' + (st.obs ? ' on' : '') + '" data-obi maxlength="40" placeholder="Ex.: sem cebola" value="' + esc(st.obs) + '"><button class="dm-env" data-envia' + (L.length ? '' : ' disabled') + '><span>ENVIAR PARA COZINHA</span><span>' + R(soma(st.car)) + ' →</span></button></div>';
     } else if (f === 'av') {
       var cab = '<div class="dm-mh"><i>SUA<br>MARCA</i><span><b>Sua marca</b><small>Mesa 1 · avaliação desta comanda</small></span><button data-fecha>' + ms('close') + '</button></div>';
-      if (st.avFim) veu.innerHTML = '<div class="dm-mod">' + cab + '<h5>Obrigado pela avaliação!</h5><p>As notas já estão no painel da casa.</p><button class="dm-pri" data-fecha>Fechar</button></div>';
+      if (st.avFim) veu.innerHTML = '<div class="dm-mod">' + cab + '<h5>Obrigado pela avaliação!</h5><p>As notas já estão no painel do restaurante.</p><button class="dm-pri" data-fecha>Fechar</button></div>';
       else {
         var n = st.notas[st.av] || 0;
         veu.innerHTML = '<div class="dm-mod">' + cab + '<div class="dm-pas">' + TEMAS.map(function (t, i) { return (i ? '<s></s>' : '') + '<i class="' + (i === st.av ? 'on' : '') + '">' + (i + 1) + '</i>'; }).join('') + '</div><small>PERGUNTA ' + (st.av + 1) + ' DE ' + TEMAS.length + '</small><h5>' + TEMAS[st.av] + '</h5><div class="dm-st">' + [1, 2, 3, 4, 5].map(function (i) { return '<button class="' + (i <= n ? 'on' : '') + '" data-nota="' + i + '">' + ms('star') + '</button>'; }).join('') + '</div><p>Toque nas estrelas</p><button class="dm-pri" data-prox' + (n ? '' : ' disabled') + '>' + (st.av === TEMAS.length - 1 ? 'Enviar' : 'Próxima') + '</button></div>';

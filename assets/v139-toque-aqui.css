@@ -1,0 +1,14 @@
+/* v139: "Toque aqui" grande em cima do próximo botão das telas para mexer.
+   A tela em volta escurece um pouco, para o olho ir direto para onde tocar. */
+.ta-clip{position:fixed;z-index:30;pointer-events:none;overflow:hidden;border-radius:14px;opacity:0;transition:opacity .25s}
+.ta-clip.on{opacity:1}
+.ta-ring{position:absolute;border-radius:12px;box-shadow:0 0 0 3px #DC2626,0 0 0 9999px rgba(0,0,0,.28);transition:left .25s,top .25s,width .25s,height .25s}
+.ta-ring::after{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 0 rgba(220,38,38,.7);animation:taPulso 1.3s ease-out infinite}
+@keyframes taPulso{to{box-shadow:0 0 0 16px rgba(220,38,38,0)}}
+.ta-lab{position:fixed;z-index:31;pointer-events:none;display:flex;align-items:center;gap:6px;padding:8px 13px 8px 10px;border-radius:999px;background:#DC2626;color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 10px 24px -8px rgba(220,38,38,.7);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s,left .25s,top .25s}
+.ta-lab.on{opacity:1;transform:none}
+.ta-lab .ms{font-size:19px}
+.ta-lab::after{content:"";position:absolute;left:var(--sx,50%);width:12px;height:12px;background:#DC2626;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.ta-lab.em-cima::after{bottom:-5px}
+.ta-lab.em-baixo::after{top:-5px}
+@media (prefers-reduced-motion:reduce){.ta-ring::after{animation:none}}

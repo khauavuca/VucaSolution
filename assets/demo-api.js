@@ -105,7 +105,7 @@
     if ('passo' in d) { st.ver = +d.passo; painel(); return; }
     st.ver = null;
     if ('vai' in d) { st.v = d.vai === 'docs' ? 'docs' : 'lista'; st.aviso = ''; g = false; }
-    else if ('contratar' in d) { if (st.ass) aviso('Nesta demonstração, a casa já tem uma assinatura.'); else { st.v = 'form'; g = false; } }
+    else if ('contratar' in d) { if (st.ass) aviso('Nesta demonstração, o restaurante já tem uma assinatura.'); else { st.v = 'form'; g = false; } }
     else if ('volta' in d) { st.v = 'lista'; g = false; }
     else if ('pl' in d) { st.pl = +d.pl; if (sel().length) st.fez.plano = 1; }
     else if ('un' in d) { st.un[d.un] = !st.un[d.un]; var s = sel(); if (s.indexOf(st.pag) < 0) st.pag = s.length ? s[0] : null; if (s.length && st.pl !== null) st.fez.plano = 1; }

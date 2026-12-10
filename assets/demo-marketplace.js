@@ -18,10 +18,10 @@
   var VIT = [['img/picanha.jpg', 'Mais vendidos'], ['img/gorgon.jpg', 'Sugestões do chef'], ['img/brownie.jpg', 'Sobremesas campeãs']];
   var DIAS = ['Bom domingo', 'Boa segunda', 'Boa terça', 'Boa quarta', 'Boa quinta', 'Boa sexta', 'Bom sábado'];
   var PASSOS = [
-    ['Quem está perto vê a sua casa primeiro', 'Abertos agora lista as casas abertas pela distância do endereço do cliente. Quando ele troca o endereço no alto, a lista inteira muda.', 'Toque no endereço, no alto do celular, e escolha o outro.'],
+    ['Quem está perto vê a seu restaurante primeiro', 'Abertos agora lista os restaurantes abertas pela distância do endereço do cliente. Quando ele troca o endereço no alto, a lista inteira muda.', 'Toque no endereço, no alto do celular, e escolha o outro.'],
     ['O cliente busca pela vontade', 'A busca aceita restaurante, prato ou vontade. Os filtros separam entrega grátis, até 30 minutos, promoções e nota 4,5 ou mais.', 'Toque em Restaurante, prato ou vontade e escolha uma vontade ou digite burger.'],
-    ['A sua casa vira um ponto no mapa', 'Ver mapa mostra as casas em volta do cliente, cada uma com o ícone do tipo de comida. Tocando no ícone, ele vê a casa e abre o perfil.', 'Volte ao início, toque em Ver mapa e depois num ícone.'],
-    ['O perfil apresenta a casa', 'Capa, nota, avaliações, seguidores, destaques, cardápio, reserva e fila de espera ficam num lugar só. Quem segue a casa passa a ver as novidades dela no início.', 'Abra o perfil de uma casa e toque em Seguir.']
+    ['A seu restaurante vira um ponto no mapa', 'Ver mapa mostra os restaurantes em volta do cliente, cada uma com o ícone do tipo de comida. Tocando no ícone, ele vê o restaurante e abre o perfil.', 'Volte ao início, toque em Ver mapa e depois num ícone.'],
+    ['O perfil apresenta o restaurante', 'Capa, nota, avaliações, seguidores, destaques, cardápio, reserva e fila de espera ficam num lugar só. Quem segue o restaurante passa a ver as novidades dela no início.', 'Abra o perfil de um restaurante e toque em Seguir.']
   ];
   var st = { v: 'home', modo: 'salao', end: 0, sheet: false, q: '', fil: 'todos', pin: null, casa: 'h', seg: {}, story: null, aviso: '', ver: null, fez: {} };
   var ms = function (i) { return '<span class="ms f">' + i + '</span>'; };
@@ -39,7 +39,7 @@
   raiz.innerHTML =
     '<div class="dt-ap"><div class="pf-tela" role="application" aria-label="Celular de demonstração com o Marketplace VUCA Food"><div class="pf-cx"></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
-    '<p class="dt-nota">Casas, endereços, notas, seguidores, distâncias e prazos são de demonstração. A tela segue o app VUCA Food; o mapa aqui é desenhado, e no app é o mapa de verdade da cidade. Os ícones das categorias também foram redesenhados. A demonstração cobre o início, a busca, o mapa e o perfil da casa: cardápio, reserva, fila, presentes e vídeos abrem só um aviso.</p></div>';
+    '<p class="dt-nota">Casas, endereços, notas, seguidores, distâncias e prazos são de demonstração. A tela segue o app VUCA Food; o mapa aqui é desenhado, e no app é o mapa de verdade da cidade. Os ícones das categorias também foram redesenhados. A demonstração cobre o início, a busca, o mapa e o perfil do restaurante: cardápio, reserva, fila, presentes e vídeos abrem só um aviso.</p></div>';
   var cx = raiz.querySelector('.pf-cx'), tAv;
   function aviso(t) { st.aviso = t; clearTimeout(tAv); tAv = setTimeout(function () { st.aviso = ''; var a = cx.querySelector('.mk-av'); if (a) a.classList.remove('on'); }, 3200); }
 
@@ -96,12 +96,12 @@
   function mapa() {
     var h = st.pin && acha(st.pin);
     return '<div class="mk-mf"><span>' + ruas() + pinos(true) + '</span><button class="x" data-home aria-label="Fechar o mapa">' + ms('close') + '</button><button class="ls" data-busca>' + ms('menu') + 'Lista</button>' + modo() +
-      (h ? '<div class="mk-pc">' + ft(h) + '<span><b>' + h.nome + '</b><small>' + ms('star') + nt(h.nota) + ' · ' + h.cat + ' · ' + kmt(h) + '</small><button data-casa="' + h.id + '">Ver perfil' + ms('chevron_right') + '</button></span></div>' : '<p class="dc">Toque num ícone para ver a casa</p>') + '</div>';
+      (h ? '<div class="mk-pc">' + ft(h) + '<span><b>' + h.nome + '</b><small>' + ms('star') + nt(h.nota) + ' · ' + h.cat + ' · ' + kmt(h) + '</small><button data-casa="' + h.id + '">Ver perfil' + ms('chevron_right') + '</button></span></div>' : '<p class="dc">Toque num ícone para ver o restaurante</p>') + '</div>';
   }
   function perfil() {
     var h = acha(st.casa), s = st.seg[h.id];
     return '<div class="pf-top"><button data-volta aria-label="Voltar">' + ms('chevron_left') + '</button><b>' + h.nome + '</b><button data-fora="Vídeos" aria-label="Vídeos">' + ms('play_arrow') + '</button><button data-fora="Menu" aria-label="Menu">' + ms('menu') + '</button></div>' +
-      '<div class="pf-sc mk-sc mk-pf" data-sc><div class="cp">' + ft(h) + '<span><button data-fora="Sobre a casa" aria-label="Sobre a casa">' + ms('info') + '</button><button data-fora="Compartilhar" aria-label="Compartilhar">' + ms('send') + '</button><button data-fora="Conversar com a casa" aria-label="Conversar com a casa">' + ms('chat') + '</button></span></div>' +
+      '<div class="pf-sc mk-sc mk-pf" data-sc><div class="cp">' + ft(h) + '<span><button data-fora="Sobre o restaurante" aria-label="Sobre o restaurante">' + ms('info') + '</button><button data-fora="Compartilhar" aria-label="Compartilhar">' + ms('send') + '</button><button data-fora="Conversar com o restaurante" aria-label="Conversar com o restaurante">' + ms('chat') + '</button></span></div>' +
       '<div class="id">' + lg(h) + '<div><h5>' + h.nome + ms('verified') + '</h5><p><span class="' + (h.ab ? 'pf-ab' : 'pf-ab fe') + '">' + (h.ab ? 'Aberto até 23h' : 'Fechado agora') + '</span>' + h.cat + '</p></div><button class="sg' + (s ? ' on' : '') + '" data-seg aria-label="' + (s ? 'Deixar de seguir' : 'Seguir') + '">' + ms(s ? 'how_to_reg' : 'person_add') + '</button></div>' +
       '<div class="nu"><span><b>' + ms('star') + nt(h.nota) + '</b><small>' + h.av + ' avaliações</small></span><span><b>' + (h.seg + (s ? 1 : 0)) + '</b><small>seguidores</small></span><span><b>' + kmt(h) + '</b><small>de você</small></span></div>' +
       '<div class="bt"><button class="p" data-fora="Ver cardápio">' + ms('menu_book') + 'Ver cardápio</button><button data-fora="Como chegar">' + ms('location_on') + 'Como chegar</button></div>' +
@@ -123,13 +123,13 @@
     [].forEach.call(raiz.querySelectorAll('[data-passo]'), function (li, i) { li.className = (i < cur || fim ? 'ok ' : '') + (i === (st.ver === null ? cur : st.ver) ? 'on' : ''); });
   }
   var FORA = {
-    'Ver cardápio': 'No app, abre o cardápio da casa, com as fotos e os preços.',
+    'Ver cardápio': 'No app, abre o cardápio do restaurante, com as fotos e os preços.',
     'Reservar mesa': 'No app, o cliente escolhe o dia e o horário da reserva.',
     'Fila de espera': 'No app, o cliente entra na fila de espera e acompanha a vez dele.',
     'Presentes': 'No app, ficam aqui os cupons e as cortesias que o cliente ganhou.',
-    'VUCA Review': 'No app, abre as avaliações das casas, como um feed de vídeos.',
-    'Como chegar': 'No app, abre o caminho até a casa.',
-    'Conversar com a casa': 'No app, abre a conversa com a casa.'
+    'VUCA Review': 'No app, abre as avaliações dos restaurantes, como um feed de vídeos.',
+    'Como chegar': 'No app, abre o caminho até o restaurante.',
+    'Conversar com o restaurante': 'No app, abre a conversa com o restaurante.'
   };
   var volta = 'home';
   raiz.addEventListener('click', function (e) {
@@ -138,7 +138,7 @@
     if ('passo' in d) { st.ver = +d.passo; mostra(true); return; }
     st.ver = null;
     if ('end' in d) st.sheet = true;
-    else if ('e' in d) { st.sheet = false; if (st.end !== +d.e) { st.end = +d.e; st.fez.end = 1; aviso('Endereço trocado para ' + ENDS[st.end][1] + ': as distâncias e a ordem das casas mudaram.'); } }
+    else if ('e' in d) { st.sheet = false; if (st.end !== +d.e) { st.end = +d.e; st.fez.end = 1; aviso('Endereço trocado para ' + ENDS[st.end][1] + ': as distâncias e a ordem dos restaurantes mudaram.'); } }
     else if ('fx' in d) { if (e.target.closest('.pf-sh') && !e.target.closest('.pf-x')) return; st.sheet = false; }
     else if ('modo' in d) { st.modo = d.modo; if (st.pin && !acha(st.pin).del && st.modo === 'delivery') st.pin = null; }
     else if ('home' in d) { st.v = 'home'; st.pin = null; guarda = false; }
@@ -151,10 +151,10 @@
     else if ('pin' in d) { st.pin = d.pin; st.fez.pin = 1; }
     else if ('casa' in d) { volta = st.v === 'perfil' ? volta : st.v; st.casa = d.casa; st.v = 'perfil'; st.story = null; guarda = false; }
     else if ('volta' in d) { st.v = volta; guarda = false; }
-    else if ('seg' in d) { var h = acha(st.casa); st.seg[h.id] = !st.seg[h.id]; if (st.seg[h.id]) { st.fez.seg = 1; aviso('Você segue ' + h.nome + '. As novidades da casa aparecem no início.'); } else aviso('Você deixou de seguir ' + h.nome + '.'); }
-    else if ('st' in d) { if (+d.st === 1 && acha(st.casa).img) st.story = 1; else aviso('A casa ainda não publicou este destaque.'); }
+    else if ('seg' in d) { var h = acha(st.casa); st.seg[h.id] = !st.seg[h.id]; if (st.seg[h.id]) { st.fez.seg = 1; aviso('Você segue ' + h.nome + '. As novidades do restaurante aparecem no início.'); } else aviso('Você deixou de seguir ' + h.nome + '.'); }
+    else if ('st' in d) { if (+d.st === 1 && acha(st.casa).img) st.story = 1; else aviso('O restaurante ainda não publicou este destaque.'); }
     else if ('fst' in d) st.story = null;
-    else if ('fora' in d) aviso(FORA[d.fora] || d.fora + ' existe no app. Esta demonstração fica no início, na busca, no mapa e no perfil da casa.');
+    else if ('fora' in d) aviso(FORA[d.fora] || d.fora + ' existe no app. Esta demonstração fica no início, na busca, no mapa e no perfil do restaurante.');
     mostra(guarda);
     if (foco) { var i = cx.querySelector('.pf-bi'); if (i) i.focus({ preventScroll: true }); }
   });

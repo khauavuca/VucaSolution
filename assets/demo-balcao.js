@@ -166,7 +166,7 @@
     if (d.mab !== undefined) { st.mab = d.mab; return mostra(); }
     if (d.tv !== undefined) { st.jan = 'tv'; st.feitos[0] = 1; return mostra(); }
     if (d.so !== undefined) { st.so = !st.so; return mostra(); }
-    if (d.qr !== undefined) return aviso('Na casa, abre o QR para o cliente entrar no balcão pelo celular');
+    if (d.qr !== undefined) return aviso('No restaurante, abre o QR para o cliente entrar no balcão pelo celular');
     if (d.novo !== undefined) { st.jan = 'novo'; st.novo = {}; return mostra(); }
     if (d.zapnovo !== undefined) { if (!st.novo.zap) { st.novo = { zap: '(00) 90000-0000', nome: 'Cliente Exemplo' }; mostra(); aviso('Cliente já cadastrado: o nome veio sozinho'); } return; }
     if (d.salva !== undefined) {
@@ -177,7 +177,7 @@
     if (d.abre !== undefined) { st.c = +d.abre; st.car = {}; st.cat = ''; st.busca = ''; st.pag = false; st.mab = C[st.c].itens.length ? 'com' : 'prod'; return ir('comanda'); }
     if (d.cobra !== undefined) { st.c = +d.cobra; st.car = {}; st.cat = ''; st.busca = ''; st.pag = true; st.forma = 0; st.mab = 'com'; return ir('comanda'); }
     if (d.chama !== undefined) { c = C[+d.chama]; log('Chamada · senha ' + c.senha); mostra(); return aviso('Cliente chamado pela senha ' + c.senha); }
-    if (d.zap !== undefined) return aviso('Na casa, abre a conversa com o cliente no WhatsApp');
+    if (d.zap !== undefined) return aviso('No restaurante, abre a conversa com o cliente no WhatsApp');
     if (d.pronto !== undefined) { c = C[+d.pronto]; c.e = 3; log('Pedido pronto · senha ' + c.senha + ': cliente avisado'); mostra(); return aviso('Senha ' + c.senha + ' pronta: o cliente foi avisado'); }
     if (d.entrega !== undefined) { c = C.splice(+d.entrega, 1)[0]; st.feitos[4] = 1; log('Entregue · senha ' + c.senha); mostra(); return aviso('Lanche entregue: o cliente saiu da lista'); }
     if (d.vr !== undefined) { st.mab = 'prod'; st.vr = {}; st.vrcat = ''; st.vrnome = ''; st.vrforma = -1; return ir('vr'); }

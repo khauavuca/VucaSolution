@@ -10,7 +10,7 @@
   var MENU = [['painel', 'Painel'], ['config', 'Configuração'], ['recomp', 'Recompensas'], ['mult', 'Multiplicadores']];
   var PASSOS = [
     ['O programa inteiro num painel', 'Membros com saldo, pontos emitidos e resgatados, a taxa de resgate, o faturamento das visitas com resgate e os pontos que vencem em 30 dias. Ao lado, as regras em vigor.', 'Na lista de membros, toque em Prontos p/ resgatar.'],
-    ['A regra de pontuar e a de trocar', 'Cada real gasto vale 10 pontos, o padrão VUCA. A casa define o pedido mínimo, o teto por dia, a validade, os canais e quanto custa cada real de desconto. A simulação refaz a conta na hora.', 'Abra Configuração, mude quantos pontos vale R$ 1,00 de desconto e toque em Salvar programa.'],
+    ['A regra de pontuar e a de trocar', 'Cada real gasto vale 10 pontos, o padrão VUCA. O restaurante define o pedido mínimo, o teto por dia, a validade, os canais e quanto custa cada real de desconto. A simulação refaz a conta na hora.', 'Abra Configuração, mude quantos pontos vale R$ 1,00 de desconto e toque em Salvar programa.'],
     ['Recompensas do próprio cardápio', 'Os produtos que o cliente troca por pontos. Cada um mostra quanto o cliente precisa gastar para chegar lá.', 'Abra Recompensas, toque em Nova recompensa e publique.'],
     ['Pontos em dobro onde falta movimento', 'O multiplicador vale por dia da semana, faixa de horário, canal ou produto. Quando dois se encontram, vale só o maior.', 'Abra Multiplicadores e ponha 2x num dia da semana.']
   ];

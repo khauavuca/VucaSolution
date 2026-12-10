@@ -73,7 +73,7 @@
   var V = {
     mesas: function () {
       var rec = 4218.4 + st.rec, lan = M.reduce(function (t, m) { return t + total(m); }, 0);
-      return hd('Mesas', 'Sua casa · Salão principal') +
+      return hd('Mesas', 'Seu restaurante · Salão principal') +
         (st.chamado && mesa(12).st === 'oc' ? '<button class="px-cbar" data-chamado><i></i><b>Mesa 12 pediu a conta</b><u>' + ms('schedule') + '6 min</u>' + ms('chevron_right') + '</button>' : '') +
         '<div class="px-co"><div class="px-chips"><span class="px-chip on">Faturamento</span><span class="px-chip">Áreas</span><span class="px-chip">Fechar mesas</span></div>' +
         '<div class="px-kpis"><div><span>' + ms('payments') + 'Recebido hoje</span><b>' + R(rec) + '</b></div><div><span>' + ms('table_restaurant') + 'Lançado nas mesas</span><b>' + R(lan) + '</b></div></div>' +
@@ -108,7 +108,7 @@
     cliente: function () {
       var m = st.alvo;
       return hd('Mesa ' + dd(m.n), m.cli || 'Sem cliente identificado', 1) + '<div class="px-co nv"><span class="px-rot">Compartilhar com o cliente</span>' +
-        '<div class="px-card"><div class="px-qr">' + qr + '</div><div><b>Entrar nesta mesa</b><p>Quem aponta a câmera se cadastra e entra nesta visita. A casa passa a saber quem é o cliente.</p></div></div>' +
+        '<div class="px-card"><div class="px-qr">' + qr + '</div><div><b>Entrar nesta mesa</b><p>Quem aponta a câmera se cadastra e entra nesta visita. O restaurante passa a saber quem é o cliente.</p></div></div>' +
         '<div class="px-kpis" style="grid-template-columns:repeat(2,1fr)"><div><span>Pessoas na mesa</span><b>2</b></div><div><span>Sentada há</span><b>' + (m.itens.length ? tempo(minutos(m)) : 'agora') + '</b></div></div></div>' + nav('cliente');
     },
     transf: function () {
@@ -141,7 +141,7 @@
     vr: function () {
       var L = P.filter(function (p) { return !st.cat || p.cat === st.cat; }), n = 0, t = 0;
       P.forEach(function (p) { var k = VR.q[p.id] || 0; n += k; t += k * p.preco; });
-      return hd('Venda rápida', 'Sua casa · Balcão') + '<div class="px-co nv"><div class="px-chips"><button class="px-chip' + (st.cat ? '' : ' on') + '" data-cat="">Tudo</button>' + CATS.map(function (c) { return '<button class="px-chip' + (c === st.cat ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
+      return hd('Venda rápida', 'Seu restaurante · Balcão') + '<div class="px-co nv"><div class="px-chips"><button class="px-chip' + (st.cat ? '' : ' on') + '" data-cat="">Tudo</button>' + CATS.map(function (c) { return '<button class="px-chip' + (c === st.cat ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
         '<div class="px-gp">' + L.map(function (p) { var k = VR.q[p.id]; return '<button class="' + (k ? 'on' : '') + '" data-vr="' + p.id + '">' + (k ? '<u data-vrm="' + p.id + '">' + k + '</u>' : '') + '<small>' + p.cod + '</small><b>' + p.nome + '</b><span>' + R(p.preco) + '</span></button>'; }).join('') + '</div></div>' +
         '<div class="px-bvr"><button data-vrl' + (n ? '' : ' disabled') + '>' + ms('delete') + 'Limpar</button><button class="on" data-vrp' + (n ? '' : ' disabled') + '>' + ms('credit_card') + 'Pagar ' + R(t) + '</button></div>';
     }

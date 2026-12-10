@@ -21,7 +21,7 @@
     ['Todo pedido vira um card', 'Mesa, delivery, balcão, fila e cartão caem na mesma tela, cada um com a sua cor e com o tempo que está na cozinha. O filtro deixa na tela só um tipo de pedido.', 'Toque num dos filtros coloridos.'],
     ['A cozinha marca o que ficou pronto', 'Saiu da chapa? Um toque risca o item. Quem monta o pedido vê na hora o que ainda falta, sem perguntar para ninguém.', 'Toque nos itens de um pedido.'],
     ['Despachar', 'Com todos os itens riscados, o botão Despachar acende. O pedido sai da tela e abre espaço para o próximo.', 'Risque todos os itens e toque em Despachar.'],
-    ['O atraso aparece sozinho', 'Passou do tempo que a casa definiu, o card fica vermelho. Nesta demonstração o relógio corre mais rápido: um minuto a cada 5 segundos, com alerta aos 10 minutos.', 'Mande um pedido novo e acompanhe o relógio.'],
+    ['O atraso aparece sozinho', 'Passou do tempo que o restaurante definiu, o card fica vermelho. Nesta demonstração o relógio corre mais rápido: um minuto a cada 5 segundos, com alerta aos 10 minutos.', 'Mande um pedido novo e acompanhe o relógio.'],
     ['Despachou errado? Volta pra fila', 'Os despachados ficam guardados com a hora da saída. Se o pedido saiu antes da hora, ele volta para a tela com um toque.', 'Abra Despachados e toque em Voltar pra fila.'],
     ['A tela do jeito da cozinha', 'Grade para ver muitos pedidos de uma vez, Horizontal para ler de longe, tema claro ou escuro conforme a luz da cozinha.', 'Troque entre Grade e Horizontal, ou mude o tema.']
   ];
@@ -56,7 +56,7 @@
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
       '<button class="kd-novo" data-novo><span class="ms f">add_circle</span>Mandar um pedido novo para a cozinha</button>' +
       '<div class="dt-coz" hidden><small><span class="ms f">receipt_long</span>O que passou pela cozinha</small><ul></ul></div>' +
-      '<p class="dt-nota">Pedidos, clientes e produtos são de demonstração. A tela segue a visão geral do KDS; o relógio aqui corre mais rápido, e o tempo de alerta é definido por cada casa.</p></div>';
+      '<p class="dt-nota">Pedidos, clientes e produtos são de demonstração. A tela segue a visão geral do KDS; o relógio aqui corre mais rápido, e o tempo de alerta é definido por cada restaurante.</p></div>';
 
   function card(p, fora) {
     var m = minutos(p), ok = pronto(p), tarde = !fora && !ok && m >= ALERTA;

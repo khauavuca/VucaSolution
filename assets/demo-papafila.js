@@ -24,10 +24,10 @@
   var CATS = ['Burgers', 'Porções', 'Bebidas', 'Sobremesas'];
   var LOCAIS = ['VARANDA', 'SALÃO', 'PISCINA'];
   var PASSOS = [
-    ['O cliente abre pelo QR ou pelo link', 'É a página da casa no VUCA Food, no celular do cliente. Ele abre antes de chegar ou já na fila, e o pedido não depende de uma mesa aberta.', 'Toque num produto do cardápio.'],
-    ['Escolhe com foto e preço', 'O cardápio é o mesmo que a casa cadastrou, e na Retaguarda você marca quais produtos aparecem no Papa Fila.', 'Ajuste a quantidade e toque em Adicionar.'],
-    ['Diz onde está', 'Os locais são os que a casa cadastrou, como varanda ou piscina. Quem lê o QR de um local já chega com ele marcado, e o local sai impresso na comanda da cozinha.', 'Abra o carrinho e marque onde você está.'],
-    ['Finaliza, e o pedido vai para a casa', 'O pedido chega com o nome do solicitante, o local e a observação. A casa pode ligar a opção de mandar o Papa Fila direto para a cozinha.', 'Toque em Finalizar pedido.'],
+    ['O cliente abre pelo QR ou pelo link', 'É a página do restaurante no VUCA Food, no celular do cliente. Ele abre antes de chegar ou já na fila, e o pedido não depende de uma mesa aberta.', 'Toque num produto do cardápio.'],
+    ['Escolhe com foto e preço', 'O cardápio é o mesmo que o restaurante cadastrou, e na Retaguarda você marca quais produtos aparecem no Papa Fila.', 'Ajuste a quantidade e toque em Adicionar.'],
+    ['Diz onde está', 'Os locais são os que o restaurante cadastrou, como varanda ou piscina. Quem lê o QR de um local já chega com ele marcado, e o local sai impresso na comanda da cozinha.', 'Abra o carrinho e marque onde você está.'],
+    ['Finaliza, e o pedido vai para o restaurante', 'O pedido chega com o nome do solicitante, o local e a observação. O restaurante pode ligar a opção de mandar o Papa Fila direto para a cozinha.', 'Toque em Finalizar pedido.'],
     ['Acompanha em Meus Pedidos', 'O cliente vê ali o que pediu pelo Papa Fila, sem perguntar para ninguém.', 'Toque em Meus Pedidos.']
   ];
   var st = { v: 'home', prod: null, q: 1, car: {}, local: null, obs: '', info: false, aba: 0, busca: '', buscaOn: false, pedidos: [], viuPed: false, ver: null, num: 146 };
@@ -43,7 +43,7 @@
   raiz.innerHTML =
     '<div class="dt-ap"><div class="pf-tela" role="application" aria-label="Celular de demonstração com o Papa Fila"><div class="pf-cx"></div><div class="pf-av" data-aviso></div></div></div>' +
     '<div class="dt-ex"><ol class="dt-ps">' + PASSOS.map(function (s, i) { return '<li data-passo="' + i + '"><b>' + s[0] + '</b><div><p>' + s[1] + '</p><p class="ac"><span class="ms f">touch_app</span><span>' + s[2] + '</span></p></div></li>'; }).join('') + '</ol>' +
-    '<div class="dt-coz" hidden><small><span class="ms f">storefront</span>O que a casa recebeu</small><ul></ul></div>' +
+    '<div class="dt-coz" hidden><small><span class="ms f">storefront</span>O que o restaurante recebeu</small><ul></ul></div>' +
     '<p class="dt-nota">Cardápio, preços, marca, locais e cliente são de demonstração. Nada é cobrado nem enviado.</p></div>';
 
   var cx = raiz.querySelector('.pf-cx'), tAv;
@@ -71,12 +71,12 @@
   }
   function info() {
     var T = ['Sobre', 'Horário', 'Pagamento'];
-    var C = ['Aqui entra o texto que a casa escreveu sobre ela.', 'Aqui entram os dias e os horários em que a casa abre.', 'Aqui entram as formas de pagamento que a casa aceita.'];
+    var C = ['Aqui entra o texto que o restaurante escreveu sobre ele.', 'Aqui entram os dias e os horários em que o restaurante abre.', 'Aqui entram as formas de pagamento que o restaurante aceita.'];
     return '<div class="pf-veu" data-finfo><div class="pf-sh"><button class="pf-x" data-finfo>' + ms('close') + '</button><h5>Sua Casa</h5><div class="pf-abas">' + T.map(function (t, i) { return '<button class="' + (i === st.aba ? 'on' : '') + '" data-aba="' + i + '">' + t + '</button>'; }).join('') + '</div><p>' + C[st.aba] + '</p><small>ENDEREÇO</small><p class="pf-end">' + ms('location_on') + 'Rua de Exemplo, 100</p><div class="pf-mapas"><button data-mapa>' + ms('map') + 'Abrir no mapa</button><button data-mapa>' + ms('directions_car') + 'Traçar rota</button></div></div></div>';
   }
   function prod() {
     var p = acha(st.prod);
-    return '<div class="pf-sc pf-pp"><div class="pf-ft">' + foto(p) + '<button data-volta aria-label="Voltar">' + ms('chevron_left') + '</button></div><div class="pf-pd"><h5>' + p.nome.toUpperCase() + '</h5><p>Aqui entra a descrição que a casa escreveu para este produto.</p><em>' + R(p.preco) + '</em></div></div>' +
+    return '<div class="pf-sc pf-pp"><div class="pf-ft">' + foto(p) + '<button data-volta aria-label="Voltar">' + ms('chevron_left') + '</button></div><div class="pf-pd"><h5>' + p.nome.toUpperCase() + '</h5><p>Aqui entra a descrição que o restaurante escreveu para este produto.</p><em>' + R(p.preco) + '</em></div></div>' +
       '<div class="pf-add"><span><button data-q="-1">−</button><b>' + st.q + '</b><button data-q="1">+</button></span><button class="pf-ad" data-add><span>Adicionar</span><b>' + R(p.preco * st.q) + '</b></button></div>';
   }
   function car() {
@@ -93,7 +93,7 @@
   function linhas(o) { return o.itens.map(function (i) { return '<div class="pf-ln"><span>' + i[1] + '× ' + i[0] + '</span><b>' + R(i[2]) + '</b></div>'; }).join('') + '<div class="pf-ln t"><span>Total</span><b>' + R(o.total) + '</b></div>'; }
   function ok() {
     var o = st.pedidos[0];
-    return '<div class="pf-sc pf-ok">' + ms('check_circle') + '<h5>Pedido enviado</h5><p>A casa recebeu o seu pedido pelo Papa Fila.</p><div class="pf-res"><small>Pedido #' + o.num + ' · ' + o.hora + (o.local ? ' · ' + o.local : '') + '</small>' + linhas(o) + '</div><button class="pf-pri" data-ped>Meus Pedidos</button><button class="pf-sec" data-home>Voltar ao cardápio</button></div>';
+    return '<div class="pf-sc pf-ok">' + ms('check_circle') + '<h5>Pedido enviado</h5><p>O restaurante recebeu o seu pedido pelo Papa Fila.</p><div class="pf-res"><small>Pedido #' + o.num + ' · ' + o.hora + (o.local ? ' · ' + o.local : '') + '</small>' + linhas(o) + '</div><button class="pf-pri" data-ped>Meus Pedidos</button><button class="pf-sec" data-home>Voltar ao cardápio</button></div>';
   }
   function ped() {
     return '<div class="pf-tb"><button data-home aria-label="Voltar">' + ms('arrow_back') + '</button><b>Meus Pedidos</b><i></i></div><div class="pf-sc">' +
@@ -141,8 +141,8 @@
     else if ('info' in d) { st.info = true; st.aba = 0; mostra(true); }
     else if ('finfo' in d) { if (e.target.closest('.pf-sh') && !e.target.closest('.pf-x')) return; st.info = false; mostra(true); }
     else if ('aba' in d) { st.aba = +d.aba; mostra(true); }
-    else if ('mapa' in d) aviso('No app, abre o mapa do celular com o endereço da casa.');
-    else if ('vid' in d) aviso('No app, abre o cardápio em vídeos da casa.');
+    else if ('mapa' in d) aviso('No app, abre o mapa do celular com o endereço do restaurante.');
+    else if ('vid' in d) aviso('No app, abre o cardápio em vídeos do restaurante.');
     else if ('menu' in d) aviso('No app, abre o menu do VUCA Food.');
     else if ('sai' in d) aviso('No app, volta para a lista de casas do VUCA Food.');
     else if ('busca' in d) { st.buscaOn = !st.buscaOn; if (!st.buscaOn) st.busca = ''; mostra(true); if (st.buscaOn) cx.querySelector('[data-bi]').focus(); }
