@@ -105,3 +105,57 @@ html.vc-on{overflow:hidden}
 .vc-cf a{color:#DC2626;font-weight:700;word-break:break-all}
 @media (max-width:600px){.vc-hs{grid-template-columns:repeat(4,minmax(0,1fr));max-height:200px}.vc-hs button{height:44px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.vc-gi{animation-duration:2s}}
+/* v143: janela mais justa, sem barra de rolagem no PC (a partir de 680px de altura) e o mínimo possível no celular */
+.vc-jn{width:min(560px,100%);padding:24px 26px 18px;border-radius:24px;scrollbar-width:thin}
+.vc-x{top:12px;right:12px;width:34px;height:34px}
+.vc-eb{margin:0 0 6px;font-size:13px}
+.vc-ct h3{font-size:clamp(20px,2.2vw,24px);margin:0 38px 4px 0;line-height:1.15}
+.vc-sub{font-size:14px;line-height:1.4;margin:0 0 12px}
+.vc-f{gap:10px}
+.vc-2{gap:10px}
+.vc-f label{gap:4px;font-size:13px}
+.vc-f legend{font-size:13px;margin-bottom:6px}
+.vc-f input:not([type=radio]){height:42px;border-radius:12px;font-size:15.5px;padding:0 12px}
+.vc-ch{gap:6px}
+.vc-ch span{min-height:38px;padding:6px 10px;border-radius:11px;font-size:13.5px}
+.vc-ch span .ms{font-size:18px;width:auto;height:auto;padding:0;background:none!important;box-shadow:none!important}
+.vc-bt{height:48px;font-size:15.5px;margin-top:2px}
+.vc-wa{height:40px;margin-top:8px;font-size:14px}
+.vc-pv{margin:2px 0 0;font-size:12px}
+.vc-er{padding:8px 12px;font-size:13.5px}
+@media (max-height:760px) and (min-width:601px){.vc-sub{display:none}.vc-pv{display:none}}
+@media (max-width:600px){
+  .vc-jn{padding:20px 16px calc(14px + env(safe-area-inset-bottom));max-height:96dvh}
+  .vc-ct h3{font-size:20px}
+  .vc-sub{font-size:13.5px;margin-bottom:10px}
+  .vc-2{grid-template-columns:1fr 1fr}
+  .vc-ch3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vc-ch span{font-size:12.5px;min-height:38px;padding:5px 6px;gap:6px}
+  .vc-ch2 span{padding-left:8px}
+  .vc-f input:not([type=radio]){height:42px;font-size:16px}
+  .vc-pv{display:none}
+}
+/* v143b: título numa linha, opções em altura fixa e atendimento em 3 colunas no PC */
+.vc-jn{width:min(620px,100%)}
+.vc-ct h3{max-width:none;text-wrap:pretty}
+.vc-ch span{height:38px;min-height:0;line-height:1.15}
+.vc-ch2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vc-ch2 span{padding:0 8px;gap:6px;font-size:13px}
+.vc-ch2 span .ms{font-size:17px;flex:0 0 auto}
+@media (max-height:820px) and (min-width:601px){.vc-sub{display:none}.vc-pv{display:none}.vc-jn{padding-top:20px}}
+@media (max-width:600px){
+  .vc-ch2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vc-ch span{height:36px;font-size:12.5px}
+  .vc-f label{font-size:12.5px}
+  .vc-f input:not([type=radio]){height:40px}
+  .vc-bt{height:46px}
+}
+@media (max-width:600px) and (max-height:700px){.vc-sub{display:none}.vc-wa{height:36px;margin-top:6px}.vc-eb{display:none}}
+/* v143c: nada vaza para o lado no celular pequeno; título respira quando o subtítulo some */
+.vc-jn{overflow-x:hidden}
+.vc-f input:not([type=radio]){width:100%;min-width:0;box-sizing:border-box}
+.vc-2>label,.vc-ch>label{min-width:0}
+.vc-ch span{white-space:normal;overflow:hidden}
+@media (max-height:820px) and (min-width:601px){.vc-ct h3{margin-bottom:12px}}
+@media (max-width:600px) and (max-height:700px){.vc-ct h3{margin-bottom:10px}}
+@media (max-height:700px){.vc-f{gap:8px}.vc-ch{gap:5px}.vc-wa{margin-top:6px}}
