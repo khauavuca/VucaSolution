@@ -1,11 +1,12 @@
-/* v139: contato que qualifica antes do WhatsApp.
+/* v139/v140: contato que qualifica antes do WhatsApp.
    1. Todo "Agendar demonstração" abre um formulário: nome, WhatsApp, restaurante, faturamento e modo de atendimento.
-      Depois o cliente escolhe o horário (Google Agenda da equipe, se configurado) ou dia e período.
+      Depois o cliente escolhe um horário livre dos consultores (agenda real do SDR) e recebe a confirmação.
    2. "Ver no meu restaurante" (home) pede o contato e mostra o VUCA com o nome do restaurante.
    3. Na página de Preços, a simulação abre depois do contato.
-   O contato vai para o CRM configurado em assets/v139-config.js. */
+   O contato vai para o SDR pelo intermediário /api da Vercel (assets/v139-config.js).
+   Se a API não responder, o cliente escolhe dia e período e confirma pelo WhatsApp. */
 (function () {
-  var CFG = window.VUCA_CFG || { crm: { url: '' }, agenda: '', whatsapp: '5562998021164' };
+  var CFG = window.VUCA_CFG || { api: '/api', whatsapp: '5562998021164' };
   var KEY = 'vuca_lead', KNOME = 'vuca_rest';
   var FAT = ['até R$ 50 mil', '50 a 100 mil', '100 a 200 mil', '200 a 300 mil', '300 a 400 mil', 'acima de 400 mil'];
   var MODOS = [
@@ -35,15 +36,27 @@
   var modoNome = function (k) { for (var i = 0; i < MODOS.length; i++) if (MODOS[i][0] === k) return MODOS[i][2]; return ''; };
   var pagina = function () { var h = $('h1'); return (document.title || '').split('|')[0].trim() || (h ? h.textContent.trim() : ''); };
 
-  /* envia para o CRM; sem CRM configurado, só guarda no navegador */
+  /* fala com o intermediário /api; qualquer falha (rede, tempo, página aberta do disco) vira status 0 */
+  function api(path, opt, ms) {
+    var ctl = window.AbortController ? new AbortController() : null, t = ctl ? setTimeout(function () { ctl.abort(); }, ms || 12000) : 0;
+    var o = { method: opt && opt.body ? 'POST' : 'GET', headers: { 'Accept': 'application/json' }, cache: 'no-store' };
+    if (opt && opt.body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opt.body); }
+    if (ctl) o.signal = ctl.signal;
+    if (location.protocol === 'file:') return Promise.resolve({ status: 0, body: {} });
+    return fetch((CFG.api || '/api') + path, o).then(function (r) {
+      return r.json().then(function (b) { return { status: r.status, body: b || {} }; }, function () { return { status: r.status >= 500 ? r.status : 0, body: {} }; });
+    }, function () { return { status: 0, body: {} }; }).then(function (x) { clearTimeout(t); return x; });
+  }
+  /* cria (ou acha) o contato no SDR e guarda o id; devolve a resposta para o formulário decidir */
   function envia(l) {
     guarda(l);
-    if (!CFG.crm || !CFG.crm.url) return;
-    try {
-      var h = { 'Content-Type': 'application/json' }, x = CFG.crm.headers || {};
-      for (var k in x) h[k] = x[k];
-      fetch(CFG.crm.url, { method: 'POST', headers: h, body: JSON.stringify(l), keepalive: true }).catch(function () {});
-    } catch (e) {}
+    var b = { nome: l.nome, whatsapp: l.whatsapp, restaurante: l.restaurante, faturamento: l.faturamento, modo: l.modo, origem: l.origem };
+    if (l.produto) b.produto = String(l.produto).slice(0, 80);
+    if (l.pagina) b.pagina = String(l.pagina).slice(0, 160);
+    return api('/leads', { body: b }).then(function (r) {
+      if ((r.status === 200 || r.status === 201) && r.body.id) { l.id = r.body.id; l.idZap = l.whatsapp; guarda(l); }
+      return r;
+    });
   }
   function zap(txt) { return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(txt); }
   function resumo(l) {
@@ -93,29 +106,116 @@
     var p = $('.vc-er', f); p.textContent = er; p.hidden = !er;
     return er ? null : l;
   }
-  function liga(f, pronto) {
-    var w = $('[name=whatsapp]', f);
+  /* envia o formulário: valida aqui, cria o contato no SDR e só segue se o SDR não recusar os dados */
+  function liga(f, extra, pronto) {
+    var w = $('[name=whatsapp]', f), bt = $('.vc-bt', f), txt = bt.innerHTML, indo = false;
     w.addEventListener('input', function () { var c = w.selectionStart === w.value.length; w.value = fone(w.value); if (c) w.setSelectionRange(w.value.length, w.value.length); });
-    f.addEventListener('submit', function (e) { e.preventDefault(); var l = le(f); if (l) pronto(l); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); if (indo) return;
+      var l = le(f); if (!l) return;
+      var ant = lido(); if (ant && ant.id && ant.idZap === l.whatsapp) { l.id = ant.id; l.idZap = ant.idZap; }
+      extra(l); l.pagina = pagina(); l.data = new Date().toISOString();
+      indo = true; bt.disabled = true; bt.innerHTML = '<span class="vc-gi"></span>Enviando';
+      envia(l).then(function (r) {
+        indo = false; bt.disabled = false; bt.innerHTML = txt;
+        if (r.status === 400) { var p = $('.vc-er', f); p.textContent = r.body.mensagem || 'Confira os dados.'; p.hidden = false; return; }
+        pronto(l);
+      });
+    });
   }
 
   /* ---------- agendar ---------- */
-  function dias() {
-    var r = [], d = new Date(), N = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
-    while (r.length < 6) { d.setDate(d.getDate() + 1); if (d.getDay() === 0) continue; r.push([N[d.getDay()], d.getDate() + '/' + (d.getMonth() + 1)]); }
-    return r;
+  var SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'], MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  function hojeSP() { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+  function soma(d, n) { var x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+  function diaNome(d) { var x = new Date(d + 'T12:00:00Z'); return [SEM[x.getUTCDay()], +d.slice(8, 10) + ' ' + MES[+d.slice(5, 7) - 1]]; }
+  function quando(slot) { var n = diaNome(slot.slice(0, 10)); return n[0] + ', ' + n[1] + ' às ' + slot.slice(11, 16); }
+  function cabeca(l, sub) {
+    return '<p class="vc-eb">' + ms('event_available') + 'Escolha o horário</p><h3 id="vcT">Quando fica bom para você, ' + esc(l.nome.split(' ')[0]) + '?</h3>' +
+      '<p class="vc-sub">' + sub + '</p>';
   }
-  function agenda(l) {
-    if (CFG.agenda) {
-      abre('<p class="vc-eb">' + ms('event_available') + 'Escolha o horário</p><h3 id="vcT">Quando fica bom para você, ' + esc(l.nome.split(' ')[0]) + '?</h3>' +
-        '<p class="vc-sub">A demonstração é por vídeo, com o cardápio do ' + esc(l.restaurante) + '. Escolha um horário livre da equipe.</p>' +
-        '<div class="vc-ag"><iframe src="' + esc(CFG.agenda) + '" title="Agenda da equipe VUCA" loading="lazy"></iframe></div>' +
-        '<a class="vc-wa" href="' + zap('Olá! Acabei de pedir uma demonstração do VUCA.\n' + resumo(l)) + '" target="_blank" rel="noopener"><img src="media/vuca-icones/whatsapp-w.svg" alt="">Prefiro combinar pelo WhatsApp</a>');
+  function zapAgenda(l, extra) { return zap('Olá! Quero agendar uma demonstração do VUCA.\n' + resumo(l) + (extra ? '\n' + extra : '')); }
+  function botaoZap(l, extra, rot) { return '<a class="vc-wa" href="' + zapAgenda(l, extra) + '" target="_blank" rel="noopener"><img src="media/vuca-icones/whatsapp-w.svg" alt="">' + (rot || 'Prefiro combinar pelo WhatsApp') + '</a>'; }
+
+  /* agenda real: horários livres dos consultores, vindos do SDR */
+  function agenda(l, ini, aviso) {
+    if (!l.id) return agendaZap(l);
+    ini = ini || hojeSP();
+    var fim = soma(ini, 13), sub = 'A demonstração é por vídeo, leva 30 minutos e mostra o sistema com o cardápio do ' + esc(l.restaurante) + '. Horários de Brasília.';
+    abre(cabeca(l, sub) + '<div class="vc-ld"><span class="vc-gi"></span>Buscando os horários livres…</div>');
+    api('/agenda/horarios?inicio=' + ini + '&fim=' + fim + (l.modo ? '&modo=' + encodeURIComponent(l.modo) : '')).then(function (r) {
+      if (r.status === 429) return abre(cabeca(l, sub) + '<p class="vc-er">Muita gente agendando agora. Tente de novo em alguns segundos.</p><button type="button" class="vc-bt" data-vc-de-novo>' + ms('refresh') + 'Tentar de novo</button>' + botaoZap(l)), $('[data-vc-de-novo]', ct).addEventListener('click', function () { agenda(l, ini); });
+      if (r.status !== 200 || !r.body || !Array.isArray(r.body.horarios)) return agendaZap(l);
+      var hs = r.body.horarios.map(function (h) { return h.slot; }).filter(function (s) { return typeof s === 'string' && s.length >= 16; });
+      if (!hs.length) {
+        abre(cabeca(l, sub) + '<div class="vc-vz">' + ms('event_busy') + '<b>Sem horário livre até ' + diaNome(fim)[1] + '.</b><small>Veja as duas semanas seguintes ou fale com a equipe agora.</small></div>' +
+          '<button type="button" class="vc-bt" data-vc-mais>Ver as próximas duas semanas' + ms('arrow_forward') + '</button>' + botaoZap(l));
+        $('[data-vc-mais]', ct).addEventListener('click', function () { agenda(l, soma(fim, 1)); });
+        return;
+      }
+      var porDia = {}, ordem = [];
+      hs.forEach(function (s) { var d = s.slice(0, 10); if (!porDia[d]) { porDia[d] = []; ordem.push(d); } porDia[d].push(s); });
+      ordem.sort();
+      abre(cabeca(l, sub) + (aviso ? '<p class="vc-er">' + esc(aviso) + '</p>' : '') +
+        '<div class="vc-ds" role="tablist" aria-label="Dias com horário livre">' + ordem.map(function (d, i) { var n = diaNome(d); return '<button type="button" role="tab" data-d="' + d + '" aria-selected="' + (i === 0) + '"><small>' + n[0] + '</small><b>' + n[1] + '</b></button>'; }).join('') + '</div>' +
+        '<div class="vc-hs" role="radiogroup" aria-label="Horários"></div>' +
+        '<p class="vc-er" role="alert" hidden data-vc-er></p>' +
+        '<button type="button" class="vc-bt" data-vc-ok disabled>Escolha um horário</button>' + botaoZap(l));
+      var grade = $('.vc-hs', ct), ok = $('[data-vc-ok]', ct), esc1 = null;
+      var mostra = function (d) {
+        [].forEach.call(ct.querySelectorAll('.vc-ds button'), function (b) { b.setAttribute('aria-selected', b.dataset.d === d); });
+        grade.innerHTML = porDia[d].map(function (s) { return '<button type="button" role="radio" aria-checked="' + (s === esc1) + '" data-s="' + esc(s) + '">' + s.slice(11, 16) + '</button>'; }).join('');
+      };
+      $('.vc-ds', ct).addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) mostra(b.dataset.d); });
+      grade.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return; esc1 = b.dataset.s;
+        [].forEach.call(grade.children, function (x) { x.setAttribute('aria-checked', x === b); });
+        ok.disabled = false; ok.innerHTML = 'Confirmar ' + quando(esc1) + ms('arrow_forward');
+      });
+      ok.addEventListener('click', function () {
+        if (!esc1 || ok.dataset.indo) return; ok.dataset.indo = '1'; ok.disabled = true; ok.innerHTML = '<span class="vc-gi"></span>Confirmando';
+        api('/agenda/agendamentos', { body: { lead_id: l.id, slot: esc1 } }, 17000).then(function (x) { confirma(l, esc1, x, ini); });
+      });
+      mostra(ordem[0]);
+    });
+  }
+  function confirma(l, slot, x, ini) {
+    var b = x.body || {}, e = b.erro;
+    if (x.status === 201 || x.status === 200) {
+      l.agendado = b.slot || slot; guarda(l);
+      var s = b.slot || slot, nome = b.consultor && b.consultor.nome, link = b.link_reuniao;
+      abre('<div class="vc-ok">' + ms('check_circle') + '<h3 id="vcT">Demonstração marcada.</h3><p class="vc-sub">A confirmação chega no seu WhatsApp, com o link para desmarcar ou remarcar.</p></div>' +
+        '<div class="vc-cf"><div>' + ms('event') + '<span><small>Quando</small><b>' + esc(quando(s)) + '</b> (30 min, horário de Brasília)</span></div>' +
+        (nome ? '<div>' + ms('person') + '<span><small>Consultor</small><b>' + esc(nome) + '</b></span></div>' : '') +
+        '<div>' + ms('videocam') + '<span><small>Reunião</small>' + (link && /^https:\/\//.test(link) ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(link.replace(/^https:\/\//, '')) + '</a>' : '<b>O link chega pelo WhatsApp.</b>') + '</span></div></div>' +
+        '<button type="button" class="vc-bt" data-vc-fim>Pronto</button>');
+      $('[data-vc-fim]', ct).addEventListener('click', fecha);
       return;
     }
+    if (x.status === 409 && e === 'horario_ocupado') return agenda(l, ini, b.mensagem || 'Alguém acabou de pegar esse horário. Escolha outro.');
+    if (x.status === 409 && e === 'ja_agendado') {
+      return abre('<div class="vc-ok">' + ms('event_available') + '<h3 id="vcT">Você já tem uma demonstração marcada.</h3><p class="vc-sub">' + esc(b.mensagem || 'Para mudar o horário, use o link da confirmação no WhatsApp ou fale com a equipe.') + '</p></div>' +
+        '<a class="vc-bt vc-bt-wa" href="' + zap('Olá! Já tenho uma demonstração do VUCA marcada e quero falar sobre ela.\n' + resumo(l)) + '" target="_blank" rel="noopener"><img src="media/vuca-icones/whatsapp-w.svg" alt="">Falar no WhatsApp</a>');
+    }
+    if (x.status === 404 || (x.status === 400 && e === 'contato_invalido')) { l.id = ''; guarda(l); return agendar(l.produto); }
+    if (x.status === 400) return agenda(l, ini, b.mensagem || 'Esse horário não vale mais. Escolha outro.');
+    if (x.status === 429) return agenda(l, ini, 'Muita gente agendando agora. Escolha o horário de novo em alguns segundos.');
+    agendaZap(l, slot);
+  }
+
+  /* sem API: dia e período, e a equipe confirma pelo WhatsApp */
+  function dias() {
+    var r = [], d = hojeSP();
+    while (r.length < 6) { d = soma(d, 1); var n = diaNome(d); if (n[0] === 'dom') continue; r.push([n[0], n[1]]); }
+    return r;
+  }
+  function agendaZap(l, slot) {
+    if (slot) {
+      return abre(cabeca(l, 'Não deu para confirmar pela agenda agora. Mande o horário pelo WhatsApp e a equipe confirma.') +
+        '<a class="vc-bt vc-bt-wa" href="' + zapAgenda(l, 'Horário: ' + quando(slot)) + '" target="_blank" rel="noopener"><img src="media/vuca-icones/whatsapp-w.svg" alt="">Confirmar ' + esc(quando(slot)) + ' pelo WhatsApp</a>');
+    }
     var ds = dias();
-    abre('<p class="vc-eb">' + ms('event_available') + 'Escolha o horário</p><h3 id="vcT">Quando fica bom para você, ' + esc(l.nome.split(' ')[0]) + '?</h3>' +
-      '<p class="vc-sub">A demonstração é por vídeo, com o cardápio do ' + esc(l.restaurante) + '. A equipe confirma o horário pelo WhatsApp.</p>' +
+    abre(cabeca(l, 'A demonstração é por vídeo, com o cardápio do ' + esc(l.restaurante) + '. A equipe confirma o horário pelo WhatsApp.') +
       '<form class="vc-f vc-hr" novalidate><fieldset><legend>Dia</legend><div class="vc-ch vc-ch3">' +
       ds.map(function (x) { return '<label><input type="radio" name="dia" value="' + x[0] + ' ' + x[1] + '"><span><b>' + x[0] + '</b> ' + x[1] + '</span></label>'; }).join('') + '</div></fieldset>' +
       '<fieldset><legend>Período</legend><div class="vc-ch vc-ch3">' +
@@ -125,15 +225,16 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var d = new FormData(f), dia = d.get('dia'), per = d.get('per'), p = $('.vc-er', f);
       p.textContent = !dia ? 'Escolha o dia.' : !per ? 'Escolha o período.' : ''; p.hidden = !p.textContent; if (p.textContent) return;
-      l.horario = dia + ', ' + per; l.origem = l.origem || 'agendar'; envia(l);
-      open(zap('Olá! Quero agendar uma demonstração do VUCA.\n' + resumo(l) + '\nHorário: ' + l.horario), '_blank', 'noopener');
+      l.horario = dia + ', ' + per; guarda(l);
+      var u = zapAgenda(l, 'Horário: ' + l.horario);
+      open(u, '_blank', 'noopener');
       abre('<div class="vc-ok">' + ms('check_circle') + '<h3 id="vcT">Pedido de horário enviado.</h3><p class="vc-sub">Ficou para <b>' + esc(l.horario) + '</b>. Se o WhatsApp não abriu, toque abaixo para mandar a mensagem.</p>' +
-        '<a class="vc-bt vc-bt-wa" href="' + zap('Olá! Quero agendar uma demonstração do VUCA.\n' + resumo(l) + '\nHorário: ' + l.horario) + '" target="_blank" rel="noopener"><img src="media/vuca-icones/whatsapp-w.svg" alt="">Abrir o WhatsApp</a></div>');
+        '<a class="vc-bt vc-bt-wa" href="' + u + '" target="_blank" rel="noopener"><img src="media/vuca-icones/whatsapp-w.svg" alt="">Abrir o WhatsApp</a></div>');
     });
   }
   function agendar(produto) {
     abre(form({ titulo: 'Veja o VUCA funcionando no seu restaurante.', sub: 'Conte um pouco do restaurante e escolha o horário. A demonstração mostra o sistema com o seu cardápio.', botao: 'Escolher o horário', zap: true }));
-    liga($('.vc-f', ct), function (l) { l.origem = 'agendar'; l.pagina = pagina(); l.produto = produto || ''; l.data = new Date().toISOString(); envia(l); agenda(l); });
+    liga($('.vc-f', ct), function (l) { l.origem = 'agendar'; l.produto = produto || ''; }, function (l) { agenda(l); });
   }
 
   /* ---------- "Ver no meu restaurante" ---------- */
@@ -149,8 +250,7 @@
   }
   function meuRestaurante(nome, hf) {
     abre(form({ eb: 'Ver no meu restaurante', icone: 'storefront', restaurante: nome, titulo: 'Vamos montar o VUCA do ' + (nome ? '<span class="vc-hl">' + esc(nome) + '</span>' : 'seu restaurante') + '.', sub: 'Com estas respostas, mostramos as telas certas para o seu jeito de atender, já com o nome do restaurante.', botao: 'Ver no meu restaurante' }));
-    liga($('.vc-f', ct), function (l) {
-      l.origem = 'ver-no-meu-restaurante'; l.pagina = pagina(); l.data = new Date().toISOString(); envia(l);
+    liga($('.vc-f', ct), function (l) { l.origem = 'ver-no-meu-restaurante'; }, function (l) {
       if (hf) { var i = $('input[name=nome]', hf); if (i) i.value = l.restaurante; hf.__vc = true; hf.requestSubmit ? hf.requestSubmit() : hf.dispatchEvent(new Event('submit', { cancelable: true })); hf.__vc = false; }
       personaliza(l);
     });
@@ -183,8 +283,7 @@
     calc.appendChild(cap);
     $('button', cap).addEventListener('click', function () {
       abre(form({ eb: 'Simulação', icone: 'calculate', titulo: 'Quanto fica o VUCA no seu restaurante?', sub: 'Preencha e a simulação abre com a faixa do seu restaurante.', botao: 'Ver a simulação' }));
-      liga($('.vc-f', ct), function (l) {
-        l.origem = 'simulacao-precos'; l.pagina = pagina(); l.data = new Date().toISOString(); envia(l);
+      liga($('.vc-f', ct), function (l) { l.origem = 'simulacao-precos'; }, function (l) {
         calc.classList.remove('vc-trava'); cap.remove(); fecha();
         var b = document.querySelector('#seg [data-i="' + FAT.indexOf(l.faturamento) + '"]'); if (b) b.click();
       });
@@ -195,7 +294,9 @@
   function produtoDo(a) {
     var h = a.getAttribute('href') || '', m = h.match(/\(([^)]+)\)/);
     if (m) try { return decodeURIComponent(m[1]); } catch (e) {}
-    var t = $('.p67-sub .p67-sn, .p67-eb'); return t ? t.textContent.trim() : '';
+    var t = $('.p67-sub .p67-sn, .p67-eb'); if (!t) return '';
+    var c = t.cloneNode(true); [].forEach.call(c.querySelectorAll('.ms, [class*="material"]'), function (x) { x.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim().slice(0, 80);
   }
   function ehAgendar(a) {
     if (!a || a.closest('.vc-fu') || a.closest('[data-demo]')) return false;

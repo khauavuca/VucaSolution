@@ -1,11 +1,8 @@
-/* v139: para onde vão os contatos e qual agenda abrir.
-   crm.url: endereço (webhook) do CRM da equipe que recebe cada contato em JSON, por POST.
-            Enquanto estiver vazio, o contato só segue pelo WhatsApp no passo de agendar.
-   agenda:  link da página de agendamento do Google Agenda da equipe
-            (Google Agenda > Criar > Agenda de horários > Abrir página de reservas > copiar o link).
-            Enquanto estiver vazio, o cliente escolhe dia e período e confirma pelo WhatsApp. */
+/* v140: para onde o site manda os contatos e de onde vem a agenda.
+   api: o intermediário da própria Vercel (pasta api/), que repassa à API do SDR.
+        A chave do SDR fica só nas variáveis da Vercel (SDR_API_URL e SDR_API_KEY), nunca aqui.
+        Se a API não responder (ou o site estiver aberto direto do disco), o contato segue pelo WhatsApp. */
 window.VUCA_CFG = {
-  crm: { url: '', headers: {} },
-  agenda: '',
+  api: '/api',
   whatsapp: '5562998021164'
 };

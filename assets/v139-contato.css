@@ -75,3 +75,33 @@ html.vc-on{overflow:hidden}
   .vc-sub{font-size:14.5px}
 }
 @media (prefers-reduced-motion:reduce){.vc-jn{animation:none}}
+/* v140: agenda real dos consultores */
+.vc-bt:disabled{opacity:.55;cursor:default;filter:none;box-shadow:none}
+.vc-gi{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;display:inline-block;animation:vcGi .7s linear infinite;flex:0 0 auto}
+@keyframes vcGi{to{transform:rotate(360deg)}}
+.vc-ld{display:flex;align-items:center;justify-content:center;gap:10px;min-height:180px;color:#6e6e73;font-size:15px;font-weight:600}
+.vc-ds{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.vc-ds button{flex:0 0 auto;scroll-snap-align:start;display:grid;justify-items:center;gap:2px;min-width:72px;padding:10px 12px;border:0;border-radius:14px;background:#f4f4f6;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);font:inherit;color:#3a3a3f;cursor:pointer}
+.vc-ds button small{font-size:12.5px;font-weight:600;color:#86868b;text-transform:uppercase;letter-spacing:.04em}
+.vc-ds button b{font-size:15px;white-space:nowrap}
+.vc-ds button[aria-selected=true]{background:#fff;box-shadow:inset 0 0 0 2px #DC2626;color:#DC2626}
+.vc-ds button[aria-selected=true] small{color:#DC2626}
+.vc-hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:236px;overflow-y:auto;padding:2px;margin-bottom:6px}
+.vc-hs button{height:46px;border:0;border-radius:13px;background:#f4f4f6;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);font:inherit;font-size:15.5px;font-weight:700;color:#1d1d1f;font-variant-numeric:tabular-nums;cursor:pointer}
+.vc-hs button:hover{background:#ececf0}
+.vc-hs button[aria-checked=true]{background:#DC2626;color:#fff;box-shadow:none}
+.vc-ct>.vc-er{margin:0 0 12px}
+.vc-vz{display:grid;justify-items:center;gap:6px;text-align:center;padding:22px 12px;border-radius:18px;background:#f6f6f8;margin-bottom:12px}
+.vc-vz .ms{font-size:34px;color:#86868b}
+.vc-vz b{font-size:16.5px}
+.vc-vz small{font-size:14px;color:#6e6e73}
+.vc-cf{display:grid;gap:2px;border-radius:18px;background:#f6f6f8;padding:6px 16px;margin:4px 0 14px}
+.vc-cf>div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.07)}
+.vc-cf>div:last-child{border-bottom:0}
+.vc-cf .ms{font-size:22px;color:#DC2626}
+.vc-cf small{display:block;font-size:12.5px;font-weight:600;color:#86868b;margin-bottom:2px}
+.vc-cf span{font-size:15px;color:#3a3a3f}
+.vc-cf b{color:#1d1d1f}
+.vc-cf a{color:#DC2626;font-weight:700;word-break:break-all}
+@media (max-width:600px){.vc-hs{grid-template-columns:repeat(4,minmax(0,1fr));max-height:200px}.vc-hs button{height:44px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.vc-gi{animation-duration:2s}}
