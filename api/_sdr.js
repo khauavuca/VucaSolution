@@ -29,4 +29,19 @@ function responde(res, status, body) {
   res.status(status).json(body);
 }
 
-module.exports = { sdr, corpo, responde };
+// O código do contato vai ao navegador lacrado (HMAC com a chave do SDR, que só o servidor conhece).
+// O agendamento só é repassado se o lacre conferir: um código de contato vazado ou inventado não serve.
+const crypto = require('crypto');
+function lacre(id) { return crypto.createHmac('sha256', 'vuca-site-lead:' + (process.env.SDR_API_KEY || '')).update(String(id)).digest('base64url').slice(0, 32); }
+function assina(id) { return Buffer.from(String(id)).toString('base64url') + '.' + lacre(id); }
+function confere(tok) {
+  if (typeof tok !== 'string' || tok.length > 300 || !process.env.SDR_API_KEY) return null;
+  const [a, s] = tok.split('.'); if (!a || !s) return null;
+  let id; try { id = Buffer.from(a, 'base64url').toString(); } catch (e) { return null; }
+  const certo = Buffer.from(lacre(id)), veio = Buffer.from(s);
+  return certo.length === veio.length && crypto.timingSafeEqual(certo, veio) ? id : null;
+}
+// Só os campos que o site usa voltam ao navegador.
+function erro(b) { return { erro: String((b && b.erro) || 'erro_interno').slice(0, 60), mensagem: String((b && b.mensagem) || 'Fale com a gente no WhatsApp.').slice(0, 300) }; }
+
+module.exports = { sdr, corpo, responde, assina, confere, erro };
